@@ -398,7 +398,6 @@ const __origRunSearch=runSearch;
 runSearch=async function(p){ const g=window.__gate;
   const hasQ=!!(document.getElementById('f_name').value.trim()||document.getElementById('f_father').value.trim()||document.getElementById('f_mother').value.trim()||unionSel.value||wardSel.value||areaSel.value||document.getElementById('f_dob').value.trim()||document.getElementById('f_year').value.trim()||document.getElementById('f_vno').value.trim()||gender);
   if(!hasQ) return __origRunSearch(p);
-  if(!g||!g.ready){ document.getElementById('status').textContent='একটু অপেক্ষা করুন…'; return; }
   if(p===1&&window.__devStat) window.__devStat();
   await __origRunSearch(p); };
 let selPkg='10d';
