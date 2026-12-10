@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:ter"]={"tereke":[45047]};
+window.__idx=window.__idx||{};window.__idx["m:ter"]={"tereke":[45047],"teriker":[948397],"ter":[998869],"teroker":[1052593]};

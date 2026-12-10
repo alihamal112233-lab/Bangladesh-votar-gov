@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:poj"]={"pojiya":[195247,621156]};
+window.__idx=window.__idx||{};window.__idx["n:poj"]={"pojiya":[195247,621156,130460],"pojor":[961353]};

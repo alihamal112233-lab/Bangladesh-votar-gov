@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:sem"]={"sembu":[101082],"sem":[182795],"semasoron":[359042],"semot":[359556],"semil":[563505],"semol":[783050]};
+window.__idx=window.__idx||{};window.__idx["f:sem"]={"sembu":[101082],"sem":[182795],"semasoron":[359042],"semot":[359556],"semil":[563505],"semol":[783050,100204,81683,90138,147434],"semobu":[886798,146,103]};

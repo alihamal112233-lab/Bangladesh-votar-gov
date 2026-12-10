@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:upi"]={"upindr":[1181893]};

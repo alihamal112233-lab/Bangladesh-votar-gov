@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:inj"]={"injiniyar":[22212,726031],"inji":[175194],"injila":[519575]};
+window.__idx=window.__idx||{};window.__idx["n:inj"]={"injiniyar":[22212,726031,379899],"inji":[175194],"injila":[519575]};

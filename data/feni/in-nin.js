@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:nin"]={"nina":[29281,195190,503573,39572,9168],"ningkon":[678237],"ninad":[751445]};
+window.__idx=window.__idx||{};window.__idx["n:nin"]={"nina":[29281,195190,503573,39572,9168,499209],"ningkon":[678237],"ninad":[751445],"nintu":[1074261]};

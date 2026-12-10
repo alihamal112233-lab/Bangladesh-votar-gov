@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:boh"]={"bohoman":[726116,55687]};
+window.__idx=window.__idx||{};window.__idx["n:boh"]={"bohoman":[726116,55687],"bohi":[1217163]};

@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:nif"]={"nifufar":[794051]};
+window.__idx=window.__idx||{};window.__idx["m:nif"]={"nifufar":[794051],"nifura":[920722]};

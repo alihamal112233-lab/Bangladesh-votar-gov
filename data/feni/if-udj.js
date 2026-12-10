@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:udj"]={"udjalah":[509259]};
+window.__idx=window.__idx||{};window.__idx["f:udj"]={"udjalah":[509259],"udjola":[1043624,2]};

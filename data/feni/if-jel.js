@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:jel"]={"jelur":[381494]};
+window.__idx=window.__idx||{};window.__idx["f:jel"]={"jelur":[381494],"jeler":[831566]};

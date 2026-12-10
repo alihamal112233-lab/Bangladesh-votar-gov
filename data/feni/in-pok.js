@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:pok"]={"pokorun":[421336],"poksi":[650826]};
+window.__idx=window.__idx||{};window.__idx["n:pok"]={"pokorun":[421336],"poksi":[650826,612065]};

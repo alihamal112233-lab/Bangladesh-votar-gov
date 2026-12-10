@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:fiy"]={"fiya":[7505],"fiyas":[29902],"fiyoja":[270542],"fiyam":[283705],"fiyad":[522751]};
+window.__idx=window.__idx||{};window.__idx["n:fiy"]={"fiya":[7505],"fiyas":[29902,1180390],"fiyoja":[270542],"fiyam":[283705],"fiyad":[522751],"fiyarul":[1064039]};

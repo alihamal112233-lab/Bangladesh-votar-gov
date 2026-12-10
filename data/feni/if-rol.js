@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:rol"]={"rolyat":[212960],"rolu":[335293],"rolson":[686565]};
+window.__idx=window.__idx||{};window.__idx["f:rol"]={"rolyat":[212960],"rolu":[335293],"rolson":[686565],"roliti":[1203617]};

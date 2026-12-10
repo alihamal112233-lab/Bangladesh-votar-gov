@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:sna"]={"snaoyara":[719567,50879,31,217]};
+window.__idx=window.__idx||{};window.__idx["m:sna"]={"snaoyara":[719567,50879,31,217],"snal":[862115]};

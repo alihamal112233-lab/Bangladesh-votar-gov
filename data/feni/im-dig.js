@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:dig"]={"digoror":[245000],"digol":[262719]};
+window.__idx=window.__idx||{};window.__idx["m:dig"]={"digoror":[245000],"digol":[262719],"digiri":[919965]};

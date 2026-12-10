@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:tel"]={"telu":[315932],"teli":[732992,3520]};
+window.__idx=window.__idx||{};window.__idx["f:tel"]={"telu":[315932,870180],"teli":[732992,3520]};

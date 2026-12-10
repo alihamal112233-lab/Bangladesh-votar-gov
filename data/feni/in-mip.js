@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:mip"]={"mipaul":[19086],"mipotaful":[278703],"miporat":[477543]};
+window.__idx=window.__idx||{};window.__idx["n:mip"]={"mipaul":[19086],"mipotaful":[278703],"miporat":[477543],"mipta":[958628],"mipi":[1162475],"miptaful":[1259722]};

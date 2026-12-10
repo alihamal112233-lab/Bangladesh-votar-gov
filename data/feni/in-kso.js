@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:kso"]={"ksoma":[623493,7507],"kson":[745589]};
+window.__idx=window.__idx||{};window.__idx["n:kso"]={"ksoma":[623493,7507],"kson":[745589,370134],"ksotriy":[1129403],"ksotis":[1164530]};

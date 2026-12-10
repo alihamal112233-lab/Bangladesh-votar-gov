@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:lof"]={"lofiyot":[79095,318196,198961,203810]};
+window.__idx=window.__idx||{};window.__idx["f:lof"]={"lofiyot":[79095,318196,198961,203810,82447,93638,149598],"lofiyat":[978173],"lofiut":[1104090]};

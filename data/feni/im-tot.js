@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:tot"]={"toti":[255946,26,6,473806,80479],"tota":[255974],"tothusa":[381106]};
+window.__idx=window.__idx||{};window.__idx["m:tot"]={"toti":[255946,26,6,473806,80479],"tota":[255974,712835],"tothusa":[381106],"totfer":[1086547,962,392]};

@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:jaj"]={"jajorin":[18772],"jajiya":[108967],"jajira":[257657]};
+window.__idx=window.__idx||{};window.__idx["n:jaj"]={"jajorin":[18772],"jajiya":[108967],"jajira":[257657],"jajomin":[935424],"jajir":[1010504],"jajangir":[1027795]};

@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:ast"]={"astiya":[168994,358247],"astirir":[497287],"astirer":[626170],"astora":[781622]};
+window.__idx=window.__idx||{};window.__idx["m:ast"]={"astiya":[168994,358247],"astirir":[497287],"astirer":[626170,423287,11713],"astora":[781622],"astira":[903104,263,54,99,1238],"astitorer":[929110],"astobir":[1054401]};

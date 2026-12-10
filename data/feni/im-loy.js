@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:loy"]={"loyola":[223710,255318],"loyab":[778728]};
+window.__idx=window.__idx||{};window.__idx["m:loy"]={"loyola":[223710,255318,403912,329256],"loyab":[778728],"loyejer":[1303967]};

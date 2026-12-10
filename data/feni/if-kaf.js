@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:kaf"]={"kafi":[691885,77428,8215,66,20957],"kafojoler":[708821]};
+window.__idx=window.__idx||{};window.__idx["f:kaf"]={"kafi":[691885,77428,8215,66,20957,99710,131],"kafojoler":[708821]};

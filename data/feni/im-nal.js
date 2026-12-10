@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:nal"]={"naloni":[296608],"nal":[351124]};
+window.__idx=window.__idx||{};window.__idx["m:nal"]={"naloni":[296608],"nal":[351124,824884],"naloya":[961887]};

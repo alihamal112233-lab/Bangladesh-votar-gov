@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:kui"]={"kuin":[568042]};
+window.__idx=window.__idx||{};window.__idx["n:kui"]={"kuin":[568042,586613],"kuintol":[983563]};

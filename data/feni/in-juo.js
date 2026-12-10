@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:juo"]={"juoyariya":[457790,333871,23547],"juoya":[605338]};
+window.__idx=window.__idx||{};window.__idx["n:juo"]={"juoyariya":[457790,333871,23547,92874],"juoya":[605338],"juoyayoriya":[841525]};

@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:nau"]={"nausing":[26223]};
+window.__idx=window.__idx||{};window.__idx["n:nau"]={"nausing":[26223],"naudul":[1021052]};

@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:osj"]={"osjut":[220639,500085,7403]};
+window.__idx=window.__idx||{};window.__idx["n:osj"]={"osjut":[220639,500085,7403,346073],"osjuta":[919259]};

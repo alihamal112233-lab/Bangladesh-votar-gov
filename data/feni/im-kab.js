@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:kab"]={"kaboton":[45654],"kabeda":[115122],"kabiron":[194550],"kaboru":[357533],"kaborun":[368463],"kabetunesa":[476364],"kaberi":[612973,25598,250,137628,198]};
+window.__idx=window.__idx||{};window.__idx["m:kab"]={"kaboton":[45654],"kabeda":[115122],"kabiron":[194550],"kaboru":[357533],"kaborun":[368463],"kabetunesa":[476364],"kaberi":[612973,25598,250,137628,198,327751,124],"kabiya":[1079459,193017]};

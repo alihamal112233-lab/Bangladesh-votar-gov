@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:bak"]={"bakod":[194147],"bakar":[216107,82,806,40339,52472],"bakarer":[216117,308110],"bakiron":[257112],"bakiya":[388868],"bakan":[652023],"baki":[706830]};
+window.__idx=window.__idx||{};window.__idx["m:bak"]={"bakod":[194147],"bakar":[216107,82,806,40339,52472],"bakarer":[216117,308110],"bakiron":[257112],"bakiya":[388868,460047,192],"bakan":[652023],"baki":[706830,151430,149560],"bakatun":[1027061],"baku":[1051854],"bakari":[1171041],"bakij":[1172313]};

@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:hib"]={"hibone":[266320]};
+window.__idx=window.__idx||{};window.__idx["m:hib"]={"hibone":[266320],"hiboju":[829561,180]};

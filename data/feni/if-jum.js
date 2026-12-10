@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:jum"]={"jumodar":[1854],"jumir":[2929],"juman":[57419,217908,66387,50848,241788],"jumur":[252534,317380,163],"jumobu":[275194],"jumotur":[624921],"jumarodar":[754951]};
+window.__idx=window.__idx||{};window.__idx["f:jum"]={"jumodar":[1854],"jumir":[2929],"juman":[57419,217908,66387,50848,241788,349224,129245],"jumur":[252534,317380,163],"jumobu":[275194],"jumotur":[624921],"jumarodar":[754951],"jumu":[1167897]};

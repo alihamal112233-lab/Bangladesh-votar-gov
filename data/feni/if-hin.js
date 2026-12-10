@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:hin"]={"hinju":[149059],"hinoju":[540419,127679]};
+window.__idx=window.__idx||{};window.__idx["f:hin"]={"hinju":[149059,710398],"hinoju":[540419,127679,593061]};

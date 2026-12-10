@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:iup"]={"iup":[1102201]};

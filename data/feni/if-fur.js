@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:fur"]={"furokani":[66446],"furon":[713878,238,220]};
+window.__idx=window.__idx||{};window.__idx["f:fur"]={"furokani":[66446],"furon":[713878,238,220],"furomoj":[1097292]};

@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:isu"]={"isu":[118103]};
+window.__idx=window.__idx||{};window.__idx["m:isu"]={"isu":[118103,910741,70207,95295],"isuni":[1098461,968,46371,17480]};

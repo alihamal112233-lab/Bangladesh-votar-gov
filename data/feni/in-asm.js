@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:asm"]={"asm":[828,137902,127356,556,468491,72788]};
+window.__idx=window.__idx||{};window.__idx["n:asm"]={"asm":[828,137902,127356,556,468491,72788,43499,382080],"asmakotar":[1127111],"asma":[1288614]};

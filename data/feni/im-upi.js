@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:upi"]={"upiya":[299362]};
+window.__idx=window.__idx||{};window.__idx["m:upi"]={"upiya":[299362],"upi":[836291]};

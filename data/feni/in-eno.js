@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:eno"]={"enomul":[48243],"enojoy":[68109],"enojamul":[290261,363510],"enojina":[306672],"enojila":[482968],"enotajul":[599075,2372,207447],"enojel":[724310],"enoyet":[775292]};
+window.__idx=window.__idx||{};window.__idx["n:eno"]={"enomul":[48243,1192730],"enojoy":[68109],"enojamul":[290261,363510],"enojina":[306672],"enojila":[482968],"enotajul":[599075,2372,207447],"enojel":[724310],"enoyet":[775292],"enotaj":[846705,176250],"enoti":[1259395]};

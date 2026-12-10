@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:kla"]={"klanti":[539426]};
+window.__idx=window.__idx||{};window.__idx["n:kla"]={"klanti":[539426],"klab":[1037248],"klant":[1234200]};

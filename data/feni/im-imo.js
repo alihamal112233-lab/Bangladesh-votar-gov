@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:imo"]={"imoraj":[65231],"imojam":[186999],"imon":[216002],"imoner":[337137],"imobiya":[650421],"imoran":[691675,64],"imoratun":[767321]};
+window.__idx=window.__idx||{};window.__idx["m:imo"]={"imoraj":[65231],"imojam":[186999],"imon":[216002],"imoner":[337137],"imobiya":[650421],"imoran":[691675,64],"imoratun":[767321],"imoteyaj":[1314268]};

@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:ruj"]={"rujel":[115116],"rujum":[325951],"rujul":[602162]};
+window.__idx=window.__idx||{};window.__idx["f:ruj"]={"rujel":[115116],"rujum":[325951],"rujul":[602162],"ruj":[997134]};

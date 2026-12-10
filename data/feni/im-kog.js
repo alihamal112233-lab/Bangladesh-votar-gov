@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:kog"]={"kogesbori":[704611],"kogi":[707130],"kog":[721062],"kogom":[792974]};
+window.__idx=window.__idx||{};window.__idx["m:kog"]={"kogesbori":[704611,440638,2,2,2,2058,18242],"kogi":[707130,334727],"kog":[721062],"kogom":[792974],"kogendr":[1148037],"kogon":[1234378]};

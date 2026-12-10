@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:png"]={"pngkoj":[252631,485524],"pngkoti":[488355]};
+window.__idx=window.__idx||{};window.__idx["m:png"]={"pngkoj":[252631,485524,111344,43,72,4,268708,83250],"pngkoti":[488355],"pngkojini":[849605,7843],"pngki":[857229],"pngk":[857346],"pngkor":[927649],"pngku":[1201744]};

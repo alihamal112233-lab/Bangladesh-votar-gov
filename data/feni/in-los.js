@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:los"]={"losel":[9682],"loson":[109543,507871],"loskor":[340488,150,26780,353082,1,5177]};
+window.__idx=window.__idx||{};window.__idx["n:los"]={"losel":[9682],"loson":[109543,507871],"loskor":[340488,150,26780,353082,1,5177,467950,439]};

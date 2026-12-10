@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:bng"]={"bngngk":[209780],"bngngi":[317603],"bngmala":[351240],"bngk":[456116,113021,167786],"bngsi":[728028,54683,200]};
+window.__idx=window.__idx||{};window.__idx["m:bng"]={"bngngk":[209780],"bngngi":[317603],"bngmala":[351240],"bngk":[456116,113021,167786,447768],"bngsi":[728028,54683,200],"bngko":[1197538]};

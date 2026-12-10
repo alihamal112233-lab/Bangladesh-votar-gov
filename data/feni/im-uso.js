@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:uso"]={"usolom":[802277,192,18]};
+window.__idx=window.__idx||{};window.__idx["m:uso"]={"usolom":[802277,192,18],"usoni":[851533],"usomatul":[876926]};

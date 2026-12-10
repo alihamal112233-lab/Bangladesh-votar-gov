@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:rij"]={"rij":[362200,403195,46461],"rijoyan":[768601],"riju":[772736],"rijaul":[813805]};
+window.__idx=window.__idx||{};window.__idx["f:rij"]={"rij":[362200,403195,46461],"rijoyan":[768601],"riju":[772736],"rijaul":[813805],"rijajul":[1168668]};

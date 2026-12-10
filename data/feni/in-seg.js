@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:seg"]={"segopta":[347926]};
+window.__idx=window.__idx||{};window.__idx["n:seg"]={"segopta":[347926],"segupta":[918918],"segupota":[1204318]};

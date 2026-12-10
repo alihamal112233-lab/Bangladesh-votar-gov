@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:dao"]={"dao":[805635]};
+window.__idx=window.__idx||{};window.__idx["n:dao"]={"dao":[805635],"daod":[860774,268140]};

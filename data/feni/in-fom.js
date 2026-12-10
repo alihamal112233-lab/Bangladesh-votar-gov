@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:fom"]={"fomiya":[266669,6331],"foma":[412128],"fomi":[600830,28980]};
+window.__idx=window.__idx||{};window.__idx["n:fom"]={"fomiya":[266669,6331],"foma":[412128,529003,273663],"fomi":[600830,28980,196310,100855,284130,178,3062],"fomel":[1154468]};

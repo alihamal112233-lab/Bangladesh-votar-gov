@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:jug"]={"jugol":[288527,6412,2521,210337,3644],"juges":[372706,55418],"jugodis":[561379]};
+window.__idx=window.__idx||{};window.__idx["n:jug"]={"jugol":[288527,6412,2521,210337,3644,452783,35500],"juges":[372706,55418,669131,99105],"jugodis":[561379],"jug":[1171845]};

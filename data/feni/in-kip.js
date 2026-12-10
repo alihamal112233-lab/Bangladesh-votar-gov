@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:kip"]={"kipotiya":[681182]};
+window.__idx=window.__idx||{};window.__idx["n:kip"]={"kipotiya":[681182],"kipul":[851997]};

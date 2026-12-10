@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:jat"]={"jatun":[56945,331054,198,1225,346091],"jatsna":[426589],"jaton":[606340],"jatoner":[766080,42872]};
+window.__idx=window.__idx||{};window.__idx["m:jat"]={"jatun":[56945,331054,198,1225,346091,89060],"jatsna":[426589],"jaton":[606340],"jatoner":[766080,42872],"jatuner":[878346,60587],"jatoker":[993060]};

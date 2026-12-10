@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:iba"]={"iba":[726326,347,90,37497],"ibana":[821061,360]};
+window.__idx=window.__idx||{};window.__idx["m:iba"]={"iba":[726326,347,90,37497,301136],"ibana":[821061,360]};

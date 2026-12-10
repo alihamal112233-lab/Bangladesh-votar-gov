@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:huk"]={"hukun":[252368],"huki":[257402],"hukiya":[313508],"hukokun":[577957,204819],"hukum":[817742]};
+window.__idx=window.__idx||{};window.__idx["n:huk"]={"hukun":[252368],"huki":[257402,1061636],"hukiya":[313508],"hukokun":[577957,204819],"hukum":[817742],"hukuni":[928577,65379],"hukoku":[1107230]};

@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:bej"]={"bejiya":[167137,319926,1619,108842],"beja":[375485],"beju":[535387],"bejaner":[554558],"bejahan":[781723]};
+window.__idx=window.__idx||{};window.__idx["m:bej"]={"bejiya":[167137,319926,1619,108842,474479],"beja":[375485],"beju":[535387],"bejaner":[554558],"bejahan":[781723]};

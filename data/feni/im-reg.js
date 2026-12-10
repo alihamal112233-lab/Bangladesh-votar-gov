@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:reg"]={"regomer":[319910]};
+window.__idx=window.__idx||{};window.__idx["m:reg"]={"regomer":[319910],"regomi":[1132891],"regom":[1242523]};

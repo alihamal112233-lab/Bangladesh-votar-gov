@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:fub"]={"fubuner":[456847],"fubi":[634037]};
+window.__idx=window.__idx||{};window.__idx["m:fub"]={"fubuner":[456847],"fubi":[634037,646655]};

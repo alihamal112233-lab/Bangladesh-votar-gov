@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:bem"]={"bemom":[505078]};
+window.__idx=window.__idx||{};window.__idx["n:bem"]={"bemom":[505078],"bem":[1079910]};

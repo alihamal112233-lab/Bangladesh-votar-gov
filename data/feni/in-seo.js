@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:seo"]={"seodhuri":[55627,95803],"seoyar":[277335],"seoyara":[293824]};
+window.__idx=window.__idx||{};window.__idx["n:seo"]={"seodhuri":[55627,95803],"seoyar":[277335],"seoyara":[293824],"seola":[1282596]};

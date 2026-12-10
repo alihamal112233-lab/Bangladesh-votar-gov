@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:osu"]={"osuma":[117772],"osurna":[257096],"osuya":[313596,1573,2,26087,2856,459,17],"osufa":[327649],"osur":[489889]};
+window.__idx=window.__idx||{};window.__idx["m:osu"]={"osuma":[117772],"osurna":[257096],"osuya":[313596,1573,2,26087,2856,459,17],"osufa":[327649],"osur":[489889],"osubala":[1070725],"osumoti":[1098110]};

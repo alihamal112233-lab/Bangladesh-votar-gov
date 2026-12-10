@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:kup"]={"kupurer":[65533],"kupiya":[313467,28173,1422,1510,471,2963,5880,4367,14685]};
+window.__idx=window.__idx||{};window.__idx["m:kup"]={"kupurer":[65533,1027606],"kupiya":[313467,28173,1422,1510,471,2963,5880,4367,14685],"kupur":[1116587]};

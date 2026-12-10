@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:oki"]={"okim":[38734,221308,1676],"okida":[158010],"okija":[334402],"okiya":[564059],"okiker":[580016],"okikari":[721774],"okimon":[796991]};
+window.__idx=window.__idx||{};window.__idx["m:oki"]={"okim":[38734,221308,1676],"okida":[158010],"okija":[334402],"okiya":[564059],"okiker":[580016],"okikari":[721774],"okimon":[796991],"oki":[1258352]};

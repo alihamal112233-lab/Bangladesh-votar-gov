@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:ong"]={"ongol":[101133],"ongsuman":[461309,2,2,303],"ongkur":[506466],"ongthi":[540363],"ongyadud":[543898],"ongkar":[548391]};
+window.__idx=window.__idx||{};window.__idx["f:ong"]={"ongol":[101133],"ongsuman":[461309,2,2,303,387888,176],"ongkur":[506466,812492],"ongthi":[540363],"ongyadud":[543898],"ongkar":[548391],"ongsu":[849441],"ong":[964713],"ongor":[1033169],"ongsopru":[1319991]};

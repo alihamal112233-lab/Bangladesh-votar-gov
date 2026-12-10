@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:nuf"]={"nufija":[599449,563]};
+window.__idx=window.__idx||{};window.__idx["m:nuf"]={"nufija":[599449,563],"nufisa":[1317499]};

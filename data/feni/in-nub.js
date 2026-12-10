@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:nub"]={"nuban":[13391,252130],"nubaya":[103105],"nuba":[184717],"nubayer":[458381,300451],"nubada":[477951],"nub":[734760],"nubola":[735358],"nubah":[821858,93,576]};
+window.__idx=window.__idx||{};window.__idx["n:nub"]={"nuban":[13391,252130,635577],"nubaya":[103105],"nuba":[184717,1143535],"nubayer":[458381,300451],"nubada":[477951],"nub":[734760],"nubola":[735358],"nubah":[821858,93,576,250372,198559],"nubi":[928592,261825],"nuboha":[1045017]};

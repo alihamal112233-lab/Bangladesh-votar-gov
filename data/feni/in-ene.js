@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:ene"]={"enem":[95,18611],"ene":[180257],"enen":[509648],"enematikur":[787643]};
+window.__idx=window.__idx||{};window.__idx["n:ene"]={"enem":[95,18611],"ene":[180257],"enen":[509648],"enematikur":[787643],"eneti":[1108681,27504,9143,35422]};

@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:dha"]={"dhan":[101261,73926,13860,157252,288674],"dhar":[559634],"dhakesbori":[584195],"dhanama":[721541],"dhali":[763285,56851],"dhara":[776376,30319]};
+window.__idx=window.__idx||{};window.__idx["m:dha"]={"dhan":[101261,73926,13860,157252,288674],"dhar":[559634],"dhakesbori":[584195],"dhanama":[721541],"dhali":[763285,56851],"dhara":[776376,30319],"dhanobuna":[827470],"dhanu":[895812],"dhayora":[977921],"dham":[1247679,42]};

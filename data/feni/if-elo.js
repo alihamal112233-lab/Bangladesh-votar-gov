@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:elo"]={"elok":[180877],"elohadat":[261881],"elom":[284887],"elodad":[284948],"elofaj":[747144],"elokas":[811424,2]};
+window.__idx=window.__idx||{};window.__idx["f:elo"]={"elok":[180877],"elohadat":[261881,1039091],"elom":[284887],"elodad":[284948],"elofaj":[747144],"elokas":[811424,2]};

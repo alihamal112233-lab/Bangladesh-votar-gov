@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:rur"]={"rurula":[706782]};
+window.__idx=window.__idx||{};window.__idx["f:rur"]={"rurula":[706782],"ruroyar":[1030852]};

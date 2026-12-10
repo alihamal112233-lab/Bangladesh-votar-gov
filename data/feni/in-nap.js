@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:nap"]={"napis":[7656,120918],"napij":[162865],"napiya":[278707],"napija":[547070,116084],"napisa":[684866]};
+window.__idx=window.__idx||{};window.__idx["n:nap"]={"napis":[7656,120918,923127],"napij":[162865],"napiya":[278707,855205],"napija":[547070,116084,666558],"napisa":[684866,268519,119768]};

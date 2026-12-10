@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:daj"]={"dajel":[754229]};
+window.__idx=window.__idx||{};window.__idx["m:daj"]={"dajel":[754229],"dajera":[1317768]};

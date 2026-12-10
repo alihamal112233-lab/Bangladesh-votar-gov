@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:rin"]={"rintu":[36951,393462,117459,125,180128,10690,192],"ringku":[575075],"ringkon":[807029,274]};
+window.__idx=window.__idx||{};window.__idx["f:rin"]={"rintu":[36951,393462,117459,125,180128,10690,192,305813,120539],"ringku":[575075],"ringkon":[807029,274],"rindr":[883218]};

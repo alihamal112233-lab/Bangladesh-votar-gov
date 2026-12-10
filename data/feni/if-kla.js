@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:kla"]={"klab":[1037871,225]};

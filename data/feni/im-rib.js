@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:rib"]={"ribiya":[244456],"ribina":[277084],"riba":[821257]};
+window.__idx=window.__idx||{};window.__idx["m:rib"]={"ribiya":[244456,898000],"ribina":[277084],"riba":[821257,315700]};

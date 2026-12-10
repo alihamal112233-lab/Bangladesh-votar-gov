@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:fin"]={"finjira":[22889],"finjura":[337364,2],"finojira":[797041]};
+window.__idx=window.__idx||{};window.__idx["m:fin"]={"finjira":[22889],"finjura":[337364,2,640799],"finojira":[797041],"finu":[1032329],"finojura":[1317253,39,14,24]};

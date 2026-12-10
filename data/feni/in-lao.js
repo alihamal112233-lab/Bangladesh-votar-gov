@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:lao"]={"laoyan":[472375]};
+window.__idx=window.__idx||{};window.__idx["n:lao"]={"laoyan":[472375],"laora":[998956]};

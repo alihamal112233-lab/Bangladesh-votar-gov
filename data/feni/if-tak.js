@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:tak"]={"takesbor":[726226]};
+window.__idx=window.__idx||{};window.__idx["f:tak"]={"takesbor":[726226],"taku":[1023122]};

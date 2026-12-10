@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:ema"]={"ema":[304597]};
+window.__idx=window.__idx||{};window.__idx["m:ema"]={"ema":[304597],"emaroter":[867908],"emam":[927328]};

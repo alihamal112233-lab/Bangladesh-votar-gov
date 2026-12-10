@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:kem"]={"kemola":[186099],"kemili":[242564,88626,180,138,488],"kemi":[431279],"kematara":[694363]};
+window.__idx=window.__idx||{};window.__idx["m:kem"]={"kemola":[186099],"kemili":[242564,88626,180,138,488],"kemi":[431279],"kematara":[694363],"kem":[840499,87181,204068,140529],"kemu":[1097397,72,1736,65344],"kemesbori":[1163739],"kemotara":[1164969,5617],"kemo":[1272819],"kemosori":[1294977]};

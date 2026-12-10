@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:kub"]={"kubat":[134733,253,169865,16,2],"kubu":[298344],"kubot":[305860],"kubosir":[492949],"kuboter":[667884],"kubobater":[679371]};
+window.__idx=window.__idx||{};window.__idx["f:kub"]={"kubat":[134733,253,169865,16,2,882229],"kubu":[298344],"kubot":[305860,982658],"kubosir":[492949],"kuboter":[667884],"kubobater":[679371],"kubobad":[1156947]};

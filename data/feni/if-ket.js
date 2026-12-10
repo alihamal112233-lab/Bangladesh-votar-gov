@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:ket"]={"ketrimohon":[760358],"ketob":[792717],"ketab":[795513]};
+window.__idx=window.__idx||{};window.__idx["f:ket"]={"ketrimohon":[760358],"ketob":[792717],"ketab":[795513,480113,340],"ketri":[1018855,43265],"ketu":[1088378,148,6314,200800,64,8854],"ketis":[1098856,64295]};

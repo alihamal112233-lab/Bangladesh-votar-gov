@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:dop"]={"doptori":[107625,264515],"dopadar":[119310,52,634967,5009,12038],"dopongkor":[160900],"doper":[264963]};
+window.__idx=window.__idx||{};window.__idx["f:dop"]={"doptori":[107625,264515],"dopadar":[119310,52,634967,5009,12038,210896],"dopongkor":[160900],"doper":[264963],"dopa":[842685,2,447],"dopi":[995136,123]};

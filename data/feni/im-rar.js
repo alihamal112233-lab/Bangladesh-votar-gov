@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:rar"]={"rareya":[51171,68880,290419,376880],"rari":[776634]};
+window.__idx=window.__idx||{};window.__idx["m:rar"]={"rareya":[51171,68880,290419,376880],"rari":[776634],"rariya":[978639]};

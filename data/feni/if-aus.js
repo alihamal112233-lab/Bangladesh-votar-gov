@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:aus"]={"ausuf":[252343]};
+window.__idx=window.__idx||{};window.__idx["f:aus"]={"ausuf":[252343],"ausan":[947535]};

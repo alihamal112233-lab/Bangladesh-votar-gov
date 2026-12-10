@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:ems"]={"emsamosu":[12550],"emsahajad":[157919]};
+window.__idx=window.__idx||{};window.__idx["n:ems"]={"emsamosu":[12550],"emsahajad":[157919],"emsoyod":[836548],"emsahojahan":[982594]};

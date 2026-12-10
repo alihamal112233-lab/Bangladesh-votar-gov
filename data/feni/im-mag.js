@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:mag"]={"magon":[8968],"magogol":[32397],"maguni":[327052,2,6]};
+window.__idx=window.__idx||{};window.__idx["m:mag"]={"magon":[8968,1310648],"magogol":[32397],"maguni":[327052,2,6]};

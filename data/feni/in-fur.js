@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:fur"]={"furadurojaman":[259842],"furokan":[300553,55673,6268,239647],"furomoter":[395006],"furti":[410999,386688],"fur":[413794],"furofuler":[468094],"furer":[508798,71903,39073],"furon":[714338]};
+window.__idx=window.__idx||{};window.__idx["n:fur"]={"furadurojaman":[259842],"furokan":[300553,55673,6268,239647],"furomoter":[395006],"furti":[410999,386688],"fur":[413794],"furofuler":[468094],"furer":[508798,71903,39073,414862,79135],"furon":[714338],"fure":[846194,303218],"furomina":[975384],"furan":[982561]};

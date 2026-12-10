@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:kra"]={"kralabei":[762581]};
+window.__idx=window.__idx||{};window.__idx["n:kra"]={"kralabei":[762581],"kranti":[1246107]};

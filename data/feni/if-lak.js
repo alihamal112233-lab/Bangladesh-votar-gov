@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:lak"]={"lakiyot":[8269],"laki":[15542,316522,5937,330582,91786,42307],"lakoku":[167379],"lakum":[240524,98901,8,30222]};
+window.__idx=window.__idx||{};window.__idx["f:lak"]={"lakiyot":[8269],"laki":[15542,316522,5937,330582,91786,42307],"lakoku":[167379],"lakum":[240524,98901,8,30222],"lakit":[1291134]};

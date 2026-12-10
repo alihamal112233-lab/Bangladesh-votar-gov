@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:baj"]={"bajega":[126473],"baj":[253901],"bajar":[470350]};
+window.__idx=window.__idx||{};window.__idx["m:baj"]={"bajega":[126473],"baj":[253901],"bajar":[470350],"bajam":[1039611],"bajera":[1293181],"bajodhon":[1328488]};

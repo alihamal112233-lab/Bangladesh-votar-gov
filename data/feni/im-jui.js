@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:jui"]={"juiton":[40317],"jui":[285608,90439,232202,68]};
+window.__idx=window.__idx||{};window.__idx["m:jui"]={"juiton":[40317],"jui":[285608,90439,232202,68,223018],"juituner":[1091068,5,4]};

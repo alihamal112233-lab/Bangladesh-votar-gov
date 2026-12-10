@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:tur"]={"turar":[701053]};
+window.__idx=window.__idx||{};window.__idx["f:tur"]={"turar":[701053],"turani":[1163256],"turosi":[1244345]};

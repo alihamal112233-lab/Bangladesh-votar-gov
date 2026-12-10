@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:ket"]={"kethi":[724696]};
+window.__idx=window.__idx||{};window.__idx["n:ket"]={"kethi":[724696],"ketu":[1085878]};

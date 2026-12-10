@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:alu"]={"alusa":[319901]};
+window.__idx=window.__idx||{};window.__idx["m:alu"]={"alusa":[319901],"alufa":[1053997]};

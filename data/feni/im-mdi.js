@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["m:mdi"]={"mdirer":[1038892]};

@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:eto"]={"etominan":[776939]};
+window.__idx=window.__idx||{};window.__idx["n:eto"]={"etominan":[776939],"etoyar":[875308]};

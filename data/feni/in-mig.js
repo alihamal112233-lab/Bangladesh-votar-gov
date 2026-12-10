@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:mig"]={"migar":[277029],"migodad":[330755]};
+window.__idx=window.__idx||{};window.__idx["n:mig"]={"migar":[277029],"migodad":[330755],"migola":[963870]};

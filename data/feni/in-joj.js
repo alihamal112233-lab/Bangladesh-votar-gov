@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:joj"]={"joj":[37648,655020],"jojoman":[50089],"jojnesbor":[185683,536037],"jojobanu":[305552],"jojaman":[334896]};
+window.__idx=window.__idx||{};window.__idx["n:joj"]={"joj":[37648,655020,328855],"jojoman":[50089],"jojnesbor":[185683,536037,459933],"jojobanu":[305552],"jojaman":[334896],"jojobatul":[970865],"jojobatun":[970873],"jojahan":[1232756]};

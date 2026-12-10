@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:pos"]={"posa":[1071],"posp":[225576],"posond":[379046,155300],"posondoma":[538548],"posi":[710652,2,170]};
+window.__idx=window.__idx||{};window.__idx["m:pos"]={"posa":[1071],"posp":[225576,1068583],"posond":[379046,155300],"posondoma":[538548],"posi":[710652,2,170],"posnu":[852144],"pos":[862271],"poskorani":[937766],"posera":[1063456],"posima":[1250885]};

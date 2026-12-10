@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["n:atm"]={"atm":[1227341]};

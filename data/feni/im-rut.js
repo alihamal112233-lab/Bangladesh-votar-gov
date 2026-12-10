@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:rut"]={"rutpur":[104385]};
+window.__idx=window.__idx||{};window.__idx["m:rut"]={"rutpur":[104385],"rutna":[972450],"ruti":[1128493,41651]};

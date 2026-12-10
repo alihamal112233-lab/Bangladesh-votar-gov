@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:oti"]={"otiker":[1030,46179,95070,5213,30700],"otisi":[587610]};
+window.__idx=window.__idx||{};window.__idx["m:oti"]={"otiker":[1030,46179,95070,5213,30700],"otisi":[587610],"otima":[920044,1623],"otider":[942905,286243],"otikur":[1230452]};

@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:buj"]={"bujurer":[139581],"buji":[255999],"bujiya":[351435],"bujahan":[379161]};
+window.__idx=window.__idx||{};window.__idx["m:buj"]={"bujurer":[139581],"buji":[255999],"bujiya":[351435],"bujahan":[379161],"bujesbori":[1184067]};

@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:gub"]={"gubur":[628759]};
+window.__idx=window.__idx||{};window.__idx["f:gub"]={"gubur":[628759,622845]};

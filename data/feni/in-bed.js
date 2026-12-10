@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:bed"]={"bed":[75014,586722],"bedj":[186576],"bedona":[255306,562330],"bedoboti":[269584],"bedonath":[661730]};
+window.__idx=window.__idx||{};window.__idx["n:bed"]={"bed":[75014,586722,259041],"bedj":[186576],"bedona":[255306,562330],"bedoboti":[269584],"bedonath":[661730],"bedana":[863695],"bedon":[972686],"bedar":[1038563],"bedoriya":[1048181]};

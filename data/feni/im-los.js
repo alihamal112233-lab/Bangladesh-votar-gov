@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:los"]={"losiya":[25733,282,2],"loskor":[255791,111627,353082,5178]};
+window.__idx=window.__idx||{};window.__idx["m:los"]={"losiya":[25733,282,2],"loskor":[255791,111627,353082,5178,468389,6295],"losi":[858124]};

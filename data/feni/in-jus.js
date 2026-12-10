@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:jus"]={"jusona":[117383,241875],"jusoneyara":[523565],"jusaya":[747448],"jusaul":[777810]};
+window.__idx=window.__idx||{};window.__idx["n:jus"]={"jusona":[117383,241875,938858],"jusoneyara":[523565],"jusaya":[747448],"jusaul":[777810],"jusal":[1011995],"jusomi":[1180902]};

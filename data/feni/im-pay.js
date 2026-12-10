@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:pay"]={"payora":[32576],"payel":[191932,58971,451025,5321,31972],"payad":[325478],"payar":[502104]};
+window.__idx=window.__idx||{};window.__idx["m:pay"]={"payora":[32576],"payel":[191932,58971,451025,5321,31972],"payad":[325478],"payar":[502104],"payojurer":[1197719]};

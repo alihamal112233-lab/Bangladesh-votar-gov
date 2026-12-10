@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:kud"]={"kuduser":[40195],"kudus":[149001,174,4013,479153,62834,8921,4720,48525,11689],"kudeja":[155602,330603],"kudorutun":[338008],"kudoratun":[338075],"kudiya":[370288],"kudorotun":[781245]};
+window.__idx=window.__idx||{};window.__idx["m:kud"]={"kuduser":[40195],"kudus":[149001,174,4013,479153,62834,8921,4720,48525,11689,101150,7748,412],"kudeja":[155602,330603,694831,2],"kudorutun":[338008],"kudoratun":[338075],"kudiya":[370288],"kudorotun":[781245],"kudosiya":[895842,49,140037]};

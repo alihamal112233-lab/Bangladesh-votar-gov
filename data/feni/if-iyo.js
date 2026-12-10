@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:iyo"]={"iyokub":[55506]};
+window.__idx=window.__idx||{};window.__idx["f:iyo"]={"iyokub":[55506],"iyosin":[1061163,63306]};

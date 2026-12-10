@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:bra"]={"brakson":[564186]};
+window.__idx=window.__idx||{};window.__idx["m:bra"]={"brakson":[564186],"brasolj":[1243494],"bransa":[1244444]};

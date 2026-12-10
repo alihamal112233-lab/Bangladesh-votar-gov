@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:kap"]={"kapi":[80967,47427,543061,90063],"kapayet":[183847],"kapil":[183923,41575,100823],"kapiya":[243595,47912],"kapa":[449692],"kaptan":[481761]};
+window.__idx=window.__idx||{};window.__idx["n:kap"]={"kapi":[80967,47427,543061,90063],"kapayet":[183847],"kapil":[183923,41575,100823],"kapiya":[243595,47912,692248,204282],"kapa":[449692],"kaptan":[481761],"kapasiya":[824174]};

@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:kse"]={"ksetribasi":[265965],"ksemotara":[462450],"ksetri":[769775]};
+window.__idx=window.__idx||{};window.__idx["m:kse"]={"ksetribasi":[265965],"ksemotara":[462450,510208,124638,62031],"ksetri":[769775,210565],"ksent":[901555],"ksetribala":[972769],"ksemon":[1011911,2,2],"ksem":[1128242,34,4],"ksema":[1144626],"ksemokori":[1179145,115]};

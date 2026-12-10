@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:ehe"]={"ehetesamul":[75489],"ehesak":[144091,140],"ehesan":[168160],"ehet":[759125,11]};
+window.__idx=window.__idx||{};window.__idx["f:ehe"]={"ehetesamul":[75489,1124156],"ehesak":[144091,140,745951],"ehesan":[168160],"ehet":[759125,11]};

@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:bko"]={"bkor":[122330,543450]};
+window.__idx=window.__idx||{};window.__idx["f:bko"]={"bkor":[122330,543450,192747,97,77767,119570,29752,136672,14888,7280,43216,22731]};

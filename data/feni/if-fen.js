@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:fen"]={"fenu":[187152,31352],"fenju":[291124,1444,142476,88519,228059],"feni":[353888],"fenoju":[751614]};
+window.__idx=window.__idx||{};window.__idx["f:fen"]={"fenu":[187152,31352],"fenju":[291124,1444,142476,88519,228059],"feni":[353888],"fenoju":[751614,109965],"fenubi":[1271620]};

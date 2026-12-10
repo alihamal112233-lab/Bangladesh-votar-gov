@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["m:goy"]={"goyona":[258026,16,381777],"goyotri":[426890],"goyosbori":[610697],"goyesbori":[729603,15603]};
+window.__idx=window.__idx||{};window.__idx["m:goy"]={"goyona":[258026,16,381777,448984,66313,374,27635,69431,476,136,43533,13537],"goyotri":[426890],"goyosbori":[610697],"goyesbori":[729603,15603,129035,45618,59881,275969],"goyi":[922188],"goyanodhon":[957206],"goyan":[957404],"goyarosboyi":[972210],"goyesbobi":[1104619],"goyanti":[1132091]};

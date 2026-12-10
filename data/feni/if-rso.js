@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:rso"]={"rsoma":[788241]};
+window.__idx=window.__idx||{};window.__idx["f:rso"]={"rsoma":[788241,490555,50864],"rsodar":[828799]};

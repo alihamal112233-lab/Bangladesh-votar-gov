@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:kak"]={"kakesom":[244522],"kakosem":[256066],"kakalu":[282347],"kaktik":[737859]};
+window.__idx=window.__idx||{};window.__idx["f:kak"]={"kakesom":[244522],"kakosem":[256066],"kakalu":[282347],"kaktik":[737859],"kakobad":[1292548]};

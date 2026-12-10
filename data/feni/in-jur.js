@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:jur"]={"jurat":[128178],"juran":[496643,237619,329],"juru":[647573],"juriya":[812815]};
+window.__idx=window.__idx||{};window.__idx["n:jur"]={"jurat":[128178],"juran":[496643,237619,329,538575],"juru":[647573],"juriya":[812815,131982,254932],"juron":[967331,289307,26031]};

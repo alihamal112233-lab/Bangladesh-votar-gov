@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:mey"]={"meyoder":[226611]};
+window.__idx=window.__idx||{};window.__idx["f:mey"]={"meyoder":[226611],"meyod":[828010,14],"meyad":[828022],"meyamot":[980614]};

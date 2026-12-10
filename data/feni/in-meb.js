@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:meb"]={"mebasbera":[25245],"mebo":[613277]};
+window.__idx=window.__idx||{};window.__idx["n:meb"]={"mebasbera":[25245],"mebo":[613277],"mebin":[1198037,130335]};

@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["n:dop"]={"dopadar":[759338]};
+window.__idx=window.__idx||{};window.__idx["n:dop"]={"dopadar":[759338],"dopti":[1098382]};

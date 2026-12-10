@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:nuj"]={"nujorul":[558829,7063],"nuja":[643088],"nujum":[743665],"nuju":[805865]};
+window.__idx=window.__idx||{};window.__idx["f:nuj"]={"nujorul":[558829,7063,433444,251112],"nuja":[643088],"nujum":[743665,497784],"nuju":[805865,204226,205163,4],"nuj":[1211886]};

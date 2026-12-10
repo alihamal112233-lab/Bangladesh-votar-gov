@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:mim"]={"mim":[265083,550656]};
+window.__idx=window.__idx||{};window.__idx["f:mim"]={"mim":[265083,550656],"miminul":[1053967]};

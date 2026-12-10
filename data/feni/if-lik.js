@@ -1,1 +1,1 @@
-window.__idx=window.__idx||{};window.__idx["f:lik"]={"likoyot":[32171],"liku":[815759,147]};
+window.__idx=window.__idx||{};window.__idx["f:lik"]={"likoyot":[32171,948403],"liku":[815759,147],"likunj":[1170712]};
