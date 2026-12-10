@@ -42,10 +42,13 @@ input:focus,select:focus{outline:none;border-color:#0e7a5f;box-shadow:0 0 0 4px 
 .badge{background:#e5f4ec;color:#0e7a5f;border:1px solid #bfe3d2;font-weight:700;font-size:13px;border-radius:999px;padding:2px 10px;white-space:nowrap}
 .meta{font-size:14px;color:#3c5a4f;margin-top:2px}
 .copybtn{margin-top:8px;background:#eef7f2;border:1.5px solid #bfe3d2;color:#0b5563;border-radius:8px;padding:6px 14px;font-family:inherit;font-size:14px;cursor:pointer}
-.details{display:none;margin-top:10px;border-top:1px dashed #dcebe4;padding-top:8px;font-size:14px}
-.details.open{display:block}
-.details div{display:flex;gap:8px;padding:2px 0}
-.details b{min-width:110px;color:#0b5563}
+.details{display:none;margin-top:10px;border-top:1px dashed #dcebe4;padding-top:10px}
+.details.open{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.info-card{background:#f7fbf9;border:1px solid #e2efe9;border-radius:10px;padding:8px 10px}
+.info-card b{display:block;font-size:11.5px;color:#5b7a6d;font-weight:600;margin-bottom:2px}
+.info-card span{font-size:14px;color:#17352b;word-break:break-word}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:#f0f7f3;border:1px solid #d7e9e0;color:#0b5563;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:600}
 .morebtn{background:none;border:none;color:#0e7a5f;font-family:inherit;font-size:14px;cursor:pointer;padding:4px 0;font-weight:600}
 .pager{display:flex;gap:10px;align-items:center;justify-content:center;margin:16px 0}
 .pager button{padding:9px 18px;border-radius:9px;border:1.5px solid #c4d8cf;background:#fff;font-family:inherit;font-size:15px;cursor:pointer}
@@ -303,12 +306,23 @@ async function runSearch(p){ page=p; const seq=++searchSeq;
   renderPage(page);
 }
 function detHTML(rec){ const r=rec.r,a=rec.a||{};
-  return '<div><b>ভোটার নম্বর</b><span>'+bnNum(r[4])+'</span></div>'
-  +'<div><b>ক্রমিক</b><span>'+bnNum(r[2])+'</span></div>'
-  +'<div><b>জন্ম তারিখ</b><span>'+bnNum(r[8])+' (বয়স '+bnNum(r[10])+')</span></div>'
-  +'<div><b>পেশা</b><span>'+r[7]+'</span></div>'
-  +'<div><b>ডাকঘর</b><span>'+(a.post_office||'')+'</span></div>'
-  +'<div><b>ঠিকানা</b><span>'+r[11]+'</span></div>'; }
+  const upa=(META.upazilas.find(u=>u.en===a.upa)||{}).bn||'';
+  const items=[
+    ['ভোটার নম্বর', bnNum(r[4])],
+    ['ক্রমিক নং', bnNum(r[2])],
+    ['জন্ম তারিখ', bnNum(r[8])],
+    ['বয়স', bnNum(r[10])+' বছর'],
+    ['লিঙ্গ', genderBn(r[1])],
+    ['পেশা', r[7]||'—'],
+    ['জেলা', curDistrict.bn],
+    ['উপজেলা', upa||'—'],
+    ['ইউনিয়ন', (a.union_bn||rec.u)||'—'],
+    ['ওয়ার্ড', a.ward?bnNum(a.ward):'—'],
+    ['ভোটার এলাকা', a.name||'—'],
+    ['ডাকঘর', a.post_office||'—'],
+    ['ঠিকানা', r[11]||'—']
+  ];
+  return items.map(([k,v])=>'<div class="info-card"><b>'+k+'</b><span>'+v+'</span></div>').join(''); }
 function genderBn(g){ return g==='Male'?'পুরুষ':g==='Female'?'মহিলা':'হিজড়া'; }
 function renderPage(p){ page=p; const per=50; const total=lastResults.length;
   const pages=Math.max(1,Math.ceil(total/per));
@@ -317,6 +331,7 @@ function renderPage(p){ page=p; const per=50; const total=lastResults.length;
     return '<div class="result"><div class="top"><h3>'+r[3]+'</h3>'+(rec.pct==null?'':'<span class="badge">মিল: '+bnNum(rec.pct)+'%</span>')+'</div>'
     +'<div class="meta">পিতা: '+r[5]+' · মাতা: '+r[6]+'</div>'
     +'<div class="meta"><span class="locpart">'+curDistrict.bn+' · '+((META.upazilas.find(u=>u.en===a.upa)||{}).bn||'')+' · '+(a.union_bn||rec.u)+' · '+(a.ward?'ওয়ার্ড '+bnNum(a.ward)+' · ':'')+(a.name||'')+' · '+genderBn(r[1])+'</span> · জন্ম: '+bnNum(r[8])+'</div>'
+    +'<div class="chips"><span class="chip">ক্রমিক নং: '+bnNum(r[2])+'</span><span class="chip">ভোটার নং: '+bnNum(r[4])+'</span><span class="chip">জন্মসাল: '+bnNum(r[9])+'</span></div>'
     +'<div class="card-actions"><button class="morebtn" onclick="toggleDet(this)">বিস্তারিত দেখুন ▾</button>'
     +'<button class="copybtn" onclick="copyRec(this)" data-i="'+((p-1)*per+i)+'">কপি</button></div>'
     +'<div class="details">'+detHTML(rec)+'</div></div>'; }).join('');
