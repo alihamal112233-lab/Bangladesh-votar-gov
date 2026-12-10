@@ -1,0 +1,6 @@
+Type,Method,URL/Secret,Source
+Endpoint,UNKNOWN,https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js,https://voter-search-bd.web.app/
+Endpoint,UNKNOWN,https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js,https://voter-search-bd.web.app/
+Endpoint,UNKNOWN,https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js,https://voter-search-bd.web.app/
+Secret/API Key,,AIzaSyDT-KMcS6_2T3j7moyTOjUeQ94VpP2GezY,https://voter-search-bd.web.app/
+Google API Key,,AIzaSyDT-KMcS6_2T3j7moyTOjUeQ94VpP2GezY,https://voter-search-bd.web.app/

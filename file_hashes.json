@@ -1,0 +1,22 @@
+{
+    "script_2_sample.js": {
+        "sha256": "681541cc90314f042d5f7ca13b2c38606a4e83c5a8bcbe7b6b4dd3c624fbf6d3",
+        "url": "https://voter-search-bd.web.app/sample.js",
+        "size": 3897
+    },
+    "script_1_meta.js": {
+        "sha256": "a93e7eb1eb2256172e888d18344bd1417655580a8a919e7a0703077c64eae957",
+        "url": "https://voter-search-bd.web.app/meta.js",
+        "size": 469353
+    },
+    "script_3_search-core.js": {
+        "sha256": "2bcfbf185c5500f51d8e8dbf095fa29a48570be61bd08b3deb9025e52bef3876",
+        "url": "https://voter-search-bd.web.app/search-core.js",
+        "size": 13105
+    },
+    "index.html": {
+        "sha256": "066701456160dc686860781e840f63f2072598817807782b38f7dbc52ccaf233",
+        "url": "https://voter-search-bd.web.app/",
+        "size": 44650
+    }
+}

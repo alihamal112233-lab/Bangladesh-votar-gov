@@ -1,0 +1,46 @@
+{
+    "target_url": "https://voter-search-bd.web.app/",
+    "domain": "voter-search-bd.web.app",
+    "discovered_panels": [
+        {
+            "url": "https://voter-search-bd.web.app/admin.html",
+            "path": "admin.html",
+            "status": 200,
+            "title": "প্যাকেজ অ্যাডমিন — ভোটার সার্চ",
+            "size": 9563,
+            "redirect": ""
+        }
+    ],
+    "extracted_apis": [
+        {
+            "type": "Endpoint",
+            "method": "UNKNOWN",
+            "url": "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js",
+            "source": "https://voter-search-bd.web.app/"
+        },
+        {
+            "type": "Endpoint",
+            "method": "UNKNOWN",
+            "url": "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js",
+            "source": "https://voter-search-bd.web.app/"
+        },
+        {
+            "type": "Endpoint",
+            "method": "UNKNOWN",
+            "url": "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js",
+            "source": "https://voter-search-bd.web.app/"
+        },
+        {
+            "type": "Secret/API Key",
+            "raw": "AIzaSyDT-KMcS6_2T3j7moyTOjUeQ94VpP2GezY",
+            "url": "AIzaSyDT-KMcS6_2T3j7moyTOjUeQ94VpP2GezY",
+            "source": "https://voter-search-bd.web.app/"
+        },
+        {
+            "type": "Google API Key",
+            "raw": "AIzaSyDT-KMcS6_2T3j7moyTOjUeQ94VpP2GezY",
+            "url": "AIzaSyDT-KMcS6_2T3j7moyTOjUeQ94VpP2GezY",
+            "source": "https://voter-search-bd.web.app/"
+        }
+    ]
+}

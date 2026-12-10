@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<html lang="bn">
+<head>
+<meta charset="UTF-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ভোটার তালিকা ২০২৫ — নোয়াখালী ও ফেনী জেলা</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;background:#f2f7f5;color:#17352b;line-height:1.55}
+header{background:linear-gradient(135deg,#0b5563,#0e7a5f);color:#fff;padding:22px 16px 18px;text-align:center}
+header h1{font-size:clamp(20px,4.5vw,30px);margin-bottom:4px}
+header p{opacity:.92;font-size:14px}
+.stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.stats span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:4px 12px;border-radius:999px;font-size:13px}
+main{max-width:860px;margin:0 auto;padding:16px 12px 40px}
+.card{background:#fff;border:1px solid #dcebe4;border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(11,85,99,.06)}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+input,select{width:100%;padding:11px 12px;border:1.5px solid #c4d8cf;border-radius:10px;font-size:16px;font-family:inherit;background:#fbfdfc}
+input:focus,select:focus{outline:2px solid #0e7a5f;border-color:#0e7a5f}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.gbtns{display:flex;gap:8px;margin-top:4px}
+.gbtns button{flex:1;padding:10px 4px;border-radius:10px;border:1.5px solid #c4d8cf;background:#fbfdfc;font-family:inherit;font-size:15px;cursor:pointer}
+.gbtns button.on{background:#0e7a5f;color:#fff;border-color:#0e7a5f}
+.actions{display:flex;gap:10px;margin-top:16px}
+.btn{flex:1;padding:13px;border:none;border-radius:10px;font-size:17px;font-family:inherit;cursor:pointer;font-weight:700}
+.btn.search{background:#0e7a5f;color:#fff}
+.btn.clear{background:#eef4f1;color:#0b5563;border:1.5px solid #c4d8cf}
+#status{margin:14px 2px;font-size:15px;color:#0b5563}
+.result{background:#fff;border:1px solid #dcebe4;border-radius:12px;padding:13px 14px;margin-bottom:10px;box-shadow:0 1px 6px rgba(11,85,99,.05)}
+.result .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.result h3{font-size:17px}
+.badge{background:#e5f4ec;color:#0e7a5f;border:1px solid #bfe3d2;font-weight:700;font-size:13px;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.meta{font-size:14px;color:#3c5a4f;margin-top:2px}
+.copybtn{margin-top:8px;background:#eef7f2;border:1.5px solid #bfe3d2;color:#0b5563;border-radius:8px;padding:6px 14px;font-family:inherit;font-size:14px;cursor:pointer}
+.details{display:none;margin-top:10px;border-top:1px dashed #dcebe4;padding-top:8px;font-size:14px}
+.details.open{display:block}
+.details div{display:flex;gap:8px;padding:2px 0}
+.details b{min-width:110px;color:#0b5563}
+.morebtn{background:none;border:none;color:#0e7a5f;font-family:inherit;font-size:14px;cursor:pointer;padding:4px 0;font-weight:600}
+.pager{display:flex;gap:10px;align-items:center;justify-content:center;margin:16px 0}
+.pager button{padding:9px 18px;border-radius:9px;border:1.5px solid #c4d8cf;background:#fff;font-family:inherit;font-size:15px;cursor:pointer}
+.pager button:disabled{opacity:.4}
+#loginView{max-width:420px;margin:34px auto}
+.mobile-line{display:none}
+.more-toggle{display:none}
+@media(max-width:560px){
+  header h1{font-size:3.55vw;white-space:nowrap;letter-spacing:-.3px}
+  header p.sub, header .stats{display:none}
+  .mobile-line{display:block;font-size:16px;font-weight:600;opacity:1;margin-top:2px}
+  .more-filters{display:none}
+  .more-filters.open{display:block}
+  .more-toggle{display:block;width:100%;margin-top:12px;padding:11px;border-radius:10px;border:1.5px solid #c4d8cf;background:#eef7f2;color:#0b5563;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
+  #userBar .em{display:none}
+}
+@media(min-width:561px){ .more-filters{display:contents} }
+#userBar{justify-content:flex-end;background:none;border:none;padding:0 2px;margin-bottom:8px}
+.avatar{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#0e7a5f;margin-right:8px;flex:none}
+.copybtn{margin-top:6px;background:none;border:none;color:#0e7a5f;font-weight:700;font-size:15px;padding:2px 0;cursor:pointer;font-family:inherit}
+.card-actions{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+#loginView h2{text-align:center;margin-bottom:6px;color:#0b5563}
+#loginView p{text-align:center;font-size:14px;color:#3c5a4f;margin-bottom:8px}
+.err{color:#b3261e;font-size:14px;min-height:20px;text-align:center}
+#userBar{display:flex;justify-content:space-between;align-items:center;background:#e5f4ec;border:1px solid #bfe3d2;border-radius:10px;padding:8px 14px;margin-bottom:12px;font-size:14px}
+#userBar button{background:none;border:1.5px solid #0e7a5f;color:#0b5563;border-radius:8px;padding:4px 12px;font-family:inherit;cursor:pointer}
+#logoutBtn{margin-left:0}
+#upaRotate{display:inline-block;transition:opacity .45s ease}
+#upaSelect{margin:0;max-width:none}
+#logoutBtn{display:inline-flex;align-items:center;justify-content:center;padding:6px 9px}
+#buyBtn.icon-only{display:inline-flex;align-items:center;justify-content:center;padding:6px 9px;color:#0e7a5f}
+.pkg{cursor:pointer}
+.pkg.sel{background:#e5f4ec;border-color:#0b5563;box-shadow:0 0 0 2px #0e7a5f inset}
+#trxMsg{color:#0b5563;font-size:14px;text-align:center;min-height:20px;margin-top:8px}
+@media(max-width:560px){#userBar{gap:8px;padding:8px 10px}#gateInfo{font-size:12px}}
+#userEmail{display:none}
+footer{text-align:center;font-size:13px;color:#5b7a6d;padding:0 12px 26px}
+.loading{text-align:center;padding:22px;font-size:16px;color:#0b5563}
+
+#loginOverlay,#pkgModal{position:fixed;inset:0;background:rgba(6,40,32,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.loginCard{background:#fff;border-radius:14px;padding:22px 20px;max-width:360px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.25);max-height:92vh;overflow:auto}
+.loginCard h2{text-align:center;color:#0b5563;margin:0 0 6px}
+.loginCard p{text-align:center;font-size:14px;color:#3c5a4f}
+.loginCard label{display:block;font-size:13px;margin:10px 0 4px;color:#0b5563}
+.loginCard input{width:100%;padding:10px;border:1.5px solid #bcd8cc;border-radius:8px;font-family:inherit;font-size:15px;box-sizing:border-box}
+.linkbtn{background:none;border:none;color:#0e7a5f;font-family:inherit;cursor:pointer;margin-top:10px;font-size:14px;text-decoration:underline}
+.pkg{display:flex;justify-content:space-between;border:1.5px solid #0e7a5f;border-radius:10px;padding:10px 14px;margin:8px 0;font-size:16px;color:#0b5563}
+.bkash{text-align:center;font-size:16px}
+.bkash .linkbtn{width:auto;margin:0 0 0 6px}
+.steps{font-size:14px;text-align:left !important;line-height:1.7}
+#gateInfo{font-size:13px;color:#0b5563;white-space:nowrap}
+
+.result.locked .locpart{display:inline-block;filter:blur(5px);-webkit-filter:blur(5px);user-select:none;pointer-events:none}
+.result.locked .card-actions{display:none}
+.locknote{margin-top:8px;width:100%;background:#fdf3e3;border:1.5px solid #e8c87a;color:#8a6d1a;border-radius:8px;padding:8px 10px;font-family:inherit;font-size:14px;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+<h1><span id="upaRotate">নোয়াখালী</span> জেলা — চূড়ান্ত ভোটার তালিকা ২০২৫</h1>
+<p class="sub">নাম, পিতার নাম, মাতার নাম, ইউনিয়ন, ওয়ার্ড দিয়ে ভোটার খুঁজুন — বাংলা বা Banglish, দুইভাবেই চলবে</p>
+<p class="mobile-line">নাম বা যেকোন তথ্য দিয়ে সার্চ দাও</p>
+<div class="stats"><span>মোট ভোটার ৩৫,৪৩,২৭৬</span><span>২টি জেলা</span><span>১৩টি উপজেলা</span><span>১,৮০৭টি ভোটার এলাকা</span></div>
+</header>
+<main>
+<!-- APP VIEW -->
+<div id="appView">
+<div id="userBar"><span aria-hidden="true" class="avatar"><svg fill="none" height="20" stroke="#fff" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="20"><circle cx="12" cy="8" fill="#fff" r="4" stroke="none"></circle><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5" fill="#fff" stroke="none"></path></svg></span><span id="gateInfo"></span><span style="display:flex;gap:8px;align-items:center"><button id="buyBtn">প্যাকেজ কিনুন</button><button id="loginOpenBtn" style="display:none">লগইন / রেজিস্টার</button><button aria-label="লগআউট" id="logoutBtn" title="লগআউট"><svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" x2="9" y1="12" y2="12"></line></svg></button></span></div>
+<div class="card">
+<div class="grid">
+<div><label>নাম</label><input id="f_name" placeholder="নাম লিখুন"/></div>
+<div><label>পিতার নাম</label><input id="f_father" placeholder="পিতার নাম লিখুন"/></div>
+<div><label>মাতার নাম</label><input id="f_mother" placeholder="মাতার নাম লিখুন"/></div>
+<div><label>জেলা</label><select aria-label="জেলা বেছে নিন" id="districtSelect"></select></div>
+<div><label>উপজেলা</label><select aria-label="উপজেলা বেছে নিন" id="upaSelect"></select></div>
+<div><label>ইউনিয়ন</label><select id="f_union"><option value="">ইউনিয়ন বেছে নিন (যেমন: চানন্দী)</option></select></div>
+<div class="more-filters" id="moreFilters"><div><label>ওয়ার্ড</label><select id="f_ward"><option value="">সব ওয়ার্ড</option></select></div>
+<div><label>ভোটার এলাকা</label><select id="f_area"><option value="">সব এলাকা</option></select></div>
+<div><label>জন্ম তারিখ</label><input id="f_dob" placeholder="যেমন: 04/02/1995"/></div>
+<div><label>জন্ম সাল</label><input id="f_year" inputmode="numeric" placeholder="যেমন: 1995"/></div>
+<div><label>ভোটার নম্বর</label><input id="f_vno" inputmode="numeric" placeholder="ভোটার নম্বর"/></div>
+<div><label>লিঙ্গ</label>
+<div class="gbtns" id="genderBtns">
+<button class="on" data-g="">সব</button><button data-g="Male">পুরুষ</button><button data-g="Female">মহিলা</button><button data-g="Hijra">হিজড়া</button>
+</div></div>
+</div>
+<button class="more-toggle" id="moreToggle" type="button">আরও ফিল্টার (ওয়ার্ড, এলাকা, জন্ম তারিখ, লিঙ্গ) ▾</button>
+<div class="actions"><button class="btn search" id="searchBtn">🔍 খুঁজুন</button><button class="btn clear" id="clearBtn">মুছে ফেলুন</button></div>
+</div>
+<div id="status"></div>
+<div id="results"></div>
+<div class="pager" id="pager" style="display:none"><button id="prevBtn">← আগের</button><span id="pageInfo"></span><button id="nextBtn">পরের →</button></div>
+</div>
+</div></main>
+<footer>তথ্যসূত্র: নোয়াখালী জেলার ৯টি উপজেলা ও ফেনী জেলার ছাগলনাইয়া, ফুলগাজী, পরশুরাম ও ফেনী সদর উপজেলার চূড়ান্ত ভোটার তালিকা (প্রকাশ: ২৪/১১/২০২৫)</footer>
+<div id="loginOverlay"><div class="loginCard">
+<h2>ভোটার সার্চ</h2><p>প্যাকেজ কিনতে লগইন করুন — নতুন হলে Gmail দিয়ে রেজিস্টার করুন।<br/>প্যাকেজ ছাড়া শুধু নাম, বাবা-মায়ের নাম ও জন্ম তারিখ দেখা যাবে।</p>
+<label>Gmail ঠিকানা</label><input autocomplete="email" id="loginId" inputmode="email" placeholder="যেমন: yourname@gmail.com" type="email"/>
+<label>পাসওয়ার্ড</label><input autocomplete="current-password" id="loginPass" placeholder="অন্তত ৬ অক্ষর" type="password"/>
+<div class="err" id="loginErr"></div>
+<button class="btn search" id="loginBtn" style="width:100%">লগইন</button>
+<button class="linkbtn" id="modeToggle" style="width:100%">অ্যাকাউন্ট নেই? রেজিস্টার করুন</button>
+<button class="btn clear" id="loginClose" style="width:100%;margin-top:8px">বন্ধ করুন</button>
+</div></div>
+<div id="pkgModal"><div class="loginCard">
+<h2>প্যাকেজ কিনুন</h2>
+<p>আনলিমিটেড সার্চের প্যাকেজ নিন:</p>
+<div class="pkg sel" data-pkg="10d"><b>১০ দিন</b><span>১০০ টাকা</span></div>
+<div class="pkg" data-pkg="30d"><b>৩০ দিন</b><span>২০০ টাকা</span></div>
+<p class="bkash">বিকাশ (Personal)<br/><b>01303513248</b><button class="linkbtn" id="bkashCopy">নম্বর কপি</button></p>
+<button class="btn search" id="pkgLoginBtn" style="width:100%;display:none;margin-bottom:8px">প্যাকেজ কিনতে লগইন / রেজিস্টার করুন</button>
+<p class="steps">১) প্যাকেজ বেছে এই নম্বরে Send Money করুন<br/>২) Transaction ID আর যে নম্বর থেকে পাঠিয়েছেন সেটা নিচে বসিয়ে জমা দিন<br/>৩) যাচাই শেষে প্যাকেজ চালু হবে — পেজ রিফ্রেশ করে দেখুন</p>
+<label style="display:block;font-size:13px;margin:10px 0 4px;color:#0b5563">যে নম্বর থেকে টাকা পাঠিয়েছেন</label>
+<input id="senderNo" inputmode="tel" placeholder="যেমন: 01XXXXXXXXX" style="width:100%;padding:10px;border:1.5px solid #bcd8cc;border-radius:8px;font-family:inherit;font-size:15px;box-sizing:border-box"/>
+<label style="display:block;font-size:13px;margin:10px 0 4px;color:#0b5563">বিকাশ Transaction ID</label>
+<input id="trxId" placeholder="যেমন: B7K2X9P4Q1" style="width:100%;padding:10px;border:1.5px solid #bcd8cc;border-radius:8px;font-family:inherit;font-size:15px;box-sizing:border-box;text-transform:uppercase"/>
+<div id="trxMsg"></div>
+<button class="btn search" id="trxSubmit" style="width:100%;margin-top:6px">অনুরোধ জমা দিন</button>
+<button class="btn clear" id="pkgClose" style="width:100%">বন্ধ করুন</button>
+</div></div>
+<script src="script_1_meta.js"></script>
+<script src="script_2_sample.js"></script>
+<script src="script_3_search-core.js"></script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, increment, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig = {apiKey:"AIzaSyDT-KMcS6_2T3j7moyTOjUeQ94VpP2GezY",authDomain:"hatiya-voter-search.firebaseapp.com",projectId:"hatiya-voter-search",storageBucket:"hatiya-voter-search.firebasestorage.app",messagingSenderId:"643634985972",appId:"1:643634985972:web:2f068992553eb428d297a1"};
+const app=initializeApp(firebaseConfig); const auth=getAuth(app); const db=getFirestore(app);
+window.__gate={user:null, used:0, packageUntil:0, ready:false};
+function toEmail(id){ return (id||'').trim().toLowerCase(); }
+window.__fbLogin=async(id,pass)=>{ await signInWithEmailAndPassword(auth,toEmail(id),pass); };
+window.__fbRegister=async(id,pass)=>{ await createUserWithEmailAndPassword(auth,toEmail(id),pass); };
+window.__fbLogout=()=>signOut(auth);
+window.__fbPkgRequest=async(pkg,trx,senderNo)=>{ const u=auth.currentUser; if(!u) throw new Error('no-login');
+  try{ await setDoc(doc(db,'trxIndex',trx),{uid:u.uid, email:u.email, createdAt:Date.now()}); }
+  catch(e){ const err=new Error('duplicate'); err.code='dup'; throw err; }
+  await addDoc(collection(db,'pkgRequests'),{uid:u.uid, email:u.email, pkg:pkg, trxId:trx, senderNo:senderNo||'', status:'pending', createdAt:Date.now()}); };
+window.__fbConsume=async()=>{ if(!auth.currentUser) return; window.__gate.used=(window.__gate.used||0)+1; window.__noLock=1; if(window.__gateUI) window.__gateUI(); try{ await updateDoc(doc(db,'users',auth.currentUser.uid),{searchesUsed:increment(1)}); }catch(e){} };
+window.__devUsed=function(){ try{ var n=parseInt(localStorage.getItem('vsDevUsed')||'0',10); return isNaN(n)?0:n; }catch(e){ return 0; } };
+window.__devConsume=function(){ var n=window.__devUsed()+1; try{ localStorage.setItem('vsDevUsed',String(n)); }catch(e){} window.__noLock=1; if(window.__gateUI) window.__gateUI(); };
+window.__devId=function(){ try{ var id=localStorage.getItem('vsDevId'); if(!id){ id='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,10); localStorage.setItem('vsDevId',id); } return id; }catch(e){ return 'unknown'; } };
+window.__devKind=function(){ try{ return /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'মোবাইল':'ডেস্কটপ'; }catch(e){ return 'ডেস্কটপ'; } };
+window.__devStat=function(){ try{ setDoc(doc(db,'devicestats',window.__devId()),{count:increment(1), lastAt:Date.now(), kind:window.__devKind()},{merge:true}).catch(function(){}); }catch(e){} };
+try{ if(!localStorage.getItem('vsVisited')){ localStorage.setItem('vsVisited','1'); setDoc(doc(db,'stats','visitors'),{count:increment(1), updatedAt:Date.now()},{merge:true}).catch(function(){}); } }catch(e){}
+onAuthStateChanged(auth, async(u)=>{ const g=window.__gate; g.user=u; g.used=0; g.packageUntil=0;
+  if(u){ try{ const ref=doc(db,'users',u.uid); let snap=await getDoc(ref);
+    if(!snap.exists()){ await setDoc(ref,{email:u.email, searchesUsed:0, packageUntil:null, createdAt:Date.now()}); snap=await getDoc(ref); }
+    const d=snap.data()||{}; g.used=d.searchesUsed||0; const pu=d.packageUntil; g.packageUntil=pu? (pu.toMillis? pu.toMillis() : pu) : 0;
+  }catch(e){} }
+  g.ready=true; if(window.__gateUI) window.__gateUI(); });
+</script>
+<script>
+/* District config: add future districts here (and in build_site_data_v5.py).
+   Noakhali keeps its original paths (meta.js, data/) so cached pages keep working. */
+const DISTRICTS=[
+ {slug:'noakhali', bn:'নোয়াখালী', base:'data/', meta:'meta.js', sample:'sample.js', unionExample:'চানন্দী'},
+ {slug:'feni', bn:'ফেনী', base:'data/feni/', meta:'meta-feni.js', sample:'sample-feni.js', unionExample:'ঘোপাল'}
+];
+let curDistrict=DISTRICTS[0];
+let META=window.__meta;
+/* Cache by full path: chunk/index holder keys (e.g. __chunk["0"]) repeat across
+   districts, so same-key loads are chained to avoid reading another district's file. */
+const __fileCache={}, __keyChain={};
+function loadDataFile(name, obj, key){ if(__fileCache[name]) return __fileCache[name];
+  const ck=obj+':'+key; const prev=__keyChain[ck]||Promise.resolve();
+  const p=prev.then(()=>new Promise((resolve)=>{ const s=document.createElement('script'); s.src=name;
+    s.onload=()=>resolve(window[obj] ? window[obj][key] : undefined);
+    s.onerror=()=>resolve(undefined); document.head.appendChild(s); }));
+  __keyChain[ck]=p.catch(()=>{});
+  __fileCache[name]=p; return p; }
+const env={ loadText: async (name,obj,key)=>{ const b64=await loadDataFile(name,obj,key); const bin=atob(b64); const bytes=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i); const ds=new DecompressionStream('deflate'); return await new Response(new Blob([bytes]).stream().pipeThrough(ds)).text(); }, loadObj: (name,obj,key)=>loadDataFile(name,obj,key) };
+let searcher=createSearcher(env, META, curDistrict.base);
+
+const bnNum=n=>String(n).replace(/[0-9]/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const $=id=>document.getElementById(id);
+let gender='';
+const unionSel=$('f_union'), wardSel=$('f_ward'), areaSel=$('f_area'), upaSel=$('upaSelect');
+function buildUpaOptions(){ upaSel.innerHTML=''; const o=document.createElement('option'); o.value=''; o.textContent='সব উপজেলা'; upaSel.appendChild(o);
+  META.upazilas.forEach(u=>{ const p=document.createElement('option'); p.value=u.en; p.textContent=u.bn; upaSel.appendChild(p); }); }
+buildUpaOptions();
+(function(){ const el=$('upaRotate'); if(!el) return; const names=DISTRICTS.map(d=>d.bn); let i=0;
+  setInterval(()=>{ el.style.opacity='0'; setTimeout(()=>{ i=(i+1)%names.length; el.textContent=names[i]; el.style.opacity='1'; },450); },2800); })();
+function buildUnionOptions(){ const upa=upaSel.value; const cur=unionSel.value;
+  unionSel.innerHTML='<option value="">ইউনিয়ন বেছে নিন (যেমন: '+curDistrict.unionExample+')</option>';
+  const bnCount={}; META.unions.forEach(u=>bnCount[u.bn]=(bnCount[u.bn]||0)+1);
+  META.unions.filter(u=>!upa||u.upa===upa).forEach(u=>{ const o=document.createElement('option'); o.value=u.key;
+    o.textContent=u.bn+(bnCount[u.bn]>1?' — '+u.upa_short:'')+' ('+bnNum(u.count)+')'; unionSel.appendChild(o); });
+  if([...unionSel.options].some(o=>o.value===cur)) unionSel.value=cur;
+}
+function refreshWardArea(){ const u=unionSel.value;
+  wardSel.innerHTML='<option value="">সব ওয়ার্ড</option>'; areaSel.innerHTML='<option value="">সব এলাকা</option>';
+  const wards=new Set(), areas=[];
+  Object.entries(META.areas).forEach(([code,a])=>{ if(!u||a.union_key===u){ if(a.ward)wards.add(a.ward); areas.push([code,a]); } });
+  [...wards].sort((a,b)=>a-b).forEach(w=>{ const o=document.createElement('option'); o.value=w; o.textContent='ওয়ার্ড '+bnNum(w); wardSel.appendChild(o); });
+  areas.sort((a,b)=>a[0].localeCompare(b[0])).forEach(([code,a])=>{ const o=document.createElement('option'); o.value=code; o.textContent=a.name; areaSel.appendChild(o); });
+}
+buildUnionOptions();
+refreshWardArea();
+unionSel.onchange=()=>{ refreshWardArea(); scheduleSearch(); };
+upaSel.onchange=()=>{ buildUnionOptions(); refreshWardArea();
+  const hasQ=['f_name','f_father','f_mother','f_dob','f_year','f_vno'].some(id=>$(id).value.trim())||unionSel.value||gender;
+  if(hasQ) scheduleSearch(); else loadDefault(); };
+wardSel.onchange=scheduleSearch; areaSel.onchange=scheduleSearch;
+document.querySelectorAll('#genderBtns button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('#genderBtns button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); gender=b.dataset.g; scheduleSearch(); });
+['f_name','f_father','f_mother','f_dob','f_year','f_vno'].forEach(id=>$(id).addEventListener('input',scheduleSearch));
+$('clearBtn').onclick=()=>{ ['f_name','f_father','f_mother','f_dob','f_year','f_vno'].forEach(id=>$(id).value=''); upaSel.value=''; buildUnionOptions(); unionSel.value=''; gender=''; document.querySelectorAll('#genderBtns button').forEach((x,i)=>x.classList.toggle('on',i===0)); refreshWardArea(); $('results').innerHTML=''; $('status').textContent=''; $('pager').style.display='none'; loadDefault(); };
+let page=1, lastResults=[], searchTimer=null, searchSeq=0;
+$('moreToggle').onclick=()=>{ const mf=$('moreFilters'); mf.classList.toggle('open'); $('moreToggle').textContent=mf.classList.contains('open')?'আরও ফিল্টার ▴':'আরও ফিল্টার (ওয়ার্ড, এলাকা, জন্ম তারিখ, লিঙ্গ) ▾'; };
+let defaultLoaded=false;
+if(!defaultLoaded){ defaultLoaded=true; loadDefault(); }
+async function loadDefault(){ const upa=upaSel.value; const slug=curDistrict.slug;
+  try{ $('status').textContent='তালিকা লোড হচ্ছে…';
+    let recs, label;
+    if(!upa){ recs=(window.__curSample||[]).map(r=>({r, u:META.areas[r[0]].union_key, a:META.areas[r[0]], pct:null, _det:true})); label=recs.length?recs[0].a.union_bn:''; }
+    else { const info=META.unions.find(u=>u.upa===upa); if(!info) return; recs=await searcher.scanFirst([[info.start, info.end]], 10); recs.forEach(rec=>{ rec.u=rec.a.union_key; rec.pct=null; }); label=info.bn; }
+    if(slug!==curDistrict.slug) return;
+    lastResults=recs;
+    renderPage(1);
+    requestAnimationFrame(()=>{
+      if(slug!==curDistrict.slug) return;
+      const first=document.querySelector('#results .result');
+      if(first){
+        const cardH=first.offsetHeight+10;
+        const avail=window.innerHeight-(first.getBoundingClientRect().top)-8;
+        let n=Math.max(1,Math.floor(avail/cardH));
+        if(n<lastResults.length){ lastResults=lastResults.slice(0,n); renderPage(1); }
+        $('status').textContent='নমুনা হিসেবে '+label+'-এর '+bnNum(lastResults.length)+' জন ভোটার দেখানো হচ্ছে — উপরে সার্চ করলেই তোমার ফলাফল আসবে';
+      }
+    });
+  }catch(e){ if(slug===curDistrict.slug) $('status').textContent=''; }
+}
+function scheduleSearch(){ /* auto-search off: searches count only via the search button / Enter */ }
+$('searchBtn').onclick=()=>runSearch(1);
+$('prevBtn').onclick=()=>{ if(page>1) renderPage(page-1); };
+$('nextBtn').onclick=()=>{ if(page<Math.ceil(lastResults.length/50)) renderPage(page+1); };
+async function runSearch(p){ page=p; const seq=++searchSeq;
+  const name=$('f_name').value.trim(), father=$('f_father').value.trim(), mother=$('f_mother').value.trim();
+  const union=unionSel.value, ward=wardSel.value, area=areaSel.value;
+  const dob=$('f_dob').value.trim(), year=$('f_year').value.trim(), vno=$('f_vno').value.trim();
+  if(!name&&!father&&!mother&&!union&&!ward&&!area&&!dob&&!year&&!vno&&!gender){ $('status').textContent='কিছু লিখুন বা ফিল্টার বেছে নিন — তাহলেই ফলাফল আসবে'; $('results').innerHTML=''; $('pager').style.display='none'; return; }
+  $('status').textContent='খোঁজা হচ্ছে…';
+  $('results').innerHTML=''; $('pager').style.display='none';
+  const q={name, father, mother, unionKey:union, upa:upaSel.value, ward, area, gender, dob, year, vno};
+  let res; try{ res=await searcher.search(q); }catch(e){ if(seq===searchSeq) $('status').textContent='আবার চেষ্টা করুন'; return; }
+  if(seq!==searchSeq) return;
+  if(res.error==='vno_short'){ $('status').textContent='ভোটার নম্বর দিয়ে খুঁজতে অন্তত প্রথম ৬টি সংখ্যা লিখুন'; lastResults=[]; renderPage(1); return; }
+  lastResults=res.results; lastResults.forEach(rec=>{ rec.u=rec.a?rec.a.union_key:''; });
+  $('status').textContent=res.capped? 'প্রায় '+bnNum(res.capped)+' জন মিলেছে — সবচেয়ে বেশি মিলেছে এমন '+bnNum(lastResults.length)+' জন দেখানো হচ্ছে। বাবা/মায়ের নাম বা ইউনিয়ন যোগ করলে আরও নিখুঁত ফলাফল পাবেন' : res.truncated? 'প্রথম '+bnNum(lastResults.length)+' জন দেখানো হচ্ছে — নাম বা আরও ফিল্টার দিয়ে নির্দিষ্ট করে খুঁজুন' : 'মোট '+bnNum(lastResults.length)+' জন ভোটার পাওয়া গেছে';
+  renderPage(page);
+}
+function detHTML(rec){ const r=rec.r,a=rec.a||{};
+  return '<div><b>ভোটার নম্বর</b><span>'+bnNum(r[4])+'</span></div>'
+  +'<div><b>ক্রমিক</b><span>'+bnNum(r[2])+'</span></div>'
+  +'<div><b>জন্ম তারিখ</b><span>'+bnNum(r[8])+' (বয়স '+bnNum(r[10])+')</span></div>'
+  +'<div><b>পেশা</b><span>'+r[7]+'</span></div>'
+  +'<div><b>ডাকঘর</b><span>'+(a.post_office||'')+'</span></div>'
+  +'<div><b>ঠিকানা</b><span>'+r[11]+'</span></div>'; }
+function genderBn(g){ return g==='Male'?'পুরুষ':g==='Female'?'মহিলা':'হিজড়া'; }
+function renderPage(p){ page=p; const per=50; const total=lastResults.length;
+  const pages=Math.max(1,Math.ceil(total/per));
+  const slice=lastResults.slice((p-1)*per,p*per);
+  $('results').innerHTML=slice.map((rec,i)=>{ const r=rec.r,a=rec.a||{};
+    return '<div class="result"><div class="top"><h3>'+r[3]+'</h3>'+(rec.pct==null?'':'<span class="badge">মিল: '+bnNum(rec.pct)+'%</span>')+'</div>'
+    +'<div class="meta">পিতা: '+r[5]+' · মাতা: '+r[6]+'</div>'
+    +'<div class="meta"><span class="locpart">'+curDistrict.bn+' · '+((META.upazilas.find(u=>u.en===a.upa)||{}).bn||'')+' · '+(a.union_bn||rec.u)+' · '+(a.ward?'ওয়ার্ড '+bnNum(a.ward)+' · ':'')+(a.name||'')+' · '+genderBn(r[1])+'</span> · জন্ম: '+bnNum(r[8])+'</div>'
+    +'<div class="card-actions"><button class="morebtn" onclick="toggleDet(this)">বিস্তারিত দেখুন ▾</button>'
+    +'<button class="copybtn" onclick="copyRec(this)" data-i="'+((p-1)*per+i)+'">কপি</button></div>'
+    +'<div class="details">'+detHTML(rec)+'</div></div>'; }).join('');
+  $('pager').style.display=total>per?'flex':'none';
+  $('pageInfo').textContent='পৃষ্ঠা '+bnNum(p)+' / '+bnNum(pages);
+  $('prevBtn').disabled=p<=1; $('nextBtn').disabled=p>=pages;
+  window.scrollTo({top:$('status').offsetTop-10,behavior:'smooth'});
+}
+async function toggleDet(btn){ const rec=lastResults[Number(btn.dataset.i)]; const d=btn.closest('.result').querySelector('.details'); const opening=!d.classList.contains('open'); if(opening && rec && !rec._det){ btn.textContent='লোড হচ্ছে…'; await searcher.loadDetail(rec); d.innerHTML=detHTML(rec); } d.classList.toggle('open'); btn.textContent=d.classList.contains('open')?'বিস্তারিত লুকান ▴':'বিস্তারিত দেখুন ▾'; }
+async function copyRec(btn){ const rec=lastResults[Number(btn.dataset.i)]; if(rec && !rec._det) await searcher.loadDetail(rec); const r=rec.r,a=rec.a||{};
+  const txt='নাম: '+r[3]+'\nপিতার নাম: '+r[5]+'\nমাতার নাম: '+r[6]+'\nজেলা: '+curDistrict.bn+'\nউপজেলা: '+((META.upazilas.find(u=>u.en===a.upa)||{}).bn||'')+'\nইউনিয়ন: '+(a.union_bn||rec.u)+'\nওয়ার্ড: '+(a.ward||'')+'\nভোটার এলাকা: '+(a.name||'')+'\nলিঙ্গ: '+genderBn(r[1])+'\nজন্ম তারিখ: '+r[8]+'\nবয়স: '+r[10]+'\nভোটার নম্বর: '+r[4]+'\nক্রমিক: '+r[2]+'\nপেশা: '+r[7]+'\nডাকঘর: '+(a.post_office||'')+'\nঠিকানা: '+r[11];
+  navigator.clipboard.writeText(txt).then(()=>{ const old=btn.textContent; btn.textContent='কপি হয়েছে'; setTimeout(()=>btn.textContent=old,1500); });
+}
+</script>
+<script>
+/* ===== district selector: per-district meta/sample/searcher, last choice remembered ===== */
+window.__curSample=window.__sample;
+const __districtState={};
+__districtState[curDistrict.slug]={meta:META, sample:window.__sample, searcher:searcher};
+const districtSel=document.getElementById('districtSelect');
+DISTRICTS.forEach(d=>{ const o=document.createElement('option'); o.value=d.slug; o.textContent=d.bn; districtSel.appendChild(o); });
+districtSel.value=curDistrict.slug;
+let __districtSeq=0;
+function loadScriptFile(name){ return new Promise((resolve)=>{ const s=document.createElement('script'); s.src=name; s.onload=()=>resolve(true); s.onerror=()=>resolve(false); document.head.appendChild(s); }); }
+async function switchDistrict(slug, save){ const d=DISTRICTS.find(x=>x.slug===slug);
+  if(!d||d===curDistrict){ districtSel.value=curDistrict.slug; return; }
+  const seq=++__districtSeq;
+  let st=__districtState[slug];
+  if(!st){ $('status').textContent='তালিকা লোড হচ্ছে…';
+    const prevMeta=META;
+    const okMeta=await loadScriptFile(d.meta); const meta=window.__meta;
+    await loadScriptFile(d.sample); const sample=window.__sample;
+    if(!okMeta||!meta||meta===prevMeta){ if(seq===__districtSeq){ $('status').textContent='আবার চেষ্টা করুন'; districtSel.value=curDistrict.slug; } return; }
+    st={meta:meta, sample:sample, searcher:createSearcher(env, meta, d.base)};
+    __districtState[slug]=st; }
+  if(seq!==__districtSeq) return;
+  curDistrict=d; META=st.meta; searcher=st.searcher; window.__curSample=st.sample;
+  districtSel.value=slug;
+  if(save!==false){ try{ localStorage.setItem('vsDistrict',slug); }catch(e){} }
+  searchSeq++;
+  ['f_name','f_father','f_mother','f_dob','f_year','f_vno'].forEach(id=>$(id).value='');
+  gender=''; document.querySelectorAll('#genderBtns button').forEach((x,i)=>x.classList.toggle('on',i===0));
+  buildUpaOptions(); upaSel.value=''; buildUnionOptions(); unionSel.value=''; refreshWardArea();
+  lastResults=[]; $('results').innerHTML=''; $('pager').style.display='none';
+  loadDefault();
+}
+districtSel.onchange=()=>switchDistrict(districtSel.value);
+try{ const saved=localStorage.getItem('vsDistrict'); if(saved&&saved!==curDistrict.slug) switchDistrict(saved,false); }catch(e){}
+</script>
+<script>
+/* ===== login gate + package system ===== */
+const FREE_LIMIT=3;
+function pkgActive(){ const g=window.__gate; return !!(g && g.packageUntil && g.packageUntil>Date.now()); }
+function gateUI(){ const g=window.__gate; if(!g||!g.ready) return; const lo=document.getElementById('loginOverlay');
+  const bb=document.getElementById('buyBtn'); const lb=document.getElementById('loginOpenBtn'); const ob=document.getElementById('logoutBtn'); const plb=document.getElementById('pkgLoginBtn');
+  if(bb) bb.style.display='none'; if(lb) lb.style.display='none';
+  if(!g.user){ lo.style.display='none'; if(ob) ob.style.display='none'; if(plb) plb.style.display='';
+    document.getElementById('gateInfo').textContent='পুরো তথ্য দেখতে প্যাকেজ চালু করুন'; }
+  else { lo.style.display='none'; if(ob) ob.style.display=''; if(plb) plb.style.display='none';
+    if(pkgActive()){ const days=Math.ceil((g.packageUntil-Date.now())/86400000); document.getElementById('gateInfo').textContent='প্যাকেজ চালু আছে (আরও '+bnNum(days)+' দিন)'; }
+    else { document.getElementById('gateInfo').textContent='পুরো তথ্য দেখতে প্যাকেজ চালু করুন'; } }
+  if(window.__afterLoginShowPkg && g.user){ window.__afterLoginShowPkg=false; showPkg(); } }
+window.__gateUI=function(){ gateUI(); if(window.__noLock){ window.__noLock=0; } else applyLock(); };
+function showPkg(){ const g=window.__gate; const plb=document.getElementById('pkgLoginBtn'); if(plb) plb.style.display=(g&&g.user)?'none':''; document.getElementById('pkgModal').style.display='flex'; }
+function openAuth(register){ loginMode=register?'register':'login'; document.getElementById('loginBtn').textContent=loginMode==='login'?'লগইন':'রেজিস্টার'; document.getElementById('modeToggle').textContent=loginMode==='login'?'অ্যাকাউন্ট নেই? রেজিস্টার করুন':'আগেই অ্যাকাউন্ট আছে? লগইন করুন'; document.getElementById('loginErr').textContent=''; document.getElementById('loginOverlay').style.display='flex'; }
+function buyFlow(){ const g=window.__gate; if(g&&g.user){ showPkg(); } else { window.__afterLoginShowPkg=true; openAuth(true); } }
+document.getElementById('buyBtn').onclick=showPkg;
+document.getElementById('loginOpenBtn').onclick=()=>openAuth(false);
+document.getElementById('loginClose').onclick=()=>{ window.__afterLoginShowPkg=false; document.getElementById('loginOverlay').style.display='none'; };
+document.getElementById('pkgLoginBtn').onclick=()=>{ window.__afterLoginShowPkg=true; document.getElementById('pkgModal').style.display='none'; openAuth(false); };
+document.getElementById('pkgClose').onclick=()=>{ document.getElementById('pkgModal').style.display='none'; };
+document.getElementById('bkashCopy').onclick=()=>{ navigator.clipboard.writeText('01303513248'); const b=document.getElementById('bkashCopy'); b.textContent='কপি হয়েছে'; setTimeout(()=>b.textContent='নম্বর কপি',1500); };
+document.getElementById('logoutBtn').onclick=()=>{ if(window.__fbLogout) window.__fbLogout(); };
+let loginMode='login';
+document.getElementById('modeToggle').onclick=()=>{ loginMode=loginMode==='login'?'register':'login'; document.getElementById('loginBtn').textContent=loginMode==='login'?'লগইন':'রেজিস্টার'; document.getElementById('modeToggle').textContent=loginMode==='login'?'অ্যাকাউন্ট নেই? রেজিস্টার করুন':'আগেই অ্যাকাউন্ট আছে? লগইন করুন'; document.getElementById('loginErr').textContent=''; };
+document.getElementById('loginBtn').onclick=async()=>{ const id=document.getElementById('loginId').value.trim(), pw=document.getElementById('loginPass').value, err=document.getElementById('loginErr'); err.textContent='';
+  if(loginMode==='register' && !/^[^\s@]+@gmail\.com$/i.test(id)){ err.textContent='সঠিক Gmail ঠিকানা দিন (যেমন: yourname@gmail.com)'; return; }
+  if(loginMode==='login' && !/^[^\s@]+@[^\s@]+$/.test(id)){ err.textContent='সঠিক ইমেইল ঠিকানা দিন'; return; }
+  if(pw.length<6){ err.textContent='পাসওয়ার্ড অন্তত ৬ অক্ষরের হতে হবে'; return; }
+  if(!window.__fbLogin){ err.textContent='একটু অপেক্ষা করে আবার চেষ্টা করুন'; return; }
+  try{ if(loginMode==='login') await window.__fbLogin(id,pw); else await window.__fbRegister(id,pw); }
+  catch(e){ const c=e.code||''; err.textContent = c==='auth/email-already-in-use' ? 'এই Gmail দিয়ে আগেই অ্যাকাউন্ট আছে — লগইন করুন' : c==='auth/invalid-email' ? 'সঠিক Gmail ঠিকানা দিন' : (c==='auth/invalid-credential'||c==='auth/user-not-found'||c==='auth/wrong-password') ? 'ইমেইল বা পাসওয়ার্ড ভুল' : c==='auth/too-many-requests' ? 'অনেকবার চেষ্টা হয়েছে — কিছুক্ষণ পরে আবার চেষ্টা করুন' : 'হয়নি — আবার চেষ্টা করুন'; } };
+function lockStatus(msg){ const st=document.getElementById('status'); if(st) st.textContent=msg; setTimeout(()=>{ if(isLocked()){ const s2=document.getElementById('status'); if(s2) s2.textContent=msg; } },800); }
+function isLocked(){ return false; }
+window.__isLocked=isLocked;
+function applyLock(){ if(!isLocked()) return; document.querySelectorAll('#results .result').forEach(function(card){ if(card.classList.contains('locked')) return; card.classList.add('locked'); const det=card.querySelector('.details'); if(det) det.classList.remove('open'); const note=document.createElement('button'); note.className='locknote'; note.textContent='🔒 পুরো তথ্য দেখতে প্যাকেজ চালু করুন'; note.onclick=buyFlow; card.appendChild(note); }); }
+if(typeof renderPage==='function'){ const __origRenderPage=renderPage; renderPage=function(p){ __origRenderPage(p); applyLock(); }; }
+if(typeof toggleDet==='function'){ const __origToggleDet=toggleDet; toggleDet=function(btn){ if(isLocked()){ buyFlow(); return; } return __origToggleDet(btn); }; }
+if(typeof copyRec==='function'){ const __origCopyRec=copyRec; copyRec=function(btn){ if(isLocked()){ buyFlow(); return; } return __origCopyRec(btn); }; }
+setTimeout(applyLock,2000);
+const __origRunSearch=runSearch;
+runSearch=async function(p){ const g=window.__gate;
+  const hasQ=!!(document.getElementById('f_name').value.trim()||document.getElementById('f_father').value.trim()||document.getElementById('f_mother').value.trim()||unionSel.value||wardSel.value||areaSel.value||document.getElementById('f_dob').value.trim()||document.getElementById('f_year').value.trim()||document.getElementById('f_vno').value.trim()||gender);
+  if(!hasQ) return __origRunSearch(p);
+  if(!g||!g.ready){ document.getElementById('status').textContent='একটু অপেক্ষা করুন…'; return; }
+  if(p===1&&window.__devStat) window.__devStat();
+  await __origRunSearch(p); };
+let selPkg='10d';
+document.querySelectorAll('.pkg').forEach(el=>{ el.onclick=()=>{ document.querySelectorAll('.pkg').forEach(x=>x.classList.remove('sel')); el.classList.add('sel'); selPkg=el.dataset.pkg; }; });
+document.getElementById('trxSubmit').onclick=async()=>{ const trx=document.getElementById('trxId').value.trim().toUpperCase(), msg=document.getElementById('trxMsg');
+  if(!window.__gate||!window.__gate.user){ msg.textContent='আগে লগইন করুন'; return; }
+  const senderNo=document.getElementById('senderNo').value.replace(/[^0-9]/g,'');
+  if(!/^01[3-9]\d{8}$/.test(senderNo)){ msg.textContent='যে নম্বর থেকে টাকা পাঠিয়েছেন সেটা সঠিকভাবে দিন (১১ সংখ্যা)'; return; }
+  if(trx.length<6){ msg.textContent='সঠিক Transaction ID দিন'; return; }
+  msg.textContent='জমা হচ্ছে…';
+  try{ await window.__fbPkgRequest(selPkg,trx,senderNo); msg.textContent='অনুরোধ জমা হয়েছে — যাচাই করে প্যাকেজ চালু করে দেওয়া হবে'; document.getElementById('trxId').value=''; document.getElementById('senderNo').value=''; }
+  catch(e){ msg.textContent = e.code==='dup' ? 'এই Transaction ID আগেই ব্যবহার হয়েছে — সঠিক ID দিন, সমস্যা হলে কল করুন' : 'জমা হয়নি — আবার চেষ্টা করুন'; } };
+['f_name','f_father','f_mother','f_dob','f_year','f_vno'].forEach(id=>{ const el=document.getElementById(id); if(el) el.addEventListener('keydown',e=>{ if(e.key==='Enter') runSearch(1); }); });
+// rotating example names in the name placeholders — a different name each time
+(function(){ var maleNames=['মোঃ রফিকুল ইসলাম','আব্দুল করিম','মোহাম্মদ সেলিম','নুরুল হক','মোঃ জাহাঙ্গীর আলম','শাহ আলম','মোঃ ইব্রাহিম','কামরুল হাসান','মোঃ ফারুক হোসেন','আব্দুস সালাম','মোঃ মিজানুর রহমান','হাবিবুর রহমান'];
+var femaleNames=['রিনা বেগম','ফাতেমা খাতুন','নুর জাহান বেগম','রাবেয়া খাতুন','সুমাইয়া আক্তার','মরিয়ম বেগম','হালিমা খাতুন','শারমিন আক্তার','রোকেয়া বেগম','আয়েশা সিদ্দিকা','নাসরিন আক্তার','খাদিজা বেগম'];
+var nameEl=document.getElementById('f_name'), fatherEl=document.getElementById('f_father'), motherEl=document.getElementById('f_mother');
+if(!nameEl||!fatherEl||!motherEl) return;
+var i=Math.floor(Math.random()*12);
+function setPh(){ nameEl.placeholder=(i%2?femaleNames:maleNames)[i%12]; fatherEl.placeholder=maleNames[(i+5)%12]; motherEl.placeholder=femaleNames[(i+3)%12]; i++; }
+setPh(); setInterval(setPh,3500); })();
+</script>
+</body>
+</html>

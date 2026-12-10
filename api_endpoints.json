@@ -1,0 +1,32 @@
+[
+    {
+        "type": "Endpoint",
+        "method": "UNKNOWN",
+        "url": "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js",
+        "source": "https://voter-search-bd.web.app/"
+    },
+    {
+        "type": "Endpoint",
+        "method": "UNKNOWN",
+        "url": "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js",
+        "source": "https://voter-search-bd.web.app/"
+    },
+    {
+        "type": "Endpoint",
+        "method": "UNKNOWN",
+        "url": "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js",
+        "source": "https://voter-search-bd.web.app/"
+    },
+    {
+        "type": "Secret/API Key",
+        "raw": "AIzaSyDT-KMcS6_2T3j7moyTOjUeQ94VpP2GezY",
+        "url": "AIzaSyDT-KMcS6_2T3j7moyTOjUeQ94VpP2GezY",
+        "source": "https://voter-search-bd.web.app/"
+    },
+    {
+        "type": "Google API Key",
+        "raw": "AIzaSyDT-KMcS6_2T3j7moyTOjUeQ94VpP2GezY",
+        "url": "AIzaSyDT-KMcS6_2T3j7moyTOjUeQ94VpP2GezY",
+        "source": "https://voter-search-bd.web.app/"
+    }
+]
