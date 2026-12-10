@@ -36,19 +36,20 @@ input:focus,select:focus{outline:none;border-color:#0e7a5f;box-shadow:0 0 0 4px 
 .btn.search:hover{box-shadow:0 8px 18px rgba(14,122,95,.35)}
 .btn.clear{background:#f1f6f4;color:#0b5563;border:1.5px solid #d7e9e0;flex:0 1 40%}
 #status{margin:14px 2px;font-size:15px;color:#0b5563}
-.result{background:#fff;border:1px solid #dcebe4;border-radius:12px;padding:13px 14px;margin-bottom:10px;box-shadow:0 1px 6px rgba(11,85,99,.05)}
-.result .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.result h3{font-size:17px}
-.badge{background:#e5f4ec;color:#0e7a5f;border:1px solid #bfe3d2;font-weight:700;font-size:13px;border-radius:999px;padding:2px 10px;white-space:nowrap}
-.meta{font-size:14px;color:#3c5a4f;margin-top:2px}
+.result{background:#fff;border:1px solid #dcebe4;border-radius:10px;padding:10px 12px;margin-bottom:8px;box-shadow:0 1px 4px rgba(11,85,99,.05)}
+.result .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.result h3{font-size:15.5px;line-height:1.3}
+.badge{background:#e5f4ec;color:#0e7a5f;border:1px solid #bfe3d2;font-weight:700;font-size:11.5px;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.meta{font-size:12.8px;color:#3c5a4f;margin-top:1px;line-height:1.45}
 .copybtn{margin-top:8px;background:#eef7f2;border:1.5px solid #bfe3d2;color:#0b5563;border-radius:8px;padding:6px 14px;font-family:inherit;font-size:14px;cursor:pointer}
-.details{display:none;margin-top:10px;border-top:1px dashed #dcebe4;padding-top:10px}
-.details.open{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.info-card{background:#f7fbf9;border:1px solid #e2efe9;border-radius:10px;padding:8px 10px}
-.info-card b{display:block;font-size:11.5px;color:#5b7a6d;font-weight:600;margin-bottom:2px}
-.info-card span{font-size:14px;color:#17352b;word-break:break-word}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chip{background:#f0f7f3;border:1px solid #d7e9e0;color:#0b5563;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:600}
+.details{display:none;margin-top:8px;border-top:1px dashed #dcebe4;padding-top:8px}
+.details.open{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:6px}
+.info-card{background:#f7fbf9;border:1px solid #e2efe9;border-radius:8px;padding:6px 8px}
+.info-card b{display:block;font-size:10.5px;color:#5b7a6d;font-weight:600;margin-bottom:1px}
+.info-card span{font-size:12.5px;color:#17352b;word-break:break-word;line-height:1.4}
+.info-card.wide{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.chip{background:#f0f7f3;border:1px solid #d7e9e0;color:#0b5563;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:600}
 .morebtn{background:none;border:none;color:#0e7a5f;font-family:inherit;font-size:14px;cursor:pointer;padding:4px 0;font-weight:600}
 .pager{display:flex;gap:10px;align-items:center;justify-content:center;margin:16px 0}
 .pager button{padding:9px 18px;border-radius:9px;border:1.5px solid #c4d8cf;background:#fff;font-family:inherit;font-size:15px;cursor:pointer}
@@ -307,6 +308,8 @@ async function runSearch(p){ page=p; const seq=++searchSeq;
 }
 function detHTML(rec){ const r=rec.r,a=rec.a||{};
   const upa=(META.upazilas.find(u=>u.en===a.upa)||{}).bn||'';
+  const loc=[a.name,a.ward?'ওয়ার্ড '+bnNum(a.ward):'',(a.union_bn||rec.u),upa,curDistrict.bn].filter(Boolean);
+  const addrParts=[r[11], loc.join(', '), a.post_office?'ডাকঘর: '+a.post_office:''].filter(Boolean);
   const items=[
     ['ভোটার নম্বর', bnNum(r[4])],
     ['ক্রমিক নং', bnNum(r[2])],
@@ -314,15 +317,9 @@ function detHTML(rec){ const r=rec.r,a=rec.a||{};
     ['বয়স', bnNum(r[10])+' বছর'],
     ['লিঙ্গ', genderBn(r[1])],
     ['পেশা', r[7]||'—'],
-    ['জেলা', curDistrict.bn],
-    ['উপজেলা', upa||'—'],
-    ['ইউনিয়ন', (a.union_bn||rec.u)||'—'],
-    ['ওয়ার্ড', a.ward?bnNum(a.ward):'—'],
-    ['ভোটার এলাকা', a.name||'—'],
-    ['ডাকঘর', a.post_office||'—'],
-    ['ঠিকানা', r[11]||'—']
+    ['ঠিকানা', addrParts.join(' — ')||'—', true]
   ];
-  return items.map(([k,v])=>'<div class="info-card"><b>'+k+'</b><span>'+v+'</span></div>').join(''); }
+  return items.map(([k,v,wide])=>'<div class="info-card'+(wide?' wide':'')+'"><b>'+k+'</b><span>'+v+'</span></div>').join(''); }
 function genderBn(g){ return g==='Male'?'পুরুষ':g==='Female'?'মহিলা':'হিজড়া'; }
 function renderPage(p){ page=p; const per=50; const total=lastResults.length;
   const pages=Math.max(1,Math.ceil(total/per));
