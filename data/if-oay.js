@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:oay"]={"oayodul":[1683921]};

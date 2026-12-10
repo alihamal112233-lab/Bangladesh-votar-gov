@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:eni"]={"eni":[522380,517]};

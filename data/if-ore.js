@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:ore"]={"orens":[673039],"oref":[1319829]};

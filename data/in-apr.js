@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["n:apr"]={"aprina":[21458,972082],"apra":[735483],"aprin":[1611662],"apram":[1672059],"apran":[2124054]};

@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["m:lri"]={"lritfa":[330470],"lritfor":[1424245]};

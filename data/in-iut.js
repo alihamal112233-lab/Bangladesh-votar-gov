@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["n:iut"]={"iutupiyon":[655263]};

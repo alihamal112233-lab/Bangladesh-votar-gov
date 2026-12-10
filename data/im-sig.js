@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["m:sig"]={"sigola":[777843],"sigi":[815204],"siga":[1210878]};

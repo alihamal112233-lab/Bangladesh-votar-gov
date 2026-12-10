@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:ori"]={"orind":[268130,536716],"ori":[268508]};

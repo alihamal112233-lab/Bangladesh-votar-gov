@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["n:lei"]={"leiju":[1077372]};

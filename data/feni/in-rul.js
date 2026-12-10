@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["n:rul"]={"rul":[25542,232717,388088,35745,67518],"ruliya":[607224,147687]};

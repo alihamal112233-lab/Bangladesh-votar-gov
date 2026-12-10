@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:umb"]={"umbur":[390640,311634,209562],"umbor":[1834509,880238]};

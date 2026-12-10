@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:epa"]={"epanul":[1076990],"epaj":[1408219]};

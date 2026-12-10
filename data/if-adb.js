@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:adb"]={"adbi":[1014606]};

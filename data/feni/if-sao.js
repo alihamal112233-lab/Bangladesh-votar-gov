@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:sao"]={"saodogor":[16947],"saon":[91129],"saotal":[252600],"saoar":[382634,73058,51448,46639,64973,79052],"saot":[406779],"saokat":[459160],"saoyal":[774185]};

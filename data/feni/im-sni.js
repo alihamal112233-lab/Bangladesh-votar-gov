@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["m:sni"]={"snia":[116106,612509,188,39]};

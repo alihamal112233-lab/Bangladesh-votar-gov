@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["m:iul"]={"iulanda":[2686230,8,255]};

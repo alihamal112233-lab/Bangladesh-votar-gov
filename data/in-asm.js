@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["n:asm"]={"asmdidar":[49811],"asm":[1942095,61825]};

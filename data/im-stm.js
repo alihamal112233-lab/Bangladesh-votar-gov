@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["m:stm"]={"stmona":[1136109]};

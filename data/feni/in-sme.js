@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["n:sme"]={"sme":[225048,295591]};

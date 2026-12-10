@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["n:hit"]={"hitolar":[557856],"hitumi":[758775]};

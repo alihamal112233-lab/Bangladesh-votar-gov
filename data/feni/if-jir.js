@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:jir"]={"jirafot":[23170],"jirana":[169983],"jiru":[199877],"jir":[336334,247560,164956],"jirojis":[583908,164857]};

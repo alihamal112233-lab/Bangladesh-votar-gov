@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:oke"]={"oked":[1795660]};

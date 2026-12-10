@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:hof"]={"hofajol":[70930,2630962],"hofajat":[134082],"hofij":[156507,1199336,180733,232961,584379,219863],"hoforol":[159415],"hofejer":[181446],"hofej":[366040,64274,618239,20936,1208633],"hofijulja":[402134],"hofayel":[605961],"hofijer":[1455286],"hofoler":[2037554],"hofur":[2616931]};

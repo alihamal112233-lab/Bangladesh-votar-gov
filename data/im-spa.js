@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["m:spa"]={"spanti":[1719804]};

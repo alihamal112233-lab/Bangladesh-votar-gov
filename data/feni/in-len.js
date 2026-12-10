@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["n:len"]={"lenin":[26078],"lensu":[126681]};

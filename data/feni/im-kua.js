@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["m:kua"]={"kua":[92314,272553,6]};

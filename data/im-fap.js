@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["m:fap"]={"fapiya":[58399,9204,58167,1402,406,524,1299198],"fapiyara":[1340083]};

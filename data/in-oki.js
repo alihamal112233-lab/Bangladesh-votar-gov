@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["n:oki"]={"okil":[720956,300531,52567,1158954],"okima":[879041]};

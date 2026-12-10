@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:edu"]={"eduyad":[398546],"edu":[1313718,117517,90556]};

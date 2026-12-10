@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:nte"]={"nteres":[1544275]};

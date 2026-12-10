@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:dat"]={"dat":[1019229,874434],"dath":[1078985,1053772,2159],"datulja":[1503623],"datula":[1504637,574,38],"datar":[2056330]};

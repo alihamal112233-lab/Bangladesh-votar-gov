@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["m:nul"]={"nulojahan":[365146],"nul":[561754],"nulufa":[643948]};

@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["m:afa"]={"afaroja":[77030],"afajun":[96861],"afaya":[142024],"afa":[143542,1044408],"afaraja":[172790],"afajur":[259086],"afaraj":[283967],"afater":[451024,319344,227275,1040361,249992],"afaj":[882573,479229],"afasira":[1172094],"afar":[1583745],"afaroj":[1660797],"afatur":[1859488]};

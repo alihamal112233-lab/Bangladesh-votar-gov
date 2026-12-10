@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["n:nri"]={"nripendr":[360,253162,131357,343646],"nripoti":[255713,247494,217319],"nript":[549551],"nrir":[630866,88423]};

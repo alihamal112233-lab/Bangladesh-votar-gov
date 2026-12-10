@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:rn"]={"rn":[1017066,4290,405663,469768]};

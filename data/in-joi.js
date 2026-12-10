@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["n:joi"]={"joitun":[849276],"joigon":[1053652],"joituner":[1236741,220455],"joitoner":[1267273,903914],"joi":[2159186],"joidur":[2380950],"joidor":[2424639]};

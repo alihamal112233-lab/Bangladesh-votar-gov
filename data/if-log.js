@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:log"]={"logendr":[1442698],"logiotula":[1979271]};

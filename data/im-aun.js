@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["m:aun"]={"auna":[488381],"aun":[1578855],"aunojuma":[1643358],"aunojuber":[1777391,41945],"aunojubir":[1782421]};

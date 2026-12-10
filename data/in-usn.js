@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["n:usn"]={"usn":[2700123]};

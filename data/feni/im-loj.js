@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["m:loj"]={"lojatun":[121017,230307],"lojater":[243476,518973],"lojoban":[298365],"lojima":[304746],"lojati":[363051],"lojapoti":[468526],"lojitatul":[567184],"lojatunesa":[600458],"lojiter":[636167],"lojoter":[636172],"lojijot":[637093],"lojatur":[807759]};

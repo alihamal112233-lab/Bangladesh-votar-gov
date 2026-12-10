@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["n:up"]={"up":[97197,2160932]};

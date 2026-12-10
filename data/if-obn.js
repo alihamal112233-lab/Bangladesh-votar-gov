@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:obn"]={"obnurujaman":[770560],"obng":[1277089,197]};

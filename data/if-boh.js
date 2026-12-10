@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:boh"]={"bohon":[59088],"bohini":[140516],"bohar":[157435,23276,56984],"bohijol":[367948],"bohoman":[442007,145771,471740,351459],"bohomot":[597355],"bohadur":[608202],"bohanul":[798499],"boholal":[894260],"bohodar":[917306],"bohor":[1261501,271745],"bohu":[1553698,453],"bohi":[1897814],"bohom":[2063143]};

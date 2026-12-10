@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["n:iuy"]={"iuyana":[1136082,223702]};

@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["m:tng"]={"tngjubobiya":[751624]};

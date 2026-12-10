@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["n:emg"]={"emgolam":[769922]};

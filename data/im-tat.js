@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["m:tat"]={"tater":[320080,1679],"taton":[1221148],"tatera":[1935772,477747]};

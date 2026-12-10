@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["n:puh"]={"puheli":[115328],"puhad":[523693,110376]};

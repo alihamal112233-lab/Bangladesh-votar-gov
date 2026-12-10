@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["n:ltp"]={"ltpeyara":[2056418]};

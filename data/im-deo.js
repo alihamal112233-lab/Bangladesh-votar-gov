@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["m:deo"]={"deoyan":[34637,329256,822,190830,631984,398862,868810],"deoyal":[146865],"deolar":[159439],"deoyanoji":[277018,9654,638851,1365426],"deoyar":[351768],"deojan":[427969],"deolarofuj":[1031721],"deoyara":[1217750,1307079,23334],"deoap":[1333198],"deoaporoja":[1333281],"deolayar":[1340367],"deolami":[1882307],"deoyani":[2159659]};

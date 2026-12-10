@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["m:fil"]={"filu":[102296,684126],"filumina":[395540,1821,305,167,997,378659],"filomina":[398232,411,179,897,386953],"filoja":[947247],"filani":[1022059],"filobina":[1521535,2],"filopina":[1521979]};

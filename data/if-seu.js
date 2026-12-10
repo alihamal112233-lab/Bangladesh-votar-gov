@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:seu"]={"seuya":[104598],"seu":[1814901,57432,361200,326135]};

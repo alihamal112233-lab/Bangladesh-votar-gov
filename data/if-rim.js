@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:rim"]={"rimi":[788888],"riman":[943016],"rim":[1019503,358556],"rimon":[1895667],"rimu":[2110899]};

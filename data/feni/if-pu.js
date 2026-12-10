@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:pu"]={"pu":[722522,8243]};

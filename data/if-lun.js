@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:lun"]={"lungfur":[1288666,382893],"luni":[1694604]};

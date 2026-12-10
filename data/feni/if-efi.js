@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:efi"]={"efik":[602085]};

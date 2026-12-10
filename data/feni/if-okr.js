@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:okr"]={"okrodip":[539233,2],"okrodbip":[548499]};

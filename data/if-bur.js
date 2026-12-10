@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:bur"]={"buri":[507497],"burohan":[696575,233685,150938,70016,573,190052],"burson":[1162242],"buref":[2660940],"burujud":[2680221]};

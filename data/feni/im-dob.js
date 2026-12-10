@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["m:dob"]={"doboki":[189141,2729,23307,40152,192856,202417,119098],"dobi":[377399],"dobirur":[737481],"dobonath":[750240],"dobor":[809981]};

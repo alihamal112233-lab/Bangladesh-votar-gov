@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:koh"]={"kohinur":[412060,312905,918,13251,48563,494,608],"kohor":[656918,124648],"kohin":[777105]};

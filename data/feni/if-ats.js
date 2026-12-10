@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:ats"]={"atsob":[313438]};

@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:hit"]={"hitolar":[558210,119]};

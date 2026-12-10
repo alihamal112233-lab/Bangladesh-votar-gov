@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:nof"]={"nofit":[450520],"nofor":[572018],"nofel":[779094]};

@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:uad"]={"uadin":[67860,17397]};

@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:ont"]={"ontor":[242469,482894],"ont":[393944,33932],"ontoj":[781696]};

@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["m:atk"]={"atkurer":[630470,1370232,220262]};

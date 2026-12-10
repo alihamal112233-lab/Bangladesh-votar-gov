@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:aln"]={"alngir":[1066944],"alng":[1161429]};

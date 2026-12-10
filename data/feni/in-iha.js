@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["n:iha"]={"ihad":[131353],"ihadul":[510290],"ihana":[512666,63754],"ihan":[695840,52232]};

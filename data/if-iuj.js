@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:iuj"]={"iujin":[399023,365536,18645,4354,1068]};

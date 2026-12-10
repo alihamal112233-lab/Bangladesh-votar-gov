@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["n:num"]={"numayun":[301964],"numan":[554093,35720,194036]};

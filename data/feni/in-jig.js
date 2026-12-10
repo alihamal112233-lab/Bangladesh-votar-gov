@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["n:jig"]={"jigar":[77432,129385,126242,364988,73227],"jigor":[210821]};

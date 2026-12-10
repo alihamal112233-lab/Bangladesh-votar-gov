@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["m:ake"]={"akeoyasing":[26223],"aker":[49261,355654,8132,316,1062,321021,45779],"akeder":[204139,42],"akera":[563441],"akerer":[740226,4848]};

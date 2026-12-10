@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["m:bi"]={"bi":[147079,296545,65994,0,40045,152]};

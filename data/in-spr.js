@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["n:spr"]={"spriha":[251447,377713,146939,955144,26568,918116]};

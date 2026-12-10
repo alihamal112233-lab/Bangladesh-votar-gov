@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["f:gib"]={"gibas":[763384],"gibindr":[1105065,1569000],"gibendr":[1418063,745506],"gibend":[1677796]};

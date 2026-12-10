@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["m:oro"]={"oronj":[303,726894,1717],"orofan":[178667],"orofe":[184101,2,6735,420802],"oronju":[186899],"orofot":[204022,48],"orosona":[276560],"oroti":[297034,214775],"oromila":[310064],"orofoler":[398941],"oromute":[462316],"oromi":[511615],"orope":[537513,242718],"oroful":[610966],"oromuti":[699704],"oronjomoyi":[728493,388]};

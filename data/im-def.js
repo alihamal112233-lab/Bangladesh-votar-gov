@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["m:def"]={"def":[1427999],"defaloroj":[1440366]};

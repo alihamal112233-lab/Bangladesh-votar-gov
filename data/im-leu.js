@@ -1,0 +1,1 @@
+window.__idx=window.__idx||{};window.__idx["m:leu"]={"leuta":[90034,561,927781]};
