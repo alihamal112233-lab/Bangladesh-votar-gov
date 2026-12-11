@@ -41,6 +41,24 @@ const DISTRICTS = [
     meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-/tangail-1-madhupur/meta.js",
     sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/tangail-1-madhupur/sample.js",
     unionExample: "মধুপুর"
+  },
+  {
+    slug: "tangail-2-gopalpur",
+    bn: "টাঙ্গাইল-২ (গোপালপুর)",
+    division: "ঢাকা",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/tangail-2-gopalpur/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-/tangail-2-gopalpur/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/tangail-2-gopalpur/sample.js",
+    unionExample: "গোপালপুর"
+  },
+  {
+    slug: "naogaon-1-niamatpur",
+    bn: "নওগাঁ-১ (নিয়ামতপুর)",
+    division: "রাজশাহী",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/naogaon-1-niamatpur/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-/naogaon-1-niamatpur/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/naogaon-1-niamatpur/sample.js",
+    unionExample: "নিয়ামতপুর"
   }
 ];
 
