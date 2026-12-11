@@ -461,7 +461,7 @@ input::placeholder{opacity:1;color:#7d968b}
 
 <script>
 /* DISTRICTS তালিকা এখন districts.js ফাইলে আছে */
-const DIVISIONS=BD_DIVISIONS; // সব ৮টি বিভাগ সবসময় দেখাবে (districts.js)
+const DIVISIONS=BD_DIVISIONS.filter(v=>DISTRICTS.some(d=>d.division===v)); // শুধু যে বিভাগে জেলার ডাটা যোগ আছে সেটাই দেখাবে
 { const _n=DISTRICTS.length; const _b=String(_n).replace(/[0-9]/g,d=>'০১২৩৪৫৬৭৮৯'[d]); const _e=document.getElementById('statDistricts'); if(_e) _e.textContent=_b+' জেলা'; }
 let curDivision=DISTRICTS[0].division;
 let curDistrict=DISTRICTS[0];
@@ -612,8 +612,8 @@ function cardHTML(rec,gi){ const r=rec.r,a=rec.a||{}; const pc=postcodeOf(a), wd
   const gico=r[1]==='Female'?'👩':r[1]==='Male'?'👨':'🧑';
   return '<article class="pc '+gc+'" id="res-'+gi+'">'
   +'<span class="pc-ribbon">'+bnNum(r[2])+'</span>'
-  +'<div class="pc-top"><span class="pc-av">'+gico+'</span><div class="pc-nm"><small>#'+bnNum(r[2])+' • '+genderBn(r[1])+(upa?' • '+upa:'')+(rec.pct==null?'':' • মিল '+bnNum(rec.pct)+'%')+'</small><h3>'+r[3]+'</h3></div>'
-  +'<span class="pc-id">ID: '+bnNum(r[4])+'</span></div>'
+  +'<div class="pc-top"><div class="pc-nm"><h3>'+r[3]+' <span class="gpill">'+genderBn(r[1])+'</span></h3></div>'
+  +'<span class="pc-id" role="button" tabindex="0" title="ক্লিক করে কপি করুন" data-id="'+r[4]+'" onclick="copyId(this)">ID: '+bnNum(r[4])+' 📋</span></div>'
   +'<div class="pc-par">'
   +'<span><i class="em">👤</i><span><small>পিতা</small><b>'+r[5]+'</b></span></span>'
   +'<span><i class="em">👩</i><span><small>মাতা</small><b>'+r[6]+'</b></span></span>'
@@ -634,11 +634,36 @@ function cardHTML(rec,gi){ const r=rec.r,a=rec.a||{}; const pc=postcodeOf(a), wd
   +'<button class="pb b-o" onclick="slipRec(this)" data-i="'+gi+'">🎫 Voter Slip</button>'
   +'</div>'
   +'</article>'; }
-function familyRec(btn){ const rec=lastResults[Number(btn.dataset.i)]; if(!rec) return; const r=rec.r;
-  ['f_name','f_dob','f_year','f_vno'].forEach(id=>$(id).value='');
-  $('f_father').value=r[5]||''; $('f_mother').value=r[6]||'';
-  gender=''; document.querySelectorAll('#genderBtns button').forEach((x,i)=>x.classList.toggle('on',i===0));
-  runSearch(1); }
+function copyId(el){ const v=el.dataset.id||''; const done=()=>toast('📋 ID কপি হয়েছে: '+v);
+  const fb=()=>{ const ta=document.createElement('textarea'); ta.value=v; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){ toast('❌ কপি করা যায়নি'); } ta.remove(); };
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(v).then(done, fb); } else fb(); }
+function openFamPop(title){ let o=document.getElementById('famPop');
+  if(!o){ o=document.createElement('div'); o.id='famPop';
+    o.innerHTML='<div class="fp-box"><div class="fp-head"><b class="fp-title"></b><button class="fp-x" type="button" aria-label="বন্ধ করুন">✕</button></div><div class="fp-body"></div></div>';
+    o.addEventListener('click',ev=>{ if(ev.target===o||ev.target.classList.contains('fp-x')) o.classList.remove('on'); });
+    const st=document.createElement('style'); st.textContent='#famPop{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:9999;padding:14px}#famPop.on{display:flex}.fp-box{background:#fff;border-radius:16px;width:100%;max-width:520px;max-height:85vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.3)}.fp-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff}.fp-title{font-size:15px}.fp-x{background:rgba(255,255,255,.2);border:none;color:#fff;border-radius:8px;width:30px;height:30px;font-size:16px;cursor:pointer}.fp-body{overflow:auto;padding:10px 12px}.fp-item{border:1px solid #e5e7eb;border-radius:12px;padding:10px;margin-bottom:8px}.fp-item.me{border-color:#a78bfa;background:#faf5ff}.fp-nm{font-weight:800;font-size:16px;color:#1e1b4b}.fp-row{font-size:13px;color:#374151;margin-top:2px}.fp-id{display:inline-block;margin-top:6px;background:#fef3c7;border:1px solid #fcd34d;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;color:#92400e;cursor:pointer}.fp-msg{text-align:center;color:#6b7280;padding:20px}';
+    document.head.appendChild(st); document.body.appendChild(o); }
+  o.querySelector('.fp-title').textContent=title; const b=o.querySelector('.fp-body'); b.innerHTML=''; o.classList.add('on'); return b; }
+function famLine(cls,txt){ const d=document.createElement('div'); d.className=cls; d.textContent=txt; return d; }
+async function familyRec(btn){ const rec=lastResults[Number(btn.dataset.i)]; if(!rec) return; const r=rec.r;
+  const body=openFamPop('পরিবার: '+(r[5]||'—')+' / '+(r[6]||'—'));
+  body.appendChild(famLine('fp-msg','খোঁজা হচ্ছে…'));
+  try{
+    const q={name:'',father:r[5]||'',mother:r[6]||'',unionKey:'',upa:'',ward:'',area:'',gender:'',dob:'',year:'',vno:''};
+    const res=await searcher.search(q);
+    body.innerHTML='';
+    const list=(res&&res.results)||[];
+    if(!list.length){ body.appendChild(famLine('fp-msg','এই পরিবারের আর কারও তথ্য পাওয়া যায়নি।')); return; }
+    list.forEach(m=>{ const x=m.r; const me=(x[4]===r[4]);
+      const item=document.createElement('div'); item.className='fp-item'+(me?' me':'');
+      item.appendChild(famLine('fp-nm', x[3]+(me?'  (এই ভোটার)':'')));
+      item.appendChild(famLine('fp-row','পিতা: '+(x[5]||'—')+'   •   মাতা: '+(x[6]||'—')));
+      item.appendChild(famLine('fp-row','জন্ম: '+(x[8]||'—')+'   •   '+genderBn(x[1])));
+      const idb=document.createElement('span'); idb.className='fp-id'; idb.setAttribute('role','button'); idb.dataset.id=x[4]; idb.textContent='ID: '+bnNum(x[4])+' 📋'; idb.onclick=()=>copyId(idb);
+      item.appendChild(idb); body.appendChild(item); });
+    if(res.capped) body.appendChild(famLine('fp-msg','প্রায় '+bnNum(res.capped)+' জন মিলেছে, প্রথম '+bnNum(list.length)+' জন দেখানো হচ্ছে।'));
+  }catch(err){ console.error(err); body.innerHTML=''; body.appendChild(famLine('fp-msg','❌ পরিবারের তথ্য আনা যায়নি।')); }
+}
 async function downloadRec(btn){ const gi=Number(btn.dataset.i); const rec=lastResults[gi]; if(!rec) return;
   if(!rec._det){ try{ await searcher.loadDetail(rec); }catch(e){} fillCard(gi,rec); }
   const el=document.getElementById('res-'+gi); const r=rec.r;
@@ -1045,6 +1070,9 @@ function slipRec(btn){ const gi=Number(btn.dataset.i); if(!lastResults[gi]) retu
 .step select:disabled{opacity:1;cursor:pointer;color:#1d4ed8}
 .pc.capturing .pc-btns{display:none!important}
 .pc.capturing{transform:none!important}
+.gpill{display:inline-block;margin-left:6px;vertical-align:middle;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;background:#ede9fe;color:#6d28d9;border:1px solid #c4b5fd}
+.pc.g-f .gpill{background:#fce7f3;color:#be185d;border-color:#f9a8d4}
+.pc-id{cursor:pointer;user-select:all}
 </style>
 <script id="location-search-patch">
 /* ক) বিভাগ → জেলা → উপজেলা → ইউনিয়ন: ধাপে ধাপে সঠিকভাবে তালিকা আসবে */
