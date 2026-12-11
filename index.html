@@ -132,7 +132,7 @@ footer{text-align:center;font-size:13px;color:#5b7a6d;padding:0 12px 26px}
 
 .result.locked .locpart{display:inline-block;filter:blur(5px);-webkit-filter:blur(5px);user-select:none;pointer-events:none}
 .result.locked .card-actions{display:none}
-.locknote{margin-top:8px;width:100%;background:#fdf3e3;border:1.5px solid #e8c87a;color:#8a6d1a;border-radius:8px;padding:8px 10px;font-family:inherit;font-size:14px;cursor:pointer}
+.locknote{margin-top:8px;width:100%;background:#fdf3e3;border:1.5px solid #e8c87a;color:#8a6d1a;border-radius:8px;padding:8px 10px;font-family:inherit;font-size:14px;cursor:pointer}#userBar,#loginOverlay,#pkgModal{display:none!important}
 </style>
 </head>
 <body>
@@ -206,35 +206,7 @@ footer{text-align:center;font-size:13px;color:#5b7a6d;padding:0 12px 26px}
 <script src="script_1_meta.js"></script>
 <script src="script_2_sample.js"></script>
 <script src="script_3_search-core.js"></script>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, updateDoc, increment, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const firebaseConfig = {apiKey:"AIzaSyDT-KMcS6_2T3j7moyTOjUeQ94VpP2GezY",authDomain:"hatiya-voter-search.firebaseapp.com",projectId:"hatiya-voter-search",storageBucket:"hatiya-voter-search.firebasestorage.app",messagingSenderId:"643634985972",appId:"1:643634985972:web:2f068992553eb428d297a1"};
-const app=initializeApp(firebaseConfig); const auth=getAuth(app); const db=getFirestore(app);
-window.__gate={user:null, used:0, packageUntil:0, ready:false};
-function toEmail(id){ return (id||'').trim().toLowerCase(); }
-window.__fbLogin=async(id,pass)=>{ await signInWithEmailAndPassword(auth,toEmail(id),pass); };
-window.__fbRegister=async(id,pass)=>{ await createUserWithEmailAndPassword(auth,toEmail(id),pass); };
-window.__fbLogout=()=>signOut(auth);
-window.__fbPkgRequest=async(pkg,trx,senderNo)=>{ const u=auth.currentUser; if(!u) throw new Error('no-login');
-  try{ await setDoc(doc(db,'trxIndex',trx),{uid:u.uid, email:u.email, createdAt:Date.now()}); }
-  catch(e){ const err=new Error('duplicate'); err.code='dup'; throw err; }
-  await addDoc(collection(db,'pkgRequests'),{uid:u.uid, email:u.email, pkg:pkg, trxId:trx, senderNo:senderNo||'', status:'pending', createdAt:Date.now()}); };
-window.__fbConsume=async()=>{ if(!auth.currentUser) return; window.__gate.used=(window.__gate.used||0)+1; window.__noLock=1; if(window.__gateUI) window.__gateUI(); try{ await updateDoc(doc(db,'users',auth.currentUser.uid),{searchesUsed:increment(1)}); }catch(e){} };
-window.__devUsed=function(){ try{ var n=parseInt(localStorage.getItem('vsDevUsed')||'0',10); return isNaN(n)?0:n; }catch(e){ return 0; } };
-window.__devConsume=function(){ var n=window.__devUsed()+1; try{ localStorage.setItem('vsDevUsed',String(n)); }catch(e){} window.__noLock=1; if(window.__gateUI) window.__gateUI(); };
-window.__devId=function(){ try{ var id=localStorage.getItem('vsDevId'); if(!id){ id='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,10); localStorage.setItem('vsDevId',id); } return id; }catch(e){ return 'unknown'; } };
-window.__devKind=function(){ try{ return /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'মোবাইল':'ডেস্কটপ'; }catch(e){ return 'ডেস্কটপ'; } };
-window.__devStat=function(){ try{ setDoc(doc(db,'devicestats',window.__devId()),{count:increment(1), lastAt:Date.now(), kind:window.__devKind()},{merge:true}).catch(function(){}); }catch(e){} };
-try{ if(!localStorage.getItem('vsVisited')){ localStorage.setItem('vsVisited','1'); setDoc(doc(db,'stats','visitors'),{count:increment(1), updatedAt:Date.now()},{merge:true}).catch(function(){}); } }catch(e){}
-onAuthStateChanged(auth, async(u)=>{ const g=window.__gate; g.user=u; g.used=0; g.packageUntil=0;
-  if(u){ try{ const ref=doc(db,'users',u.uid); let snap=await getDoc(ref);
-    if(!snap.exists()){ await setDoc(ref,{email:u.email, searchesUsed:0, packageUntil:null, createdAt:Date.now()}); snap=await getDoc(ref); }
-    const d=snap.data()||{}; g.used=d.searchesUsed||0; const pu=d.packageUntil; g.packageUntil=pu? (pu.toMillis? pu.toMillis() : pu) : 0;
-  }catch(e){} }
-  g.ready=true; if(window.__gateUI) window.__gateUI(); });
-</script>
+
 <script>
 /* District config: add future districts here (and in build_site_data_v5.py).
    Noakhali keeps its original paths (meta.js, data/) so cached pages keep working. */
