@@ -1,23 +1,50 @@
-/* ==========================================================
-   বাংলাদেশের বিভাগের তালিকা (৮টি)। শুধু যে বিভাগে জেলা যোগ করা আছে,
-   সেই বিভাগই ড্রপডাউনে দেখাবে।
-   ==========================================================
-   জেলা যোগ করার নিয়ম:
-   শুধু DISTRICTS তালিকায় একটি নতুন লাইন যোগ করুন।
-   যে জেলার ডাটা নেই, সেটি এখানে যোগ করবেন না — তাহলে সেটি দেখাবে না।
-   নতুন জেলার জন্য:
-     slug      : ইংরেজিতে ছোট নাম (ফাইল/ফোল্ডারের সাথে মিল রাখুন)
-     bn        : বাংলায় জেলার নাম
-     division  : নিচের BD_DIVISIONS এর যেকোনো একটি নাম (হুবহু)
-     base      : ডাটা (c*.js, d*.js, i*.js ...) যে ফোল্ডারে আছে
-     meta      : মেটা ফাইলের নাম (window.__meta সেট করে)
-     sample    : স্যাম্পল ফাইলের নাম (window.__sample সেট করে)
-     unionExample : সার্চ বক্সের উদাহরণ ইউনিয়ন
+/* জেলা কনফিগারেশন।
+   নতুন ডাটা যোগ করার নিয়ম:
+   1) এই ফাইলে DISTRICTS অ্যারেতে নতুন একটি অবজেক্ট যোগ করুন।
+   2) meta ফাইল লোড হলে window.__meta সেট করতে হবে।
+   3) sample ফাইল লোড হলে window.__sample সেট করতে হবে।
+   4) chunk/index ফাইল base ফোল্ডারের ভেতরে থাকবে: c0.js, d0.js, in-*.js, v*.js, y*.js ...
 */
-const BD_DIVISIONS=['ঢাকা','চট্টগ্রাম','রাজশাহী','খুলনা','বরিশাল','সিলেট','রংপুর','ময়মনসিংহ'];
-
-const DISTRICTS=[
- {slug:'noakhali', bn:'নোয়াখালী', division:'চট্টগ্রাম', base:'data/', meta:'script_1_meta.js', sample:'script_2_sample.js', unionExample:'চানন্দী'},
- {slug:'feni', bn:'ফেনী', division:'চট্টগ্রাম', base:'data/feni/', meta:'meta-feni.js', sample:'sample-feni.js', unionExample:'ঘোপাল'},
- {slug:'bhola', bn:'ভোলা', division:'বরিশাল', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-/meta-bhola.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-/sample-bhola.js', unionExample:'চর ফ্যাশন'}
+const DISTRICTS = [
+  {
+    slug: "noakhali",
+    bn: "নোয়াখালী",
+    division: "চট্টগ্রাম",
+    base: "data/",
+    meta: "script_1_meta.js",
+    sample: "script_2_sample.js",
+    unionExample: "চানন্দী"
+  },
+  {
+    slug: "feni",
+    bn: "ফেনী",
+    division: "চট্টগ্রাম",
+    base: "data/feni/",
+    meta: "meta-feni.js",
+    sample: "sample-feni.js",
+    unionExample: "ঘোপাল"
+  },
+  {
+    slug: "bhola",
+    bn: "ভোলা",
+    division: "বরিশাল",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/bhola/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-/bhola/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/bhola/sample.js",
+    unionExample: "চর ফ্যাশন"
+  },
+  {
+    slug: "tangail-1-madhupur",
+    bn: "টাঙ্গাইল-১ (মধুপুর)",
+    division: "ঢাকা",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/tangail-1-madhupur/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-/tangail-1-madhupur/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/tangail-1-madhupur/sample.js",
+    unionExample: "মধুপুর"
+  }
 ];
+
+const DIVISIONS = [...new Set(DISTRICTS.map(d => d.division))];
+
+window.__DISTRICTS = DISTRICTS;
+window.__DIVISIONS = DIVISIONS;
