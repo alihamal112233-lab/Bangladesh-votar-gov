@@ -50,6 +50,31 @@ input:focus,select:focus{outline:none;border-color:#0e7a5f;box-shadow:0 0 0 4px 
 .info-card.wide{grid-column:1/-1}
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
 .chip{background:#f0f7f3;border:1px solid #d7e9e0;color:#0b5563;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:600}
+.vcard{background:#0d1521;border:1.5px solid #17794a;border-radius:14px;overflow:hidden;margin-bottom:10px;box-shadow:0 3px 12px rgba(0,0,0,.18);color:#e8edf3}
+.vhead{background:linear-gradient(135deg,#1aa05a,#0d7a42);display:flex;align-items:center;gap:8px;padding:7px 10px;flex-wrap:wrap}
+.vserial{background:rgba(0,0,0,.22);border-radius:8px;padding:1px 8px;font-weight:800;font-size:15px;color:#fff}
+.vname{font-weight:800;font-size:15.5px;flex:1;min-width:80px;line-height:1.3}
+.vbadge{background:rgba(255,255,255,.2);border-radius:999px;padding:1px 7px;font-size:11px;font-weight:700}
+.vid{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.16);border-radius:7px;padding:2px 5px 2px 7px;font-size:12px;font-weight:600;white-space:nowrap}
+.vico{background:none;border:none;color:#fff;cursor:pointer;display:inline-flex;padding:1px}
+.vico svg{width:14px;height:14px}
+.vbody{padding:9px 10px 2px}
+.vrow{display:flex;gap:7px;align-items:center;margin:5px 0;font-size:13.5px;color:#c3ccd8}
+.vrow svg{flex:none;width:17px;height:17px;stroke:#cfd8e3}
+.vrow b{color:#fff;font-weight:700}
+.vage{color:#9aa4b2;font-size:12px}
+.vtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+@media(max-width:430px){.vtiles{grid-template-columns:1fr 1fr}}
+.vtile{border:1px solid #2a3444;border-radius:10px;padding:7px 4px;text-align:center;color:#9aa4b2;font-size:11.5px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.vtile svg{width:16px;height:16px;stroke:#9aa4b2}
+.vtile b{font-size:13.5px;line-height:1.35;word-break:break-word}
+.vtile b.g{color:#37d67a}.vtile b.o{color:#ff9f43}.vtile b.b{color:#4db3ff}
+.vaddr{border:1px solid #2a3444;border-radius:10px;padding:7px 9px;display:flex;gap:7px;align-items:flex-start;font-size:12.5px;color:#c3ccd8;margin:6px 0 8px;line-height:1.5}
+.vaddr svg{flex:none;width:16px;height:16px;stroke:#cfd8e3;margin-top:1px}
+.vaddr b{color:#fff;font-weight:600}
+.vfoot{border-top:1px dashed #2a3444;margin:0 10px 9px;padding-top:7px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;color:#9aa4b2}
+.vfoot b{color:#fff}
+.vsex{display:inline-flex;align-items:center;gap:4px;background:#1b2432;border:1px solid #2a3444;border-radius:999px;padding:2px 10px;color:#e8edf3;font-weight:600}
 .morebtn{background:none;border:none;color:#0e7a5f;font-family:inherit;font-size:14px;cursor:pointer;padding:4px 0;font-weight:600}
 .pager{display:flex;gap:10px;align-items:center;justify-content:center;margin:16px 0}
 .pager button{padding:9px 18px;border-radius:9px;border:1.5px solid #c4d8cf;background:#fff;font-family:inherit;font-size:15px;cursor:pointer}
@@ -109,7 +134,7 @@ footer{text-align:center;font-size:13px;color:#5b7a6d;padding:0 12px 26px}
 </head>
 <body>
 <header>
-<h1><span id="upaRotate">নোয়াখালী</span> জেলা — চূড়ান্ত ভোটার তালিকা ২০২৫</h1>
+<h1><span id="upaRotate">নোয়াখালী ও ফেনী</span> জেলা — চূড়ান্ত ভোটার তালিকা ২০২৫</h1>
 <p class="sub">নাম, পিতার নাম, মাতার নাম, ইউনিয়ন, ওয়ার্ড দিয়ে ভোটার খুঁজুন — বাংলা বা Banglish, দুইভাবেই চলবে</p>
 <p class="mobile-line">নাম বা যেকোন তথ্য দিয়ে সার্চ দাও</p>
 <div class="stats"><span>মোট ভোটার ৪,০৫১,৪৬৮</span><span>২টি জেলা</span><span>১৫টি উপজেলা</span><span>২,০৯৭টি ভোটার এলাকা</span></div>
@@ -236,8 +261,6 @@ const unionSel=$('f_union'), wardSel=$('f_ward'), areaSel=$('f_area'), upaSel=$(
 function buildUpaOptions(){ upaSel.innerHTML=''; const o=document.createElement('option'); o.value=''; o.textContent='সব উপজেলা'; upaSel.appendChild(o);
   META.upazilas.forEach(u=>{ const p=document.createElement('option'); p.value=u.en; p.textContent=u.bn; upaSel.appendChild(p); }); }
 buildUpaOptions();
-(function(){ const el=$('upaRotate'); if(!el) return; const names=DISTRICTS.map(d=>d.bn); let i=0;
-  setInterval(()=>{ el.style.opacity='0'; setTimeout(()=>{ i=(i+1)%names.length; el.textContent=names[i]; el.style.opacity='1'; },450); },2800); })();
 function buildUnionOptions(){ const upa=upaSel.value; const cur=unionSel.value;
   unionSel.innerHTML='<option value="">ইউনিয়ন বেছে নিন (যেমন: '+curDistrict.unionExample+')</option>';
   const bnCount={}; META.unions.forEach(u=>bnCount[u.bn]=(bnCount[u.bn]||0)+1);
@@ -306,38 +329,58 @@ async function runSearch(p){ page=p; const seq=++searchSeq;
   $('status').textContent=res.capped? 'প্রায় '+bnNum(res.capped)+' জন মিলেছে — সবচেয়ে বেশি মিলেছে এমন '+bnNum(lastResults.length)+' জন দেখানো হচ্ছে। বাবা/মায়ের নাম বা ইউনিয়ন যোগ করলে আরও নিখুঁত ফলাফল পাবেন' : res.truncated? 'প্রথম '+bnNum(lastResults.length)+' জন দেখানো হচ্ছে — নাম বা আরও ফিল্টার দিয়ে নির্দিষ্ট করে খুঁজুন' : 'মোট '+bnNum(lastResults.length)+' জন ভোটার পাওয়া গেছে';
   renderPage(page);
 }
-function detHTML(rec){ const r=rec.r,a=rec.a||{};
-  const upa=(META.upazilas.find(u=>u.en===a.upa)||{}).bn||'';
-  const loc=[a.name,a.ward?'ওয়ার্ড '+bnNum(a.ward):'',(a.union_bn||rec.u),upa,curDistrict.bn].filter(Boolean);
-  const addrParts=[r[11], loc.join(', '), a.post_office?'ডাকঘর: '+a.post_office:''].filter(Boolean);
-  const items=[
-    ['ভোটার নম্বর', bnNum(r[4])],
-    ['ক্রমিক নং', bnNum(r[2])],
-    ['জন্ম তারিখ', bnNum(r[8])],
-    ['বয়স', bnNum(r[10])+' বছর'],
-    ['লিঙ্গ', genderBn(r[1])],
-    ['পেশা', r[7]||'—'],
-    ['ঠিকানা', addrParts.join(' — ')||'—', true]
-  ];
-  return items.map(([k,v,wide])=>'<div class="info-card'+(wide?' wide':'')+'"><b>'+k+'</b><span>'+v+'</span></div>').join(''); }
 function genderBn(g){ return g==='Male'?'পুরুষ':g==='Female'?'মহিলা':'হিজড়া'; }
+const ICON={
+  person:'<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>',
+  bag:'<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg>',
+  cal:'<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>',
+  pin:'<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>',
+  mail:'<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  home:'<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/></svg>',
+  copy:'<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'
+};
+function postcodeOf(a){ const m=String((a&&a.post_office)||'').match(/(\d{4})\s*$/); return m?m[1]:''; }
+function addrText(rec){ const r=rec.r,a=rec.a||{}; const upa=(META.upazilas.find(u=>u.en===a.upa)||{}).bn||'';
+  return [r[11], a.name, a.ward?'ওয়ার্ড '+bnNum(a.ward):'', (a.union_bn||rec.u), upa, curDistrict.bn].filter(Boolean).join(', '); }
+function cardHTML(rec,gi){ const r=rec.r,a=rec.a||{}; const pc=postcodeOf(a);
+  return '<div class="vcard" id="res-'+gi+'">'
+  +'<div class="vhead"><span class="vserial">'+bnNum(r[2])+'</span><span class="vname">'+r[3]+'</span>'
+  +(rec.pct==null?'':'<span class="vbadge">মিল '+bnNum(rec.pct)+'%</span>')
+  +'<span class="vid">ID: '+bnNum(r[4])+'<button class="vico" title="কপি" onclick="copyRec(this)" data-i="'+gi+'">'+ICON.copy+'</button></span></div>'
+  +'<div class="vbody">'
+  +'<div class="vrow">'+ICON.person+'<span>পিতা: <b>'+r[5]+'</b></span></div>'
+  +'<div class="vrow">'+ICON.person+'<span>মাতা: <b>'+r[6]+'</b></span></div>'
+  +'<div class="vrow">'+ICON.bag+'<span>পেশা: <b data-f="pesha">'+(r[7]||'—')+'</b></span></div>'
+  +'<div class="vrow">'+ICON.cal+'<span>জন্ম তারিখ: <b>'+bnNum(r[8])+'</b> <span class="vage">('+bnNum(r[10])+' বছর)</span></span></div>'
+  +'<div class="vtiles">'
+  +'<div class="vtile">'+ICON.pin+'<span>ওয়ার্ড নং</span><b class="g">'+(a.ward?bnNum(a.ward):'—')+'</b></div>'
+  +'<div class="vtile">'+ICON.mail+'<span>পোস্টকোড</span><b class="o">'+(pc?bnNum(pc):'—')+'</b></div>'
+  +'<div class="vtile">'+ICON.mail+'<span>ডাকঘর</span><b class="b">'+((a.post_office||'—').replace(/_\d{4}\s*$/,''))+'</b></div>'
+  +'</div>'
+  +'<div class="vaddr">'+ICON.home+'<span>ঠিকানা: <b data-f="addr">'+(addrText(rec)||'—')+'</b></span></div>'
+  +'</div>'
+  +'<div class="vfoot"><span>এরিয়া কোড: <b>'+bnNum(r[0])+'</b></span>'
+  +'<span class="vsex">'+(r[1]==='Female'?'♀':'♂')+' '+genderBn(r[1])+'</span></div>'
+  +'</div>'; }
+function fillCard(gi,rec){ if(lastResults[gi]!==rec) return; const el=document.getElementById('res-'+gi); if(!el) return;
+  const pe=el.querySelector('[data-f="pesha"]'); if(pe) pe.textContent=rec.r[7]||'—';
+  const ad=el.querySelector('[data-f="addr"]'); if(ad) ad.textContent=addrText(rec)||'—'; }
+async function hydrate(slice,offset){ const queue=[]; slice.forEach((rec,i)=>{ if(!rec._det) queue.push([rec,offset+i]); });
+  let k=0;
+  const worker=async()=>{ while(k<queue.length){ const [rec,gi]=queue[k++];
+    try{ await searcher.loadDetail(rec); }catch(e){ continue; }
+    fillCard(gi,rec); } };
+  await Promise.all(Array.from({length:4},worker)); }
 function renderPage(p){ page=p; const per=50; const total=lastResults.length;
   const pages=Math.max(1,Math.ceil(total/per));
   const slice=lastResults.slice((p-1)*per,p*per);
-  $('results').innerHTML=slice.map((rec,i)=>{ const r=rec.r,a=rec.a||{};
-    return '<div class="result"><div class="top"><h3>'+r[3]+'</h3>'+(rec.pct==null?'':'<span class="badge">মিল: '+bnNum(rec.pct)+'%</span>')+'</div>'
-    +'<div class="meta">পিতা: '+r[5]+' · মাতা: '+r[6]+'</div>'
-    +'<div class="meta"><span class="locpart">'+curDistrict.bn+' · '+((META.upazilas.find(u=>u.en===a.upa)||{}).bn||'')+' · '+(a.union_bn||rec.u)+' · '+(a.ward?'ওয়ার্ড '+bnNum(a.ward)+' · ':'')+(a.name||'')+' · '+genderBn(r[1])+'</span> · জন্ম: '+bnNum(r[8])+'</div>'
-    +'<div class="chips"><span class="chip">ক্রমিক নং: '+bnNum(r[2])+'</span><span class="chip">ভোটার নং: '+bnNum(r[4])+'</span><span class="chip">জন্মসাল: '+bnNum(r[9])+'</span></div>'
-    +'<div class="card-actions"><button class="morebtn" onclick="toggleDet(this)">বিস্তারিত দেখুন ▾</button>'
-    +'<button class="copybtn" onclick="copyRec(this)" data-i="'+((p-1)*per+i)+'">কপি</button></div>'
-    +'<div class="details">'+detHTML(rec)+'</div></div>'; }).join('');
+  $('results').innerHTML=slice.map((rec,i)=>cardHTML(rec,(p-1)*per+i)).join('');
   $('pager').style.display=total>per?'flex':'none';
   $('pageInfo').textContent='পৃষ্ঠা '+bnNum(p)+' / '+bnNum(pages);
   $('prevBtn').disabled=p<=1; $('nextBtn').disabled=p>=pages;
+  hydrate(slice,(p-1)*per);
   window.scrollTo({top:$('status').offsetTop-10,behavior:'smooth'});
 }
-async function toggleDet(btn){ const rec=lastResults[Number(btn.dataset.i)]; const d=btn.closest('.result').querySelector('.details'); const opening=!d.classList.contains('open'); if(opening && rec && !rec._det){ btn.textContent='লোড হচ্ছে…'; await searcher.loadDetail(rec); d.innerHTML=detHTML(rec); } d.classList.toggle('open'); btn.textContent=d.classList.contains('open')?'বিস্তারিত লুকান ▴':'বিস্তারিত দেখুন ▾'; }
 async function copyRec(btn){ const rec=lastResults[Number(btn.dataset.i)]; if(rec && !rec._det) await searcher.loadDetail(rec); const r=rec.r,a=rec.a||{};
   const txt='নাম: '+r[3]+'\nপিতার নাম: '+r[5]+'\nমাতার নাম: '+r[6]+'\nজেলা: '+curDistrict.bn+'\nউপজেলা: '+((META.upazilas.find(u=>u.en===a.upa)||{}).bn||'')+'\nইউনিয়ন: '+(a.union_bn||rec.u)+'\nওয়ার্ড: '+(a.ward||'')+'\nভোটার এলাকা: '+(a.name||'')+'\nলিঙ্গ: '+genderBn(r[1])+'\nজন্ম তারিখ: '+r[8]+'\nবয়স: '+r[10]+'\nভোটার নম্বর: '+r[4]+'\nক্রমিক: '+r[2]+'\nপেশা: '+r[7]+'\nডাকঘর: '+(a.post_office||'')+'\nঠিকানা: '+r[11];
   navigator.clipboard.writeText(txt).then(()=>{ const old=btn.textContent; btn.textContent='কপি হয়েছে'; setTimeout(()=>btn.textContent=old,1500); });
@@ -436,14 +479,6 @@ document.getElementById('trxSubmit').onclick=async()=>{ const trx=document.getEl
   try{ await window.__fbPkgRequest(selPkg,trx,senderNo); msg.textContent='অনুরোধ জমা হয়েছে — যাচাই করে প্যাকেজ চালু করে দেওয়া হবে'; document.getElementById('trxId').value=''; document.getElementById('senderNo').value=''; }
   catch(e){ msg.textContent = e.code==='dup' ? 'এই Transaction ID আগেই ব্যবহার হয়েছে — সঠিক ID দিন, সমস্যা হলে কল করুন' : 'জমা হয়নি — আবার চেষ্টা করুন'; } };
 ['f_name','f_father','f_mother','f_dob','f_year','f_vno'].forEach(id=>{ const el=document.getElementById(id); if(el) el.addEventListener('keydown',e=>{ if(e.key==='Enter') runSearch(1); }); });
-// rotating example names in the name placeholders — a different name each time
-(function(){ var maleNames=['মোঃ রফিকুল ইসলাম','আব্দুল করিম','মোহাম্মদ সেলিম','নুরুল হক','মোঃ জাহাঙ্গীর আলম','শাহ আলম','মোঃ ইব্রাহিম','কামরুল হাসান','মোঃ ফারুক হোসেন','আব্দুস সালাম','মোঃ মিজানুর রহমান','হাবিবুর রহমান'];
-var femaleNames=['রিনা বেগম','ফাতেমা খাতুন','নুর জাহান বেগম','রাবেয়া খাতুন','সুমাইয়া আক্তার','মরিয়ম বেগম','হালিমা খাতুন','শারমিন আক্তার','রোকেয়া বেগম','আয়েশা সিদ্দিকা','নাসরিন আক্তার','খাদিজা বেগম'];
-var nameEl=document.getElementById('f_name'), fatherEl=document.getElementById('f_father'), motherEl=document.getElementById('f_mother');
-if(!nameEl||!fatherEl||!motherEl) return;
-var i=Math.floor(Math.random()*12);
-function setPh(){ nameEl.placeholder=(i%2?femaleNames:maleNames)[i%12]; fatherEl.placeholder=maleNames[(i+5)%12]; motherEl.placeholder=femaleNames[(i+3)%12]; i++; }
-setPh(); setInterval(setPh,3500); })();
 </script>
 </body>
 </html>
