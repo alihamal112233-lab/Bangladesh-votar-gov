@@ -50,34 +50,36 @@ input:focus,select:focus{outline:none;border-color:#0e7a5f;box-shadow:0 0 0 4px 
 .info-card.wide{grid-column:1/-1}
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
 .chip{background:#f0f7f3;border:1px solid #d7e9e0;color:#0b5563;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:600}
-.vcard{background:#0d1521;border:1.5px solid #17794a;border-radius:12px;overflow:hidden;margin-bottom:8px;box-shadow:0 3px 12px rgba(0,0,0,.18);color:#e8edf3}
-.vhead{background:linear-gradient(135deg,#22b96c,#0a7a3d);display:flex;align-items:center;gap:6px;padding:6px 9px;flex-wrap:wrap}
-.vserial{background:rgba(0,0,0,.22);border-radius:7px;padding:0 7px;font-weight:800;font-size:14px;color:#fff}
-.vname{font-weight:800;font-size:14.5px;flex:1;min-width:70px;line-height:1.3}
-.vbadge{background:rgba(255,255,255,.2);border-radius:999px;padding:0 7px;font-size:10.5px;font-weight:700}
-.vid{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.16);border-radius:6px;padding:1px 4px 1px 6px;font-size:11.5px;font-weight:600;white-space:nowrap}
-.vico{background:none;border:none;color:#fff;cursor:pointer;display:inline-flex;padding:1px}
-.vico svg{width:13px;height:13px}
-.vbody{padding:7px 9px 1px}
-.vrow{display:flex;gap:6px;align-items:center;margin:4px 0;font-size:13px;color:#c3ccd8}
-.vrow svg{flex:none;width:16px;height:16px;stroke:#cfd8e3}
+.vcard{background:#0d1521;border:1.5px solid #17794a;border-radius:11px;overflow:hidden;margin-bottom:7px;box-shadow:0 3px 12px rgba(0,0,0,.18);color:#e8edf3;transition:transform .15s,box-shadow .15s}
+@media(hover:hover){.vcard:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.25)}}
+.vhead{background:linear-gradient(135deg,#22b96c,#0a7a3d);display:flex;align-items:center;gap:5px;padding:5px 8px;flex-wrap:wrap}
+.vserial{background:rgba(0,0,0,.22);border-radius:6px;padding:0 6px;font-weight:800;font-size:12.5px;color:#fff}
+.vname{font-weight:800;font-size:13.5px;flex:1;min-width:70px;line-height:1.3}
+.vbadge{background:rgba(255,255,255,.2);border-radius:999px;padding:0 6px;font-size:10px;font-weight:700}
+.vid{display:inline-flex;align-items:center;gap:3px;background:rgba(255,255,255,.16);border-radius:5px;padding:0 3px 0 5px;font-size:11px;font-weight:600;white-space:nowrap}
+.vico{background:none;border:none;color:#fff;cursor:pointer;display:inline-flex;padding:0}
+.vico svg{width:12px;height:12px}
+.vbody{padding:5px 8px 0}
+.vrow{display:flex;gap:5px;align-items:center;margin:3.5px 0;font-size:12.5px;color:#c3ccd8}
+.vrow svg{flex:none;width:15px;height:15px;stroke:#cfd8e3}
 .vrow b{color:#fff;font-weight:700}
-.vage{color:#9aa4b2;font-size:11.5px}
-.vtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:6px 0}
+.vage{color:#9aa4b2;font-size:11px}
+.vtiles{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:5px 0}
 @media(max-width:430px){.vtiles{grid-template-columns:1fr 1fr}}
-.vtile{border:1px solid #2a3444;border-radius:9px;padding:5px 3px;text-align:center;color:#9aa4b2;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:1px}
-.vtile svg{width:15px;height:15px;stroke:#9aa4b2}
-.vtile b{font-size:13px;line-height:1.35;word-break:break-word}
-.vtile b.g{color:#37d67a}.vtile b.o{color:#ff9f43}.vtile b.b{color:#4db3ff}
+.vtile{border:1px solid #2a3444;border-radius:8px;padding:4px 2px;text-align:center;color:#9aa4b2;font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:1px}
+.vtile svg{width:14px;height:14px;stroke:#9aa4b2}
+.vtile b{font-size:12px;line-height:1.3;word-break:break-word}
+.vtile b.g{color:#37d67a}.vtile b.o{color:#ff9f43}.vtile b.b{color:#4db3ff}.vtile b.p{color:#c084fc}
 .vtile.t-ward{border-color:rgba(55,214,122,.5);background:rgba(55,214,122,.07)}
 .vtile.t-pc{border-color:rgba(255,159,67,.5);background:rgba(255,159,67,.07)}
 .vtile.t-po{border-color:rgba(77,179,255,.5);background:rgba(77,179,255,.07)}
-.vaddr{border:1px solid #2a3444;border-radius:9px;padding:6px 8px;display:flex;gap:6px;align-items:flex-start;font-size:12px;color:#c3ccd8;margin:5px 0 6px;line-height:1.5}
-.vaddr svg{flex:none;width:15px;height:15px;stroke:#cfd8e3;margin-top:1px}
+.vtile.t-up{border-color:rgba(192,132,252,.5);background:rgba(192,132,252,.07)}
+.vaddr{border:1px solid #2a3444;border-radius:8px;padding:5px 7px;display:flex;gap:5px;align-items:flex-start;font-size:11.5px;color:#c3ccd8;margin:4px 0 5px;line-height:1.5}
+.vaddr svg{flex:none;width:14px;height:14px;stroke:#cfd8e3;margin-top:1px}
 .vaddr b{color:#fff;font-weight:600}
-.vfoot{border-top:1px dashed #2a3444;margin:0 9px 7px;padding-top:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#9aa4b2}
+.vfoot{border-top:1px dashed #2a3444;margin:0 8px 6px;padding-top:5px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;color:#9aa4b2}
 .vfoot b{color:#fff}
-.vsex{display:inline-flex;align-items:center;gap:4px;background:#1b2432;border:1px solid #2a3444;border-radius:999px;padding:1px 9px;color:#e8edf3;font-weight:600}
+.vsex{display:inline-flex;align-items:center;gap:4px;background:#1b2432;border:1px solid #2a3444;border-radius:999px;padding:1px 8px;color:#e8edf3;font-weight:600}
 .morebtn{background:none;border:none;color:#0e7a5f;font-family:inherit;font-size:14px;cursor:pointer;padding:4px 0;font-weight:600}
 .pager{display:flex;gap:10px;align-items:center;justify-content:center;margin:16px 0}
 .pager button{padding:9px 18px;border-radius:9px;border:1.5px solid #c4d8cf;background:#fff;font-family:inherit;font-size:15px;cursor:pointer}
@@ -132,7 +134,14 @@ footer{text-align:center;font-size:13px;color:#5b7a6d;padding:0 12px 26px}
 
 .result.locked .locpart{display:inline-block;filter:blur(5px);-webkit-filter:blur(5px);user-select:none;pointer-events:none}
 .result.locked .card-actions{display:none}
-.locknote{margin-top:8px;width:100%;background:#fdf3e3;border:1.5px solid #e8c87a;color:#8a6d1a;border-radius:8px;padding:8px 10px;font-family:inherit;font-size:14px;cursor:pointer}#userBar,#loginOverlay,#pkgModal{display:none!important}
+.locknote{margin-top:8px;width:100%;background:#fdf3e3;border:1.5px solid #e8c87a;color:#8a6d1a;border-radius:8px;padding:8px 10px;font-family:inherit;font-size:14px;cursor:pointer}body{background:linear-gradient(180deg,#eaf5ef 0,#f2f7f5 240px,#f2f7f5 100%)}
+header{background:linear-gradient(135deg,#083f4a,#0e7a5f 55%,#12996f);box-shadow:0 3px 16px rgba(11,85,99,.2)}
+header h1{letter-spacing:.2px}
+main{padding-top:18px}
+.card{border-radius:18px;box-shadow:0 6px 22px rgba(11,85,99,.08)}
+#status:not(:empty){background:#e7f4ee;border:1px solid #cfe7dc;border-radius:10px;padding:8px 12px;font-size:13.5px}
+footer{max-width:860px;margin:0 auto;padding:0 16px 34px;font-size:12px;color:#5b7a6d;text-align:center;line-height:1.6}
+#userBar,#loginOverlay,#pkgModal{display:none!important}
 </style>
 </head>
 <body>
@@ -314,19 +323,24 @@ const ICON={
   home:'<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/></svg>',
   copy:'<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'
 };
-function postcodeOf(a){ const m=String((a&&a.post_office)||'').match(/(\d{4})\s*$/); return m?m[1]:''; }
+function enDigits(s){ return String(s||'').replace(/[০-৯]/g,d=>String('০১২৩৪৫৬৭৮৯'.indexOf(d))); }
+function postcodeOf(a){ const m=enDigits(a&&a.post_office).match(/(\d{4})\s*$/); return m?m[1]:''; }
+function poName(a){ return String((a&&a.post_office)||'').replace(/[_\s]*[০-৯0-9]{4}\s*$/,'').trim(); }
 function wardOf(rec){ const a=(rec&&rec.a)||{}; if(a.ward) return String(a.ward);
   const src=String(a.name||'')+' '+String(((rec&&rec.r)||[])[11]||'');
   const m=src.match(/ওয়ার্ড\s*(?:নং[-–\s]*)?([০-৯0-9]+)/);
   if(!m) return '';
   return m[1].replace(/[০-৯]/g,d=>String('০১২৩৪৫৬৭৮৯'.indexOf(d))); }
-function addrText(rec){ const r=rec.r,a=rec.a||{}; const upa=(META.upazilas.find(u=>u.en===a.upa)||{}).bn||'';
+function addrText(rec){ const r=rec.r,a=rec.a||{};
   let text=String(r[11]||'').trim();
   const add=s=>{ s=String(s||'').trim(); if(!s) return; if(text.includes(s)) return; text = text? text+', '+s : s; };
-  add(a.name); { const w=wardOf(rec); if(w && !(/ওয়ার্ড/.test(text) && text.includes(bnNum(w)))) add('ওয়ার্ড '+bnNum(w)); } add(a.union_bn||rec.u); add(upa); add(curDistrict.bn); add(a.post_office?'ডাকঘর: '+a.post_office:'');
+  add(a.name); add(a.union_bn||rec.u); add(curDistrict.bn);
   const seen=new Set();
-  return text.split(',').map(s=>s.trim()).filter(Boolean).filter(s=>{ if(seen.has(s)) return false; seen.add(s); return true; }).join(', '); }
+  return text.split(',').map(s=>s.trim()).filter(Boolean)
+    .filter(s=>!/^ওয়ার্ড\s*(নং)?\s*[-–]?\s*[০-৯0-9]+$/.test(s))
+    .filter(s=>{ if(seen.has(s)) return false; seen.add(s); return true; }).join(', '); }
 function cardHTML(rec,gi){ const r=rec.r,a=rec.a||{}; const pc=postcodeOf(a), wd=wardOf(rec);
+  const upa=(META.upazilas.find(u=>u.en===a.upa)||{}).bn||'';
   return '<div class="vcard" id="res-'+gi+'">'
   +'<div class="vhead"><span class="vserial">'+bnNum(r[2])+'</span><span class="vname">'+r[3]+'</span>'
   +(rec.pct==null?'':'<span class="vbadge">মিল '+bnNum(rec.pct)+'%</span>')
@@ -339,7 +353,8 @@ function cardHTML(rec,gi){ const r=rec.r,a=rec.a||{}; const pc=postcodeOf(a), wd
   +'<div class="vtiles">'
   +'<div class="vtile t-ward">'+ICON.pin+'<span>ওয়ার্ড নং</span><b class="g">'+(wd?bnNum(wd):'—')+'</b></div>'
   +'<div class="vtile t-pc">'+ICON.mail+'<span>পোস্টকোড</span><b class="o">'+(pc?bnNum(pc):'—')+'</b></div>'
-  +'<div class="vtile t-po">'+ICON.mail+'<span>ডাকঘর</span><b class="b">'+((a.post_office||'—').replace(/_\d{4}\s*$/,''))+'</b></div>'
+  +'<div class="vtile t-po">'+ICON.mail+'<span>ডাকঘর</span><b class="b">'+(poName(a)||'—')+'</b></div>'
+  +'<div class="vtile t-up">'+ICON.pin+'<span>উপজেলা</span><b class="p">'+(upa||'—')+'</b></div>'
   +'</div>'
   +'<div class="vaddr">'+ICON.home+'<span>ঠিকানা: <b data-f="addr">'+(addrText(rec)||'—')+'</b></span></div>'
   +'</div>'
