@@ -19,6 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Voter Search Pro — ভোটার তথ্য অনুসন্ধান">
 <meta name="twitter:image" content="og.png">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -334,12 +335,37 @@ footer{font-size:10.5px;padding-bottom:20px}
 .pc-nm h3{font-size:12.5px}
 .pc-par b{font-size:11.5px}
 .pc-btns .pb{font-size:9px;padding:3px 2px}
+
+/* ===== v7: readable Bangla fonts ===== */
+html,body,button,input,select,textarea{font-family:'Hind Siliguri','Noto Sans Bengali','Kalpurush',system-ui,sans-serif}
+body{font-size:14px;line-height:1.6;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;font-feature-settings:"kern","liga"}
+header h1,.sp-head h2,.step-h,.pc-nm h3,.hbrand span{font-family:'Anek Bangla','Hind Siliguri','Noto Sans Bengali',sans-serif}
+header h1{font-size:clamp(19px,5.4vw,26px)!important;font-weight:800;line-height:1.35;letter-spacing:0!important;text-shadow:0 2px 6px rgba(0,0,0,.28)}
+header h1 em{font-style:normal;color:#ffe08a}
+header .mobile-line,header p.sub{font-size:12.5px!important;font-weight:600;line-height:1.5;opacity:1!important;text-shadow:0 1px 3px rgba(0,0,0,.25)}
+.stats span{font-size:11.5px!important;font-weight:600}
+.sp-head h2{font-size:16px!important;font-weight:700}
+.step-h{font-size:13px!important;font-weight:700}
+.step select,.more-filters select{font-size:14px!important;font-weight:500}
+.fl{font-size:12.5px!important;font-weight:600;color:#1a2e25}
+.inw input,#f_name{font-size:15px!important;font-weight:500}
+.more-toggle{font-size:12.5px!important;font-weight:600}
+.sp .actions .btn.search,.sp .actions .btn.clear{font-size:14px!important;font-weight:700}
+#status:not(:empty){font-size:12.5px!important;font-weight:600;line-height:1.5}
+.pc-nm h3{font-size:14px!important;font-weight:700;color:#0b1f17}
+.pc-nm small{font-size:10.5px!important;font-weight:600}
+.pc-par small{font-size:10.5px!important;font-weight:600}
+.pc-par b{font-size:12.5px!important;font-weight:600;color:#0b1f17}
+.pc-addr{font-size:11.5px!important}
+.pt{font-size:10.5px!important}.pt b{font-size:12px!important}
+.pc-btns .pb{font-size:10.5px!important;font-weight:600}
+footer{font-size:11.5px!important;line-height:1.6}
 </style>
 </head>
 <body>
 <header>
 <div class="hbrand"><img alt="Voter Search Pro" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230ea5e9%22/%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%236366f1%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ec4899%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22url%28%23g%29%22/%3E%3Crect%20x%3D%22110%22%20y%3D%22250%22%20width%3D%22292%22%20height%3D%22170%22%20rx%3D%2226%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%22170%22%20y%3D%22285%22%20width%3D%22172%22%20height%3D%2220%22%20rx%3D%2210%22%20fill%3D%22%236366f1%22/%3E%3Crect%20x%3D%22190%22%20y%3D%22110%22%20width%3D%22132%22%20height%3D%22155%22%20rx%3D%2214%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M214%20185l32%2033%2054-68%22%20fill%3D%22none%22%20stroke%3D%22%2310b981%22%20stroke-width%3D%2220%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E"/><span>Voter Search Pro</span></div>
-<h1>🇧🇩 সমগ্র বাংলাদেশের ভোটার তালিকা</h1>
+<h1>🇧🇩 সমগ্র <em>বাংলাদেশের</em> ভোটার তালিকা</h1>
 <p class="sub">চূড়ান্ত ভোটার তালিকা ২০২৫ — নাম, পিতা-মাতার নাম, ইউনিয়ন, ওয়ার্ড দিয়ে খুঁজুন (বাংলা বা Banglish)</p>
 <p class="mobile-line">চূড়ান্ত ভোটার তালিকা ২০২৫ • নাম বা যেকোনো তথ্য দিয়ে খুঁজুন</p>
 <div class="stats"><span>মোট ভোটার ৪৫,৫০,৪৫৭</span><span>৩ জেলা</span><span>১৭ উপজেলা</span><span>সব ইউনিয়ন ও ওয়ার্ড</span></div>
@@ -457,7 +483,8 @@ refreshWardArea();
 unionSel.onchange=()=>{ refreshWardArea(); $('results').innerHTML=''; $('pager').style.display='none'; lastResults=[]; $('status').textContent = unionSel.value ? 'ইউনিয়ন নির্বাচন করা হয়েছে। এখন "অনুসন্ধান করুন" চাপুন।' : ''; };
 upaSel.onchange=()=>{ buildUnionOptions(); refreshWardArea();
   const hasQ=['f_name','f_father','f_mother','f_dob','f_year','f_vno'].some(id=>$(id).value.trim())||unionSel.value||gender;
-  if(hasQ) scheduleSearch(); else loadDefault(); };
+  lastResults=[]; $('results').innerHTML=''; $('pager').style.display='none';
+  $('status').textContent = upaSel.value ? 'উপজেলা নির্বাচন করা হয়েছে। এখন নাম লিখে "অনুসন্ধান করুন" চাপুন।' : ''; };
 wardSel.onchange=scheduleSearch; areaSel.onchange=scheduleSearch;
 document.querySelectorAll('#genderBtns button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('#genderBtns button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); gender=b.dataset.g; scheduleSearch(); });
 ['f_name','f_father','f_mother','f_dob','f_year','f_vno'].forEach(id=>$(id).addEventListener('input',scheduleSearch));
@@ -465,7 +492,7 @@ $('clearBtn').onclick=()=>{ ['f_name','f_father','f_mother','f_dob','f_year','f_
 let page=1, lastResults=[], searchTimer=null, searchSeq=0;
 $('moreToggle').onclick=()=>{ const mf=$('moreFilters'); mf.classList.toggle('open'); $('moreToggle').textContent=mf.classList.contains('open')?'➖ আরও সার্চ অপশন লুকান ▴':'➕ আরও সার্চ অপশন (ওয়ার্ড, এলাকা, জন্ম তারিখ, ভোটার নম্বর, লিঙ্গ) ▾'; };
 let defaultLoaded=true; /* no auto preview before search */
-async function loadDefault(){ const upa=upaSel.value; const slug=curDistrict.slug;
+async function loadDefault(){ return; /* sample preview disabled: nothing is shown before a search */ const upa=upaSel.value; const slug=curDistrict.slug;
   try{ $('status').textContent='তালিকা লোড হচ্ছে…';
     let recs, label;
     if(!upa){ recs=(window.__curSample||[]).map(r=>({r, u:META.areas[r[0]].union_key, a:META.areas[r[0]], pct:null, _det:true})); label=recs.length?recs[0].a.union_bn:''; }
@@ -488,13 +515,37 @@ async function loadDefault(){ const upa=upaSel.value; const slug=curDistrict.slu
 }
 function scheduleSearch(){ /* auto-search off: searches count only via the search button / Enter */ }
 $('searchBtn').onclick=()=>runSearch(1);
+['f_name','f_father','f_mother','f_dob','f_year','f_vno'].forEach(id=>$(id).addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); e.target.blur(); runSearch(1); } }));
 $('prevBtn').onclick=()=>{ if(page>1) renderPage(page-1); };
 $('nextBtn').onclick=()=>{ if(page<Math.ceil(lastResults.length/50)) renderPage(page+1); };
+
+/* ===== search accuracy helpers ===== */
+function vsClean(s){ return String(s==null?'':s).normalize('NFC').replace(/[\u200b-\u200d\u2060\ufeff]/g,'').replace(/\s+/g,' ').trim(); }
+function vsDob(s){ s=enDigits(vsClean(s)); let m=s.match(/^(\d{1,2})\D+(\d{1,2})\D+(\d{4})$/);
+  if(!m){ const d=s.replace(/\D/g,''); if(/^\d+$/.test(s)&&d.length===8) m=[0,d.slice(0,2),d.slice(2,4),d.slice(4)]; }
+  return m? m[1].padStart(2,'0')+'/'+m[2].padStart(2,'0')+'/'+m[3] : s; }
+function vsRefine(list,q){
+  const D=x=>enDigits(String(x==null?'':x));
+  const toks=vsClean(q.name).split(' ').filter(Boolean);
+  const out=list.filter(rec=>{ const r=rec.r; if(!r) return true;
+    if(q.gender && r[1] && r[1]!==q.gender) return false;
+    if(q.year && q.year.length===4 && r[8] && !D(r[8]).includes(q.year)) return false;
+    if(/^\d{2}\/\d{2}\/\d{4}$/.test(q.dob) && r[8] && vsDob(r[8])!==q.dob) return false;
+    if(q.vno && r[4] && !D(r[4]).includes(q.vno)) return false;
+    if(q.unionKey && rec.u && rec.u!==q.unionKey) return false;
+    if(q.ward){ const w=wardOf(rec); if(w && Number(D(w))!==Number(D(q.ward))) return false; }
+    return true; });
+  const eq=(a,b)=>!!b && vsClean(a)===b;
+  const sc=rec=>{ const r=rec.r; if(!r) return 0; let n=0; const nm=vsClean(r[3]);
+    if(q.name){ if(nm===vsClean(q.name)) n+=4; else if(toks.length&&toks.every(t=>nm.includes(t))) n+=2; }
+    if(eq(r[5],q.father)) n+=2; if(eq(r[6],q.mother)) n+=2; return n; };
+  return out.map((rec,i)=>({rec,i,n:sc(rec)})).sort((a,b)=>b.n-a.n||a.i-b.i).map(x=>x.rec); }
 async function runSearch(p){ page=p; const seq=++searchSeq;
-  const name=$('f_name').value.trim(), father=$('f_father').value.trim(), mother=$('f_mother').value.trim();
+  const name=vsClean($('f_name').value), father=vsClean($('f_father').value), mother=vsClean($('f_mother').value);
   const union=unionSel.value, ward=wardSel.value, area=areaSel.value;
-  const dob=$('f_dob').value.trim(), year=$('f_year').value.trim(), vno=$('f_vno').value.trim();
+  const dob=vsDob($('f_dob').value), year=enDigits($('f_year').value).replace(/\D/g,'').slice(0,4), vno=enDigits($('f_vno').value).replace(/\D/g,'');
   if(!name&&!father&&!mother&&!union&&!ward&&!area&&!dob&&!year&&!vno&&!gender){ $('status').textContent='কিছু লিখুন বা ফিল্টার বেছে নিন — তাহলেই ফলাফল আসবে'; $('results').innerHTML=''; $('pager').style.display='none'; return; }
+  if(districtSel.value!==curDistrict.slug){ $('status').textContent='আগে বিভাগ ও জেলা নির্বাচন করুন, তারপর অনুসন্ধান করুন'; $('results').innerHTML=''; $('pager').style.display='none'; return; }
   $('status').textContent='খোঁজা হচ্ছে…';
   $('results').innerHTML=''; $('pager').style.display='none';
   const q={name, father, mother, unionKey:union, upa:upaSel.value, ward, area, gender, dob, year, vno};
@@ -502,6 +553,8 @@ async function runSearch(p){ page=p; const seq=++searchSeq;
   if(seq!==searchSeq) return;
   if(res.error==='vno_short'){ $('status').textContent='ভোটার নম্বর দিয়ে খুঁজতে অন্তত প্রথম ৬টি সংখ্যা লিখুন'; lastResults=[]; renderPage(1); return; }
   lastResults=res.results; lastResults.forEach(rec=>{ rec.u=rec.a?rec.a.union_key:''; });
+  lastResults=vsRefine(lastResults,q);
+  if(!lastResults.length){ $('status').textContent='কোনো ভোটার পাওয়া যায়নি — বানান বদলে বা কম তথ্য দিয়ে আবার চেষ্টা করুন (শুধু নাম, বা নাম + পিতার নাম)'; renderPage(1); return; }
   $('status').textContent=res.capped? 'প্রায় '+bnNum(res.capped)+' জন মিলেছে — সবচেয়ে বেশি মিলেছে এমন '+bnNum(lastResults.length)+' জন দেখানো হচ্ছে। বাবা/মায়ের নাম বা ইউনিয়ন যোগ করলে আরও নিখুঁত ফলাফল পাবেন' : res.truncated? 'প্রথম '+bnNum(lastResults.length)+' জন দেখানো হচ্ছে — নাম বা আরও ফিল্টার দিয়ে নির্দিষ্ট করে খুঁজুন' : 'মোট '+bnNum(lastResults.length)+' জন ভোটার পাওয়া গেছে';
   renderPage(page);
 }
@@ -618,7 +671,7 @@ function refreshDistricts(){
   const list=DISTRICTS.filter(d=>d.division===curDivision);
   list.forEach(d=>{ const o=document.createElement('option'); o.value=d.slug; o.textContent=d.bn; districtSel.appendChild(o); });
 }
-refreshDivisions(); refreshDistricts();
+refreshDivisions(); refreshDistricts(); divisionSel.value=curDivision; districtSel.value=curDistrict.slug;
 let __districtSeq=0;
 function loadScriptFile(name){ return new Promise((resolve)=>{ const s=document.createElement('script'); s.src=name; s.onload=()=>resolve(true); s.onerror=()=>resolve(false); document.head.appendChild(s); }); }
 async function switchDistrict(slug, save){ const d=DISTRICTS.find(x=>x.slug===slug);
