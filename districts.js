@@ -86,6 +86,24 @@ const DISTRICTS = [
     meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-/dhaka-8-shahjahanpur/meta.js",
     sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/dhaka-8-shahjahanpur/sample.js",
     unionExample: "শাহজাহানপুর"
+  },
+  {
+    slug: "chattogram-1-mirsharai",
+    bn: "চট্টগ্রাম-১ (মীরসরাই)",
+    division: "চট্টগ্রাম",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/chattogram-1-mirsharai/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-/chattogram-1-mirsharai/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/chattogram-1-mirsharai/sample.js",
+    unionExample: "মিরশরাই"
+  },
+  {
+    slug: "chandpur-1-kachua",
+    bn: "চাঁদপুর-১ (কচুয়া)",
+    division: "চট্টগ্রাম",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/chandpur-1-kachua/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-/chandpur-1-kachua/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/chandpur-1-kachua/sample.js",
+    unionExample: "কচুয়া"
   }
 ];
 
