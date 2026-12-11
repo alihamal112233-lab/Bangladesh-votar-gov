@@ -227,6 +227,7 @@ footer{padding-top:8px}
 .step.s1 .step-h{background:linear-gradient(90deg,#4f46e5,#2563eb)}
 .step.s2 .step-h{background:linear-gradient(90deg,#059669,#10b981)}
 .step.s3 .step-h{background:linear-gradient(90deg,#7c3aed,#a855f7)}
+.step.s4 .step-h{background:linear-gradient(90deg,#0f766e,#14b8a6)}
 .step select{border:none;border-radius:0;background:#fff;font-weight:600;padding:12px;color:#1d4ed8}
 .step select:focus{box-shadow:none}
 .fl{display:flex;align-items:center;gap:6px;font-weight:800;font-size:13px;color:#1f2d3d;margin:10px 0 4px}
@@ -341,7 +342,7 @@ footer{font-size:10.5px;padding-bottom:20px}
 <h1>🇧🇩 সমগ্র বাংলাদেশের ভোটার তালিকা</h1>
 <p class="sub">চূড়ান্ত ভোটার তালিকা ২০২৫ — নাম, পিতা-মাতার নাম, ইউনিয়ন, ওয়ার্ড দিয়ে খুঁজুন (বাংলা বা Banglish)</p>
 <p class="mobile-line">চূড়ান্ত ভোটার তালিকা ২০২৫ • নাম বা যেকোনো তথ্য দিয়ে খুঁজুন</p>
-<div class="stats"><span>সারা দেশের ভোটার</span><span>সব জেলা ও উপজেলা</span><span>সব ইউনিয়ন ও ওয়ার্ড</span></div>
+<div class="stats"><span>মোট ভোটার ৪৫,৫০,৪৫৭</span><span>৩ জেলা</span><span>১৭ উপজেলা</span><span>সব ইউনিয়ন ও ওয়ার্ড</span></div>
 </header>
 <main>
 <!-- APP VIEW -->
@@ -349,9 +350,10 @@ footer{font-size:10.5px;padding-bottom:20px}
 <div id="userBar"><span aria-hidden="true" class="avatar"><svg fill="none" height="20" stroke="#fff" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="20"><circle cx="12" cy="8" fill="#fff" r="4" stroke="none"></circle><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5" fill="#fff" stroke="none"></path></svg></span><span id="gateInfo"></span><span style="display:flex;gap:8px;align-items:center"><button id="buyBtn">প্যাকেজ কিনুন</button><button id="loginOpenBtn" style="display:none">লগইন / রেজিস্টার</button><button aria-label="লগআউট" id="logoutBtn" title="লগআউট"><svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" x2="9" y1="12" y2="12"></line></svg></button></span></div>
 <div class="card search-card sp">
 <div class="sp-head"><span class="ic">⚙️</span><h2>অনুসন্ধান ফিল্টার প্যানেল</h2></div>
-<div class="step s1"><div class="step-h">🌍 ধাপ ১ : জেলা নির্বাচন</div><select aria-label="জেলা বেছে নিন" id="districtSelect"></select></div>
-<div class="step s2"><div class="step-h">🏞️ ধাপ ২ : উপজেলা</div><select aria-label="উপজেলা বেছে নিন" id="upaSelect"></select></div>
-<div class="step s3"><div class="step-h">📍 ধাপ ৩ : ইউনিয়ন</div><select id="f_union"><option value="">ইউনিয়ন বেছে নিন (যেমন: চানন্দী)</option></select></div>
+<div class="step s1"><div class="step-h">🌍 ধাপ ১ : বিভাগ নির্বাচন</div><select aria-label="বিভাগ বেছে নিন" id="divisionSelect"></select></div>
+<div class="step s2"><div class="step-h">🏛️ ধাপ ২ : জেলা নির্বাচন</div><select aria-label="জেলা বেছে নিন" id="districtSelect"></select></div>
+<div class="step s3"><div class="step-h">🏞️ ধাপ ৩ : উপজেলা</div><select aria-label="উপজেলা বেছে নিন" id="upaSelect"></select></div>
+<div class="step s4"><div class="step-h">📍 ধাপ ৪ : ইউনিয়ন</div><select id="f_union"><option value="">ইউনিয়ন বেছে নিন</option></select></div>
 <label class="fl" for="f_name">👤 নাম</label><div class="inw"><input id="f_name" placeholder="নাম লিখুন"/><button class="xclr" data-c="f_name" type="button" aria-label="মুছুন">✕</button></div>
 <label class="fl" for="f_father">👨 পিতার নাম</label><div class="inw"><input id="f_father" placeholder="পিতার নাম"/><button class="xclr" data-c="f_father" type="button" aria-label="মুছুন">✕</button></div>
 <label class="fl" for="f_mother">👩 মাতার নাম</label><div class="inw"><input id="f_mother" placeholder="মাতার নাম"/><button class="xclr" data-c="f_mother" type="button" aria-label="মুছুন">✕</button></div>
@@ -374,7 +376,7 @@ footer{font-size:10.5px;padding-bottom:20px}
 <div class="pager" id="pager" style="display:none"><button id="prevBtn">← আগের</button><span id="pageInfo"></span><button id="nextBtn">পরের →</button></div>
 </div>
 </div></main>
-<footer>তথ্যসূত্র: নোয়াখালী জেলার ৯টি ও ফেনী জেলার ৬টি উপজেলার চূড়ান্ত ভোটার তালিকা (প্রকাশ: ২৪/১১/২০২৫)</footer>
+<footer>তথ্যসূত্র: নোয়াখালী, ফেনী ও ভোলা জেলার চূড়ান্ত ভোটার তালিকা (প্রকাশ: ২৪/১১/২০২৫) | Voter Search Pro</footer>
 <div id="loginOverlay"><div class="loginCard">
 <h2>ভোটার সার্চ</h2><p>প্যাকেজ কিনতে লগইন করুন — নতুন হলে Gmail দিয়ে রেজিস্টার করুন।<br/>প্যাকেজ ছাড়া শুধু নাম, বাবা-মায়ের নাম ও জন্ম তারিখ দেখা যাবে।</p>
 <label>Gmail ঠিকানা</label><input autocomplete="email" id="loginId" inputmode="email" placeholder="যেমন: yourname@gmail.com" type="email"/>
@@ -408,9 +410,12 @@ footer{font-size:10.5px;padding-bottom:20px}
 /* District config: add future districts here (and in build_site_data_v5.py).
    Noakhali keeps its original paths (meta.js, data/) so cached pages keep working. */
 const DISTRICTS=[
- {slug:'noakhali', bn:'নোয়াখালী', base:'data/', meta:'meta.js', sample:'sample.js', unionExample:'চানন্দী'},
- {slug:'feni', bn:'ফেনী', base:'data/feni/', meta:'meta-feni.js', sample:'sample-feni.js', unionExample:'ঘোপাল'}
+ {slug:'noakhali', bn:'নোয়াখালী', division:'চট্টগ্রাম', base:'data/', meta:'script_1_meta.js', sample:'script_2_sample.js', unionExample:'চানন্দী'},
+ {slug:'feni', bn:'ফেনী', division:'চট্টগ্রাম', base:'data/feni/', meta:'meta-feni.js', sample:'sample-feni.js', unionExample:'ঘোপাল'},
+ {slug:'bhola', bn:'ভোলা', division:'বরিশাল', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-/meta-bhola.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-/sample-bhola.js', unionExample:'চর ফ্যাশন'}
 ];
+const DIVISIONS=[...new Set(DISTRICTS.map(d=>d.division))];
+let curDivision=DISTRICTS[0].division;
 let curDistrict=DISTRICTS[0];
 let META=window.__meta;
 /* Cache by full path: chunk/index holder keys (e.g. __chunk["0"]) repeat across
@@ -602,25 +607,39 @@ async function copyRec(btn){ const rec=lastResults[Number(btn.dataset.i)]; if(re
 window.__curSample=window.__sample;
 const __districtState={};
 __districtState[curDistrict.slug]={meta:META, sample:window.__sample, searcher:searcher};
+const divisionSel=document.getElementById('divisionSelect');
 const districtSel=document.getElementById('districtSelect');
-DISTRICTS.forEach(d=>{ const o=document.createElement('option'); o.value=d.slug; o.textContent=d.bn; districtSel.appendChild(o); });
-districtSel.value=curDistrict.slug;
+function refreshDivisions(){
+  divisionSel.innerHTML='';
+  DIVISIONS.forEach(div=>{ const o=document.createElement('option'); o.value=div; o.textContent=div+' বিভাগ'; divisionSel.appendChild(o); });
+  if(!DIVISIONS.includes(curDivision)) curDivision=DIVISIONS[0];
+  divisionSel.value=curDivision;
+}
+function refreshDistricts(){
+  districtSel.innerHTML='';
+  const list=DISTRICTS.filter(d=>d.division===curDivision);
+  list.forEach(d=>{ const o=document.createElement('option'); o.value=d.slug; o.textContent=d.bn; districtSel.appendChild(o); });
+  if(!list.find(d=>d.slug===curDistrict.slug) && list.length) curDistrict=list[0];
+  districtSel.value=curDistrict.slug;
+}
+refreshDivisions(); refreshDistricts();
 let __districtSeq=0;
 function loadScriptFile(name){ return new Promise((resolve)=>{ const s=document.createElement('script'); s.src=name; s.onload=()=>resolve(true); s.onerror=()=>resolve(false); document.head.appendChild(s); }); }
 async function switchDistrict(slug, save){ const d=DISTRICTS.find(x=>x.slug===slug);
-  if(!d||d===curDistrict){ districtSel.value=curDistrict.slug; return; }
+  if(!d){ return; }
+  if(d===curDistrict){ divisionSel.value=curDivision; districtSel.value=curDistrict.slug; return; }
   const seq=++__districtSeq;
   let st=__districtState[slug];
   if(!st){ $('status').textContent='তালিকা লোড হচ্ছে…';
     const prevMeta=META;
     const okMeta=await loadScriptFile(d.meta); const meta=window.__meta;
     await loadScriptFile(d.sample); const sample=window.__sample;
-    if(!okMeta||!meta||meta===prevMeta){ if(seq===__districtSeq){ $('status').textContent='আবার চেষ্টা করুন'; districtSel.value=curDistrict.slug; } return; }
+    if(!okMeta||!meta||meta===prevMeta){ if(seq===__districtSeq){ $('status').textContent='আবার চেষ্টা করুন'; divisionSel.value=curDivision; districtSel.value=curDistrict.slug; } return; }
     st={meta:meta, sample:sample, searcher:createSearcher(env, meta, d.base)};
     __districtState[slug]=st; }
   if(seq!==__districtSeq) return;
-  curDistrict=d; META=st.meta; searcher=st.searcher; window.__curSample=st.sample;
-  districtSel.value=slug;
+  curDistrict=d; curDivision=d.division; META=st.meta; searcher=st.searcher; window.__curSample=st.sample;
+  refreshDivisions(); refreshDistricts(); districtSel.value=slug;
   if(save!==false){ try{ localStorage.setItem('vsDistrict',slug); }catch(e){} }
   searchSeq++;
   ['f_name','f_father','f_mother','f_dob','f_year','f_vno'].forEach(id=>$(id).value='');
@@ -629,6 +648,7 @@ async function switchDistrict(slug, save){ const d=DISTRICTS.find(x=>x.slug===sl
   lastResults=[]; $('results').innerHTML=''; $('pager').style.display='none';
   loadDefault();
 }
+divisionSel.onchange=()=>{ curDivision=divisionSel.value; refreshDistricts(); switchDistrict(districtSel.value, false); };
 districtSel.onchange=()=>switchDistrict(districtSel.value);
 try{ const saved=localStorage.getItem('vsDistrict'); if(saved&&saved!==curDistrict.slug) switchDistrict(saved,false); }catch(e){}
 </script>
