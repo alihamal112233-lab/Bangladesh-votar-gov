@@ -399,7 +399,7 @@ function cardHTML(rec,gi){ const r=rec.r,a=rec.a||{}; const pc=postcodeOf(a), wd
   const gico=r[1]==='Female'?'👩':r[1]==='Male'?'👨':'🧑';
   return '<article class="pc '+gc+'" id="res-'+gi+'">'
   +'<span class="pc-ribbon">'+bnNum(r[2])+'</span>'
-  +'<div class="pc-top"><span class="pc-av">'+gico+'</span><div class="pc-nm"><small>#'+bnNum(r[2])+' • '+genderBn(r[1])+'</small><h3>'+r[3]+'</h3></div>'
+  +'<div class="pc-top"><span class="pc-av">'+gico+'</span><div class="pc-nm"><small>#'+bnNum(r[2])+' • '+genderBn(r[1])+(upa?' • '+upa:'')+'</small><h3>'+r[3]+'</h3></div>'
   +'<span class="pc-id">ID: '+bnNum(r[4])+'</span></div>'
   +'<div class="pc-par">'
   +'<span>'+ICON.person+'<span><small>পিতা</small><b>'+r[5]+'</b></span></span>'
