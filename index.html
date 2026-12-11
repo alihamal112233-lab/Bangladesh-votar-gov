@@ -360,6 +360,31 @@ header .mobile-line,header p.sub{font-size:12.5px!important;font-weight:600;line
 .pt{font-size:10.5px!important}.pt b{font-size:12px!important}
 .pc-btns .pb{font-size:10.5px!important;font-weight:600}
 footer{font-size:11.5px!important;line-height:1.6}
+/* ===== বাংলা পাঠযোগ্যতা উন্নয়ন (Bengali readability overrides) ===== */
+:root{--bn-font:'Noto Sans Bengali','Hind Siliguri','Anek Bangla',system-ui,sans-serif}
+html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
+body,input,select,button,textarea{font-family:var(--bn-font)!important}
+body{line-height:1.75!important;letter-spacing:.005em;word-spacing:.02em}
+header p,.search-head p,.meta,.vrow,.info-card span,.stats span,label{line-height:1.7!important}
+h1,h2,h3,h4,.vname,.btn,.copybtn,.gbtns button{line-height:1.45!important}
+/* ছোট লেখাগুলো একটু বড় ও স্পষ্ট */
+.info-card b{font-size:12px!important;font-weight:700!important;color:#3c5a4f!important}
+.info-card span{font-size:14px!important}
+.vage{font-size:12.5px!important}
+.vrow{font-size:14px!important}
+.vname{font-size:15.5px!important}
+.vbadge,.vserial{font-size:12px!important}
+.vid{font-size:12.5px!important}
+.meta{font-size:14px!important}
+.badge,.chip{font-size:13px!important}
+.copybtn{font-size:15px!important}
+.stats span{font-size:14px!important}
+label{font-size:14px!important}
+.search-head p{font-size:14px!important}
+.result h3{font-size:17px!important}
+input::placeholder{opacity:1;color:#7d968b}
+/* মোবাইলে বাংলা লেখা যেন ভেঙে না যায় */
+.vname,.meta,.info-card span,.result h3{word-break:keep-all;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -1003,5 +1028,69 @@ function toV(rec){ if(rec._v) return rec._v; const r=rec.r;
   rec._v=v; return v; }
 function slipRec(btn){ const gi=Number(btn.dataset.i); if(!lastResults[gi]) return; VIEW=lastResults.map(toV); openSlip(gi); }
 </script>
+<style id="premium-card-patch">
+.pc{border:1.5px solid transparent;background:linear-gradient(#fff,#fbfcff) padding-box,linear-gradient(135deg,#f59e0b,#ec4899,#8b5cf6,#06b6d4) border-box;box-shadow:0 8px 24px rgba(79,70,229,.13)!important;border-radius:16px}
+.pc-av{box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.pc-ribbon{background:linear-gradient(135deg,#f59e0b,#ec4899)!important;font-size:12px!important}
+.pc-id{background:linear-gradient(90deg,#fef3c7,#fde68a)!important;color:#92400e!important;border-color:#fcd34d!important;font-size:12px!important}
+.pc-nm h3{font-size:20px!important;font-weight:900!important;line-height:1.25!important;letter-spacing:.2px;background:linear-gradient(90deg,#1d4ed8,#7c3aed,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.pc.g-f .pc-nm h3{background:linear-gradient(90deg,#db2777,#a855f7,#f59e0b)!important;-webkit-background-clip:text;background-clip:text}
+.pc.g-m .pc-nm h3{background:linear-gradient(90deg,#0ea5e9,#2563eb,#7c3aed)!important;-webkit-background-clip:text;background-clip:text}
+.pc-nm small{font-size:12px!important}
+.step select:disabled{opacity:1;cursor:pointer;color:#1d4ed8}
+</style>
+<script id="location-search-patch">
+/* ক) বিভাগ → জেলা → উপজেলা → ইউনিয়ন: ধাপে ধাপে সঠিকভাবে তালিকা আসবে */
+(function(){
+  ['divisionSelect','districtSelect','upaSelect','f_union'].forEach(id=>{ const el=document.getElementById(id); if(el) el.disabled=false; });
+  function unionKeysOfUpa(upaEn){ const s=new Set(); Object.values((META&&META.areas)||{}).forEach(a=>{ if(a&&a.upa===upaEn&&a.union_key) s.add(a.union_key); }); return s; }
+  window.buildUnionOptions=function(){
+    const upa=upaSel.value, cur=unionSel.value, keys=upa?unionKeysOfUpa(upa):null;
+    unionSel.innerHTML='<option value="">ইউনিয়ন বেছে নিন'+(curDistrict.unionExample?' (যেমন: '+curDistrict.unionExample+')':'')+'</option>';
+    const bnCount={}; (META.unions||[]).forEach(u=>bnCount[u.bn]=(bnCount[u.bn]||0)+1);
+    (META.unions||[]).filter(u=>!upa||(keys&&keys.size?keys.has(u.key):u.upa===upa)).forEach(u=>{
+      const o=document.createElement('option'); o.value=u.key;
+      o.textContent=u.bn+(bnCount[u.bn]>1?' — '+u.upa_short:'')+' ('+bnNum(u.count)+')'; unionSel.appendChild(o); });
+    if([...unionSel.options].some(o=>o.value===cur)) unionSel.value=cur;
+  };
+  function clearResults(){ lastResults=[]; $('results').innerHTML=''; $('pager').style.display='none'; }
+  divisionSel.onchange=()=>{
+    curDivision=divisionSel.value;
+    refreshDistricts();
+    upaSel.innerHTML='<option value="">উপজেলা নির্বাচন করুন</option>';
+    unionSel.innerHTML='<option value="">ইউনিয়ন নির্বাচন করুন</option>';
+    wardSel.innerHTML='<option value="">সব ওয়ার্ড</option>'; areaSel.innerHTML='<option value="">সব এলাকা</option>';
+    clearResults();
+    if(!curDivision){ $('status').textContent=''; return; }
+    const list=DISTRICTS.filter(d=>d.division===curDivision);
+    $('status').textContent=curDivision+' বিভাগ নির্বাচন করা হয়েছে। এখন জেলা নির্বাচন করুন।';
+    if(list.length===1) switchDistrict(list[0].slug,false);
+  };
+  districtSel.onchange=()=>{ if(districtSel.value) switchDistrict(districtSel.value); };
+  upaSel.onchange=()=>{
+    buildUnionOptions(); unionSel.value=''; refreshWardArea(); clearResults();
+    $('status').textContent=upaSel.value?'উপজেলা নির্বাচন করা হয়েছে। এখন ইউনিয়ন বেছে নিন, অথবা নাম লিখে অনুসন্ধান করুন।':'';
+  };
+  // ডিস্ট্রিক্ট বদলালে উপজেলা/ইউনিয়ন আগের মতো থাকলে নতুন জেলার তালিকা দেখাবে
+  const _sw=window.switchDistrict;
+  window.switchDistrict=async function(slug,save){ await _sw(slug,save); refreshDistricts(); districtSel.value=curDistrict.slug; divisionSel.value=curDivision; buildUpaOptions(); buildUnionOptions(); };
+  // শুরুতে বিভাগ/জেলা/উপজেলা সঠিকভাবে দেখানো
+  refreshDivisions(); divisionSel.value=curDivision; refreshDistricts(); districtSel.value=curDistrict.slug;
+})();
+
+/* খ) যেখানে টাইপ করা হবে সেখানেই অনুসন্ধান: Enter চাপলে, এবং নাম/পিতা/মাতার ঘরে টাইপ বন্ধ হলে (২ অক্ষরের বেশি) */
+(function(){
+  let t=null;
+  ['f_name','f_father','f_mother'].forEach(id=>{
+    const el=document.getElementById(id); if(!el) return;
+    el.addEventListener('input',()=>{ clearTimeout(t); const v=el.value.trim(); if(v.length<2) return; t=setTimeout(()=>runSearch(1),600); });
+  });
+  ['f_dob','f_year','f_vno'].forEach(id=>{
+    const el=document.getElementById(id); if(!el) return;
+    el.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); runSearch(1); } });
+  });
+})();
+</script>
+
 </body>
 </html>
