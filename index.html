@@ -196,44 +196,95 @@ input:focus,select:focus{background:#fff}
 .pager button{border-radius:999px;padding:9px 20px;font-weight:600}
 footer{padding-top:8px}
 @media(max-width:560px){main{padding:0 10px 30px}.search-card{padding:16px 13px}#results{grid-template-columns:1fr}header{border-radius:0 0 22px 22px}}
+
+/* ===== v3: screenshot-style search panel + cards ===== */
+.sp{position:relative;overflow:hidden;padding:18px 14px 16px}
+.sp::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#2563eb,#10b981,#8b5cf6,#d4a62a)}
+.sp-head{display:flex;align-items:center;gap:8px;margin:4px 0 12px}
+.sp-head h2{font-size:18px;font-weight:800;background:linear-gradient(90deg,#2563eb,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sp-head .ic{font-size:22px}
+.step{border:1.5px solid #dfe8f3;border-radius:16px;overflow:hidden;margin-bottom:10px;background:#fff;box-shadow:0 3px 10px rgba(31,78,145,.07)}
+.step-h{color:#fff;font-weight:800;font-size:14px;padding:8px 12px}
+.step.s1 .step-h{background:linear-gradient(90deg,#4f46e5,#2563eb)}
+.step.s2 .step-h{background:linear-gradient(90deg,#059669,#10b981)}
+.step.s3 .step-h{background:linear-gradient(90deg,#7c3aed,#a855f7)}
+.step select{border:none;border-radius:0;background:#fff;font-weight:600;padding:12px;color:#1d4ed8}
+.step select:focus{box-shadow:none}
+.fl{display:flex;align-items:center;gap:6px;font-weight:800;font-size:13px;color:#1f2d3d;margin:10px 0 4px}
+.inw{position:relative}
+.inw input{padding-right:48px;border:2px solid #dbe6f3;border-radius:14px;background:#fff;font-size:16px}
+.inw input:focus{border-color:#6366f1;box-shadow:0 0 0 4px rgba(99,102,241,.15)}
+.xclr{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:none;border-radius:10px;background:#fde8e8;color:#dc2626;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 2px 0 #f3c0c0}
+.xclr:active{transform:translateY(-50%) scale(.94)}
+.more-toggle{display:flex!important;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:12px;padding:11px;border-radius:14px;border:2px dashed #b8c9e6;background:#f3f7ff;color:#2f5fb3;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
+.more-filters{display:none!important}
+.more-filters.open{display:grid!important;grid-template-columns:1fr 1fr;gap:0 12px;margin-top:6px;padding:8px 10px 12px;background:#f8faff;border:1.5px solid #e1e9f6;border-radius:14px}
+.more-filters .field.wide{grid-column:1/-1}
+@media(max-width:560px){.more-filters.open{grid-template-columns:1fr}}
+.sp .actions{display:flex;gap:10px;margin-top:14px}
+.sp .btn.clear{flex:0 0 auto;padding:13px 16px;border-radius:14px;background:#f4f6fa;border:2px solid #dde5f0;color:#1f2d3d;font-size:15px}
+.sp .btn.search{flex:1;border-radius:14px;font-size:15.5px;background:linear-gradient(135deg,#059669,#10b981);box-shadow:0 6px 0 #0a8d63,0 10px 18px rgba(16,185,129,.3)}
+/* cards */
+.pc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#3b82f6,#06b6d4)}
+.pc.g-f::before{background:linear-gradient(180deg,#ec4899,#a855f7)}
+.pc.g-h::before{background:linear-gradient(180deg,#8b5cf6,#6366f1)}
+.pc{padding-left:16px;background:linear-gradient(180deg,#fff,#fbfcff)}
+.pc-av{background:#f1f5ff;border:1px solid #e1e9fb;border-radius:14px;font-size:22px}
+.pc.g-f .pc-av{border-color:#f7d3e6}
+.pc-nm small{color:#7c3aed;font-weight:700}
+.pc.g-m .pc-nm small{color:#2563eb}
+.pc-par b{font-size:13px}
+.pc-par small{font-weight:700;font-size:10.5px}
+.pc-par>span:nth-child(1) small{color:#2563eb}.pc-par>span:nth-child(2) small{color:#db2777}
+.pc-par>span:nth-child(3) small{color:#ea580c}.pc-par>span:nth-child(4) small{color:#7c3aed}
+.pc-par .em{flex:none;font-size:14px;line-height:1.3}
+.pc-btns{gap:5px}
+.pb{padding:7px 10px;font-size:11.5px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.pb.b-p{background:linear-gradient(135deg,#a855f7,#7c3aed)}
+.pb.b-b{background:linear-gradient(135deg,#3b82f6,#2563eb)}
+
+/* ===== v4: header + compact buttons ===== */
+header{padding:20px 14px 46px}
+header h1{font-size:clamp(20px,5.2vw,28px)!important;white-space:normal!important;letter-spacing:0!important;line-height:1.3;margin-bottom:4px}
+header .mobile-line{font-size:13.5px!important;font-weight:600;opacity:.95;margin-top:2px}
+.search-card{margin-top:-30px}
+.pc-btns{display:grid!important;grid-template-columns:repeat(6,1fr);gap:5px}
+.pc-btns .pb{grid-column:span 2;justify-content:center;padding:6px 4px;font-size:10.5px;gap:3px;white-space:nowrap;border-radius:10px;min-width:0}
+.pc-btns .pb:nth-child(n+4){grid-column:span 3}
 </style>
 </head>
 <body>
 <header>
-<h1><span id="upaRotate">নোয়াখালী ও ফেনী</span> জেলা — চূড়ান্ত ভোটার তালিকা ২০২৫</h1>
-<p class="sub">নাম, পিতার নাম, মাতার নাম, ইউনিয়ন, ওয়ার্ড দিয়ে ভোটার খুঁজুন — বাংলা বা Banglish, দুইভাবেই চলবে</p>
-<p class="mobile-line">নাম বা যেকোন তথ্য দিয়ে সার্চ দাও</p>
-<div class="stats"><span>মোট ভোটার ৪,০৫১,৪৬৮</span><span>২টি জেলা</span><span>১৫টি উপজেলা</span><span>২,০৯৭টি ভোটার এলাকা</span></div>
+<h1>🇧🇩 সমগ্র বাংলাদেশের ভোটার তালিকা</h1>
+<p class="sub">চূড়ান্ত ভোটার তালিকা ২০২৫ — নাম, পিতা-মাতার নাম, ইউনিয়ন, ওয়ার্ড দিয়ে খুঁজুন (বাংলা বা Banglish)</p>
+<p class="mobile-line">চূড়ান্ত ভোটার তালিকা ২০২৫ • নাম বা যেকোনো তথ্য দিয়ে খুঁজুন</p>
+<div class="stats"><span>সারা দেশের ভোটার</span><span>সব জেলা ও উপজেলা</span><span>সব ইউনিয়ন ও ওয়ার্ড</span></div>
 </header>
 <main>
 <!-- APP VIEW -->
 <div id="appView">
 <div id="userBar"><span aria-hidden="true" class="avatar"><svg fill="none" height="20" stroke="#fff" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="20"><circle cx="12" cy="8" fill="#fff" r="4" stroke="none"></circle><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5" fill="#fff" stroke="none"></path></svg></span><span id="gateInfo"></span><span style="display:flex;gap:8px;align-items:center"><button id="buyBtn">প্যাকেজ কিনুন</button><button id="loginOpenBtn" style="display:none">লগইন / রেজিস্টার</button><button aria-label="লগআউট" id="logoutBtn" title="লগআউট"><svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" x2="9" y1="12" y2="12"></line></svg></button></span></div>
-<div class="card search-card">
-<div class="search-head">
-<span aria-hidden="true" class="search-ic">🔎</span>
-<div><h2>ভোটার খুঁজুন</h2><p>নাম, পিতা/মাতার নাম, ভোটার নম্বর বা এলাকা দিয়ে খুঁজুন — বাংলা বা Banglish</p></div>
-</div>
-<div class="grid">
-<div class="field wide"><label for="f_name">নাম</label><input id="f_name" placeholder="নাম লিখুন"/></div>
-<div class="field"><label for="f_father">পিতার নাম</label><input id="f_father" placeholder="পিতার নাম লিখুন"/></div>
-<div class="field"><label for="f_mother">মাতার নাম</label><input id="f_mother" placeholder="মাতার নাম লিখুন"/></div>
-<div class="field"><label for="districtSelect">জেলা</label><select aria-label="জেলা বেছে নিন" id="districtSelect"></select></div>
-<div class="field"><label for="upaSelect">উপজেলা</label><select aria-label="উপজেলা বেছে নিন" id="upaSelect"></select></div>
-<div class="field wide"><label for="f_union">ইউনিয়ন</label><select id="f_union"><option value="">ইউনিয়ন বেছে নিন (যেমন: চানন্দী)</option></select></div>
+<div class="card search-card sp">
+<div class="sp-head"><span class="ic">⚙️</span><h2>অনুসন্ধান ফিল্টার প্যানেল</h2></div>
+<div class="step s1"><div class="step-h">🌍 ধাপ ১ : জেলা নির্বাচন</div><select aria-label="জেলা বেছে নিন" id="districtSelect"></select></div>
+<div class="step s2"><div class="step-h">🏞️ ধাপ ২ : উপজেলা</div><select aria-label="উপজেলা বেছে নিন" id="upaSelect"></select></div>
+<div class="step s3"><div class="step-h">📍 ধাপ ৩ : ইউনিয়ন</div><select id="f_union"><option value="">ইউনিয়ন বেছে নিন (যেমন: চানন্দী)</option></select></div>
+<label class="fl" for="f_name">👤 নাম</label><div class="inw"><input id="f_name" placeholder="নাম লিখুন"/><button class="xclr" data-c="f_name" type="button" aria-label="মুছুন">✕</button></div>
+<label class="fl" for="f_father">👨 পিতার নাম</label><div class="inw"><input id="f_father" placeholder="পিতার নাম"/><button class="xclr" data-c="f_father" type="button" aria-label="মুছুন">✕</button></div>
+<label class="fl" for="f_mother">👩 মাতার নাম</label><div class="inw"><input id="f_mother" placeholder="মাতার নাম"/><button class="xclr" data-c="f_mother" type="button" aria-label="মুছুন">✕</button></div>
+<button class="more-toggle" id="moreToggle" type="button">➕ আরও সার্চ অপশন (ওয়ার্ড, এলাকা, জন্ম তারিখ, ভোটার নম্বর, লিঙ্গ) ▾</button>
 <div class="more-filters" id="moreFilters">
-<div class="field"><label for="f_ward">ওয়ার্ড</label><select id="f_ward"><option value="">সব ওয়ার্ড</option></select></div>
-<div class="field"><label for="f_area">ভোটার এলাকা</label><select id="f_area"><option value="">সব এলাকা</option></select></div>
-<div class="field"><label for="f_dob">জন্ম তারিখ</label><input id="f_dob" placeholder="যেমন: 04/02/1995"/></div>
-<div class="field"><label for="f_year">জন্ম সাল</label><input id="f_year" inputmode="numeric" placeholder="যেমন: 1995"/></div>
-<div class="field"><label for="f_vno">ভোটার নম্বর</label><input id="f_vno" inputmode="numeric" placeholder="ভোটার নম্বর"/></div>
-<div class="field wide"><label>লিঙ্গ</label>
+<div class="field"><label class="fl" for="f_ward">🏘️ ওয়ার্ড</label><select id="f_ward"><option value="">সব ওয়ার্ড</option></select></div>
+<div class="field"><label class="fl" for="f_area">📌 ভোটার এলাকা</label><select id="f_area"><option value="">সব এলাকা</option></select></div>
+<div class="field"><label class="fl" for="f_dob">📅 জন্ম তারিখ</label><div class="inw"><input id="f_dob" placeholder="যেমন: 04/02/1995"/><button class="xclr" data-c="f_dob" type="button" aria-label="মুছুন">✕</button></div></div>
+<div class="field"><label class="fl" for="f_year">🎂 জন্ম সাল</label><div class="inw"><input id="f_year" placeholder="যেমন: 1995" inputmode="numeric"/><button class="xclr" data-c="f_year" type="button" aria-label="মুছুন">✕</button></div></div>
+<div class="field wide"><label class="fl" for="f_vno">🆔 ভোটার নম্বর / NID</label><div class="inw"><input id="f_vno" placeholder="ভোটার নম্বর" inputmode="numeric"/><button class="xclr" data-c="f_vno" type="button" aria-label="মুছুন">✕</button></div></div>
+<div class="field wide"><label class="fl">⚧ লিঙ্গ</label>
 <div class="gbtns" id="genderBtns">
 <button class="on" data-g="" type="button">সব</button><button data-g="Male" type="button">পুরুষ</button><button data-g="Female" type="button">মহিলা</button><button data-g="Hijra" type="button">হিজড়া</button>
 </div></div>
 </div>
-<button class="more-toggle" id="moreToggle" type="button">আরও ফিল্টার (ওয়ার্ড, এলাকা, জন্ম তারিখ, লিঙ্গ) ▾</button>
-<div class="actions"><button class="btn search" id="searchBtn"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-width="2.2" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="7"></circle><line x1="21" x2="16.5" y1="21" y2="16.5"></line></svg>খুঁজুন</button><button class="btn clear" id="clearBtn">মুছে ফেলুন</button></div>
+<div class="actions"><button class="btn clear" id="clearBtn" type="button">🔄 Reset</button><button class="btn search" id="searchBtn" type="button">🔍 অনুসন্ধান করুন</button></div>
 </div>
 <div id="status"></div>
 <div id="results"></div>
@@ -324,7 +375,7 @@ document.querySelectorAll('#genderBtns button').forEach(b=>b.onclick=()=>{ docum
 ['f_name','f_father','f_mother','f_dob','f_year','f_vno'].forEach(id=>$(id).addEventListener('input',scheduleSearch));
 $('clearBtn').onclick=()=>{ ['f_name','f_father','f_mother','f_dob','f_year','f_vno'].forEach(id=>$(id).value=''); upaSel.value=''; buildUnionOptions(); unionSel.value=''; gender=''; document.querySelectorAll('#genderBtns button').forEach((x,i)=>x.classList.toggle('on',i===0)); refreshWardArea(); $('results').innerHTML=''; $('status').textContent=''; $('pager').style.display='none'; loadDefault(); };
 let page=1, lastResults=[], searchTimer=null, searchSeq=0;
-$('moreToggle').onclick=()=>{ const mf=$('moreFilters'); mf.classList.toggle('open'); $('moreToggle').textContent=mf.classList.contains('open')?'আরও ফিল্টার ▴':'আরও ফিল্টার (ওয়ার্ড, এলাকা, জন্ম তারিখ, লিঙ্গ) ▾'; };
+$('moreToggle').onclick=()=>{ const mf=$('moreFilters'); mf.classList.toggle('open'); $('moreToggle').textContent=mf.classList.contains('open')?'➖ আরও সার্চ অপশন লুকান ▴':'➕ আরও সার্চ অপশন (ওয়ার্ড, এলাকা, জন্ম তারিখ, ভোটার নম্বর, লিঙ্গ) ▾'; };
 let defaultLoaded=false;
 if(!defaultLoaded){ defaultLoaded=true; loadDefault(); }
 async function loadDefault(){ const upa=upaSel.value; const slug=curDistrict.slug;
@@ -399,13 +450,13 @@ function cardHTML(rec,gi){ const r=rec.r,a=rec.a||{}; const pc=postcodeOf(a), wd
   const gico=r[1]==='Female'?'👩':r[1]==='Male'?'👨':'🧑';
   return '<article class="pc '+gc+'" id="res-'+gi+'">'
   +'<span class="pc-ribbon">'+bnNum(r[2])+'</span>'
-  +'<div class="pc-top"><span class="pc-av">'+gico+'</span><div class="pc-nm"><small>#'+bnNum(r[2])+' • '+genderBn(r[1])+(upa?' • '+upa:'')+'</small><h3>'+r[3]+'</h3></div>'
+  +'<div class="pc-top"><span class="pc-av">'+gico+'</span><div class="pc-nm"><small>#'+bnNum(r[2])+' • '+genderBn(r[1])+(upa?' • '+upa:'')+(rec.pct==null?'':' • মিল '+bnNum(rec.pct)+'%')+'</small><h3>'+r[3]+'</h3></div>'
   +'<span class="pc-id">ID: '+bnNum(r[4])+'</span></div>'
   +'<div class="pc-par">'
-  +'<span>'+ICON.person+'<span><small>পিতা</small><b>'+r[5]+'</b></span></span>'
-  +'<span>'+ICON.person+'<span><small>মাতা</small><b>'+r[6]+'</b></span></span>'
-  +'<span>'+ICON.bag+'<span><small>পেশা</small><b data-f="pesha">'+(r[7]||'—')+'</b></span></span>'
-  +'<span>'+ICON.cal+'<span><small>জন্ম তারিখ</small><b>'+bnNum(r[8])+'</b> <span class="vage">('+bnNum(r[10])+' বছর)</span></span></span>'
+  +'<span><i class="em">👤</i><span><small>পিতা</small><b>'+r[5]+'</b></span></span>'
+  +'<span><i class="em">👩</i><span><small>মাতা</small><b>'+r[6]+'</b></span></span>'
+  +'<span><i class="em">💼</i><span><small>পেশা</small><b data-f="pesha">'+(r[7]||'—')+'</b></span></span>'
+  +'<span><i class="em">📅</i><span><small>জন্ম তারিখ</small><b>'+bnNum(r[8])+'</b> <span class="vage">('+bnNum(r[10])+' বছর)</span></span></span>'
   +'</div>'
   +'<div class="pc-tiles">'
   +'<div class="pt t-ward">'+ICON.pin+'<span>ওয়ার্ড</span><b>'+(wd?bnNum(wd):'—')+'</b></div>'
@@ -414,11 +465,24 @@ function cardHTML(rec,gi){ const r=rec.r,a=rec.a||{}; const pc=postcodeOf(a), wd
   +'</div>'
   +'<div class="pc-addr">'+ICON.home+'<span><b>ঠিকানা:</b> <span data-f="addr">'+(addrText(rec)||'—')+'</span></span></div>'
   +'<div class="pc-btns">'
-  +'<button class="pb b-g" onclick="copyRec(this)" data-i="'+gi+'">📋 সব কপি</button>'
+  +'<button class="pb b-g" onclick="copyRec(this)" data-i="'+gi+'">📄 সব কপি</button>'
   +'<button class="pb b-g" onclick="shareRec(this)" data-i="'+gi+'">💬 শেয়ার</button>'
-  +'<button class="pb b-o" onclick="slipRec(this)" data-i="'+gi+'">🧾 ভোটার স্লিপ</button>'
+  +'<button class="pb b-p" onclick="familyRec(this)" data-i="'+gi+'">👨‍👩‍👧 পরিবার</button>'
+  +'<button class="pb b-b" onclick="downloadRec(this)" data-i="'+gi+'">⬇️ ডাউনলোড</button>'
+  +'<button class="pb b-o" onclick="slipRec(this)" data-i="'+gi+'">🎫 Voter Slip</button>'
   +'</div>'
   +'</article>'; }
+function familyRec(btn){ const rec=lastResults[Number(btn.dataset.i)]; if(!rec) return; const r=rec.r;
+  ['f_name','f_dob','f_year','f_vno'].forEach(id=>$(id).value='');
+  $('f_father').value=r[5]||''; $('f_mother').value=r[6]||'';
+  gender=''; document.querySelectorAll('#genderBtns button').forEach((x,i)=>x.classList.toggle('on',i===0));
+  runSearch(1); }
+async function downloadRec(btn){ const gi=Number(btn.dataset.i); const rec=lastResults[gi]; if(!rec) return;
+  if(!rec._det){ try{ await searcher.loadDetail(rec); }catch(e){} fillCard(gi,rec); }
+  const r=rec.r,a=rec.a||{}; const upa=(META.upazilas.find(u=>u.en===a.upa)||{}).bn||'';
+  const txt='নাম: '+r[3]+'\nপিতার নাম: '+r[5]+'\nমাতার নাম: '+r[6]+'\nপেশা: '+(r[7]||'')+'\nজন্ম তারিখ: '+r[8]+'\nলিঙ্গ: '+genderBn(r[1])+'\nভোটার নম্বর: '+r[4]+'\nক্রমিক: '+r[2]+'\nজেলা: '+curDistrict.bn+'\nউপজেলা: '+upa+'\nইউনিয়ন: '+(a.union_bn||rec.u||'')+'\nওয়ার্ড: '+(wardOf(rec)||'')+'\nডাকঘর: '+(a.post_office||'')+'\nঠিকানা: '+addrText(rec)+'\n';
+  const u=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'})); const l=document.createElement('a');
+  l.href=u; l.download='voter-'+r[4]+'.txt'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(()=>URL.revokeObjectURL(u),1500); }
 async function shareRec(btn){ const gi=Number(btn.dataset.i); const rec=lastResults[gi]; if(!rec) return;
   if(!rec._det){ try{ await searcher.loadDetail(rec); }catch(e){} fillCard(gi,rec); }
   const r=rec.r;
@@ -564,6 +628,9 @@ document.getElementById('trxSubmit').onclick=async()=>{ const trx=document.getEl
   try{ await window.__fbPkgRequest(selPkg,trx,senderNo); msg.textContent='অনুরোধ জমা হয়েছে — যাচাই করে প্যাকেজ চালু করে দেওয়া হবে'; document.getElementById('trxId').value=''; document.getElementById('senderNo').value=''; }
   catch(e){ msg.textContent = e.code==='dup' ? 'এই Transaction ID আগেই ব্যবহার হয়েছে — সঠিক ID দিন, সমস্যা হলে কল করুন' : 'জমা হয়নি — আবার চেষ্টা করুন'; } };
 ['f_name','f_father','f_mother','f_dob','f_year','f_vno'].forEach(id=>{ const el=document.getElementById(id); if(el) el.addEventListener('keydown',e=>{ if(e.key==='Enter') runSearch(1); }); });
+</script>
+<script>
+document.querySelectorAll('.xclr').forEach(b=>b.addEventListener('click',()=>{ const el=document.getElementById(b.dataset.c); if(!el) return; el.value=''; el.dispatchEvent(new Event('input')); el.focus(); }));
 </script>
 </body>
 </html>
