@@ -59,6 +59,33 @@ const DISTRICTS = [
     meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-/naogaon-1-niamatpur/meta.js",
     sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/naogaon-1-niamatpur/sample.js",
     unionExample: "নিয়ামতপুর"
+  },
+  {
+    slug: "chattogram-7-rangunia",
+    bn: "চট্টগ্রাম-৭ (রাঙ্গুনীয়া)",
+    division: "চট্টগ্রাম",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/chattogram-7-rangunia/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-/chattogram-7-rangunia/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/chattogram-7-rangunia/sample.js",
+    unionExample: "রাঙ্গুনীয়া"
+  },
+  {
+    slug: "patuakhali-2-bauphal",
+    bn: "পটুয়াখালী-২ (বাউফল)",
+    division: "বরিশাল",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/patuakhali-2-bauphal/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-/patuakhali-2-bauphal/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/patuakhali-2-bauphal/sample.js",
+    unionExample: "বাউফল"
+  },
+  {
+    slug: "dhaka-8-shahjahanpur",
+    bn: "ঢাকা-৮ (শাহজাহানপুর)",
+    division: "ঢাকা",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/dhaka-8-shahjahanpur/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-/dhaka-8-shahjahanpur/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/dhaka-8-shahjahanpur/sample.js",
+    unionExample: "শাহজাহানপুর"
   }
 ];
 
