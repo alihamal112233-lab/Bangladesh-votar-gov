@@ -162,28 +162,37 @@ input:focus,select:focus{background:#fff}
 .btn.search{flex:1 1 60%}
 #status:not(:empty){margin:14px 2px 10px;border-radius:999px;padding:7px 16px;display:inline-block;font-weight:600}
 #results{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
-.pc{--ac:#0e7a5f;background:#fff;border:1px solid #e0ece6;border-left:4px solid var(--ac);border-radius:14px;padding:10px 11px 9px;box-shadow:0 2px 10px rgba(11,85,99,.07);font-size:12.5px;color:#2c4a3f;transition:transform .15s,box-shadow .15s}
-@media(hover:hover){.pc:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(11,85,99,.14)}}
+.pc{position:relative;--ac:#0e7a5f;background:#fff;border:1px solid #e6eef9;border-radius:18px;padding:12px 12px 10px;box-shadow:0 3px 14px rgba(31,78,145,.08);font-size:12.5px;color:#2c4a3f;transition:transform .15s,box-shadow .15s;overflow:hidden}
+@media(hover:hover){.pc:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(31,78,145,.14)}}
 .pc.g-m{--ac:#2f80ed}.pc.g-f{--ac:#ec4899}.pc.g-h{--ac:#8b5cf6}
-.pc-top{display:flex;align-items:center;gap:8px}
-.pc-no{min-width:26px;height:26px;padding:0 6px;border-radius:999px;background:var(--ac);color:#fff;font-weight:800;font-size:11.5px;display:flex;align-items:center;justify-content:center}
+.pc-ribbon{position:absolute;top:0;right:0;background:linear-gradient(135deg,#c026d3,#7c3aed);color:#fff;font-weight:800;font-size:11px;padding:3px 12px;border-radius:0 0 0 12px}
+.pc-top{display:flex;align-items:center;gap:8px;padding-right:44px}
+.pc-av{flex:none;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;background:#eef4ff}
+.pc.g-f .pc-av{background:#fdeaf4}.pc.g-m .pc-av{background:#e8f2fe}.pc.g-h .pc-av{background:#f3e8ff}
 .pc-nm{flex:1;min-width:0}
-.pc-nm h3{font-size:14.5px;line-height:1.25;color:#10291f}
-.pc-nm small{font-size:10.5px;color:#7a968a}
-.pc-pct{background:#fff6dc;color:#8a6410;border-radius:999px;padding:1px 7px;font-size:10.5px;font-weight:700;white-space:nowrap}
-.pc-cp{flex:none;width:28px;height:28px;border-radius:50%;border:none;background:#eef6f2;color:#0b5563;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.pc-cp svg{width:14px;height:14px}
-.pc-par{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;margin:7px 0 5px;line-height:1.35}
-.pc-par span{display:flex;gap:4px;align-items:flex-start;min-width:0}
-.pc-par svg,.ch svg,.pc-addr svg{flex:none;width:12px;height:12px;margin-top:2px;color:var(--ac)}
-.pc-par b{color:#10291f;font-weight:700;word-break:break-word}
-.pc-chips,.pc-loc{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
-.ch{display:inline-flex;align-items:center;gap:4px;background:#f3f8f5;border:1px solid #e0ece6;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:600;color:#2c4a3f}
-.ch.sx{background:var(--ac);border-color:var(--ac);color:#fff}
-.pc-loc span{font-size:11px;background:#f7fafc;border:1px solid #e4edf3;border-radius:8px;padding:1px 7px;color:#5b7a6d}
-.pc-loc b{color:#0b5563}
-.pc-addr{display:flex;gap:5px;align-items:flex-start;margin-top:5px;padding-top:5px;border-top:1px dashed #dcebe4;font-size:11.5px;line-height:1.4;color:#5b7a6d}
-.pc-addr b{color:#2c4a3f;font-weight:600}
+.pc-nm small{font-size:10.5px;color:#7a8fa6;display:block}
+.pc-nm h3{font-size:15px;line-height:1.25;color:#0f2540}
+.pc-id{background:#eef4ff;border:1px solid #d7e5fb;color:#2f6fd1;border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:700;white-space:nowrap}
+.pc-par{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:9px 0 6px}
+.pc-par>span{display:flex;gap:5px;align-items:flex-start;min-width:0}
+.pc-par svg{flex:none;width:14px;height:14px;margin-top:1px;color:var(--ac)}
+.pc-par small{display:block;font-size:10px;color:#7a8fa6}
+.pc-par b{display:block;color:#10291f;font-weight:700;font-size:12.5px;word-break:break-word;line-height:1.35}
+.pc-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}
+.pt{display:flex;flex-direction:column;align-items:center;gap:1px;border-radius:12px;padding:6px 4px;font-size:10.5px;border:1px solid}
+.pt svg{width:14px;height:14px}
+.pt b{font-size:12.5px;font-weight:800;word-break:break-word;text-align:center;line-height:1.3}
+.pt.t-ward{background:#e9f9f0;border-color:#c9efdb;color:#0e7a45}.pt.t-ward svg{color:#16a34a}
+.pt.t-pc{background:#fff4e8;border-color:#ffe3c4;color:#b45309}.pt.t-pc svg{color:#f59e0b}
+.pt.t-po{background:#e9f3ff;border-color:#cfe3fb;color:#1d4ed8}.pt.t-po svg{color:#3b82f6}
+.pc-addr{display:flex;gap:5px;align-items:flex-start;background:#fffaeb;border:1px solid #fdecc8;border-radius:10px;padding:6px 8px;font-size:11.5px;line-height:1.45;color:#5b5a3e;margin:5px 0 8px}
+.pc-addr svg{flex:none;width:13px;height:13px;margin-top:2px;color:#d97706}
+.pc-addr b{color:#3f3d22;font-weight:700}
+.pc-btns{display:flex;gap:6px;flex-wrap:wrap}
+.pb{border:none;border-radius:999px;padding:7px 12px;font-family:inherit;font-size:11.5px;font-weight:700;color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.pb.b-g{background:linear-gradient(135deg,#10b981,#059669)}
+.pb.b-o{background:linear-gradient(135deg,#f97316,#ea580c)}
+@media(max-width:560px){.pc-par{grid-template-columns:1fr}}
 .pager button{border-radius:999px;padding:9px 20px;font-weight:600}
 footer{padding-top:8px}
 @media(max-width:560px){main{padding:0 10px 30px}.search-card{padding:16px 13px}#results{grid-template-columns:1fr}header{border-radius:0 0 22px 22px}}
@@ -387,17 +396,57 @@ function addrText(rec){ const r=rec.r,a=rec.a||{};
 function cardHTML(rec,gi){ const r=rec.r,a=rec.a||{}; const pc=postcodeOf(a), wd=wardOf(rec);
   const upa=(META.upazilas.find(u=>u.en===a.upa)||{}).bn||'';
   const gc=r[1]==='Male'?'g-m':r[1]==='Female'?'g-f':'g-h';
+  const gico=r[1]==='Female'?'👩':r[1]==='Male'?'👨':'🧑';
   return '<article class="pc '+gc+'" id="res-'+gi+'">'
-  +'<div class="pc-top"><span class="pc-no">'+bnNum(r[2])+'</span><div class="pc-nm"><h3>'+r[3]+'</h3><small>ID: '+bnNum(r[4])+' · এরিয়া '+bnNum(r[0])+'</small></div>'
-  +(rec.pct==null?'':'<span class="pc-pct">মিল '+bnNum(rec.pct)+'%</span>')
-  +'<button class="pc-cp" title="কপি" aria-label="কপি" onclick="copyRec(this)" data-i="'+gi+'">'+ICON.copy+'</button></div>'
-  +'<div class="pc-par"><span>'+ICON.person+'<span>পিতা: <b>'+r[5]+'</b></span></span><span>'+ICON.person+'<span>মাতা: <b>'+r[6]+'</b></span></span></div>'
-  +'<div class="pc-chips"><span class="ch">'+ICON.cal+bnNum(r[8])+' ('+bnNum(r[10])+' বছর)</span>'
-  +'<span class="ch">'+ICON.bag+'<b data-f="pesha">'+(r[7]||'—')+'</b></span>'
-  +'<span class="ch sx">'+(r[1]==='Female'?'♀':r[1]==='Male'?'♂':'⚧')+' '+genderBn(r[1])+'</span></div>'
-  +'<div class="pc-loc"><span>ওয়ার্ড <b>'+(wd?bnNum(wd):'—')+'</b></span><span>পোস্টকোড <b>'+(pc?bnNum(pc):'—')+'</b></span><span>ডাকঘর <b>'+(poName(a)||'—')+'</b></span><span>উপজেলা <b>'+(upa||'—')+'</b></span></div>'
-  +'<div class="pc-addr">'+ICON.home+'<span>ঠিকানা: <b data-f="addr">'+(addrText(rec)||'—')+'</b></span></div>'
+  +'<span class="pc-ribbon">'+bnNum(r[2])+'</span>'
+  +'<div class="pc-top"><span class="pc-av">'+gico+'</span><div class="pc-nm"><small>#'+bnNum(r[2])+' • '+genderBn(r[1])+'</small><h3>'+r[3]+'</h3></div>'
+  +'<span class="pc-id">ID: '+bnNum(r[4])+'</span></div>'
+  +'<div class="pc-par">'
+  +'<span>'+ICON.person+'<span><small>পিতা</small><b>'+r[5]+'</b></span></span>'
+  +'<span>'+ICON.person+'<span><small>মাতা</small><b>'+r[6]+'</b></span></span>'
+  +'<span>'+ICON.bag+'<span><small>পেশা</small><b data-f="pesha">'+(r[7]||'—')+'</b></span></span>'
+  +'<span>'+ICON.cal+'<span><small>জন্ম তারিখ</small><b>'+bnNum(r[8])+'</b> <span class="vage">('+bnNum(r[10])+' বছর)</span></span></span>'
+  +'</div>'
+  +'<div class="pc-tiles">'
+  +'<div class="pt t-ward">'+ICON.pin+'<span>ওয়ার্ড</span><b>'+(wd?bnNum(wd):'—')+'</b></div>'
+  +'<div class="pt t-pc">'+ICON.mail+'<span>কোড</span><b>'+(pc?bnNum(pc):'—')+'</b></div>'
+  +'<div class="pt t-po">'+ICON.mail+'<span>ডাকঘর</span><b>'+(poName(a)||'—')+'</b></div>'
+  +'</div>'
+  +'<div class="pc-addr">'+ICON.home+'<span><b>ঠিকানা:</b> <span data-f="addr">'+(addrText(rec)||'—')+'</span></span></div>'
+  +'<div class="pc-btns">'
+  +'<button class="pb b-g" onclick="copyRec(this)" data-i="'+gi+'">📋 সব কপি</button>'
+  +'<button class="pb b-g" onclick="shareRec(this)" data-i="'+gi+'">💬 শেয়ার</button>'
+  +'<button class="pb b-o" onclick="slipRec(this)" data-i="'+gi+'">🧾 ভোটার স্লিপ</button>'
+  +'</div>'
   +'</article>'; }
+async function shareRec(btn){ const gi=Number(btn.dataset.i); const rec=lastResults[gi]; if(!rec) return;
+  if(!rec._det){ try{ await searcher.loadDetail(rec); }catch(e){} fillCard(gi,rec); }
+  const r=rec.r;
+  const txt='নাম: '+r[3]+'\nপিতা: '+r[5]+'\nমাতা: '+r[6]+'\nজন্ম তারিখ: '+r[8]+'\nভোটার নম্বর: '+r[4]+'\nঠিকানা: '+addrText(rec);
+  if(navigator.share){ try{ await navigator.share({title:r[3],text:txt}); return; }catch(e){} }
+  try{ await navigator.clipboard.writeText(txt); const o=btn.textContent; btn.textContent='কপি হয়েছে'; setTimeout(()=>btn.textContent=o,1500); }catch(e){}
+}
+async function slipRec(btn){ const gi=Number(btn.dataset.i); const rec=lastResults[gi]; if(!rec) return;
+  if(!rec._det){ try{ await searcher.loadDetail(rec); }catch(e){} fillCard(gi,rec); }
+  const r=rec.r,a=rec.a||{}; const upa=(META.upazilas.find(u=>u.en===a.upa)||{}).bn||'';
+  const w=window.open('','_blank'); if(!w){ alert('পপ-আপ ব্লক করা আছে — অনুমতি দিন'); return; }
+  w.document.write('<!doctype html><html lang="bn"><head><meta charset="utf-8"><title>ভোটার স্লিপ</title><style>body{font-family:sans-serif;padding:20px;max-width:420px;margin:auto;color:#111}.h{text-align:center;border-bottom:2px solid #0e7a5f;padding-bottom:8px;margin-bottom:12px}.h h2{margin:0;color:#0e7a5f}.row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed #ddd;font-size:14px}.k{color:#666}.f{margin-top:16px;font-size:12px;text-align:center;color:#888}</style></head><body>'
+  +'<div class="h"><h2>ভোটার স্লিপ</h2><div>চূড়ান্ত ভোটার তালিকা ২০২৫</div></div>'
+  +'<div class="row"><span class="k">নাম</span><b>'+r[3]+'</b></div>'
+  +'<div class="row"><span class="k">পিতার নাম</span><b>'+r[5]+'</b></div>'
+  +'<div class="row"><span class="k">মাতার নাম</span><b>'+r[6]+'</b></div>'
+  +'<div class="row"><span class="k">ভোটার নম্বর</span><b>'+bnNum(r[4])+'</b></div>'
+  +'<div class="row"><span class="k">ক্রমিক</span><b>'+bnNum(r[2])+'</b></div>'
+  +'<div class="row"><span class="k">জন্ম তারিখ</span><b>'+bnNum(r[8])+'</b></div>'
+  +'<div class="row"><span class="k">লিঙ্গ</span><b>'+genderBn(r[1])+'</b></div>'
+  +'<div class="row"><span class="k">উপজেলা</span><b>'+(upa||'')+'</b></div>'
+  +'<div class="row"><span class="k">ইউনিয়ন</span><b>'+(a.union_bn||rec.u||'')+'</b></div>'
+  +'<div class="row"><span class="k">ওয়ার্ড</span><b>'+(wardOf(rec)?bnNum(wardOf(rec)):'')+'</b></div>'
+  +'<div class="row"><span class="k">ডাকঘর</span><b>'+(poName(a)||'')+'</b></div>'
+  +'<div class="row"><span class="k">ঠিকানা</span><b>'+addrText(rec)+'</b></div>'
+  +'<div class="f">তথ্যসূত্র: নির্বাচন কমিশন ভোটার তালিকা</div></body></html>');
+  w.document.close(); setTimeout(()=>{ try{ w.print(); }catch(e){} },300);
+}
 function fillCard(gi,rec){ if(lastResults[gi]!==rec) return; const el=document.getElementById('res-'+gi); if(!el) return;
   const pe=el.querySelector('[data-f="pesha"]'); if(pe) pe.textContent=rec.r[7]||'—';
   const ad=el.querySelector('[data-f="addr"]'); if(ad) ad.textContent=addrText(rec)||'—'; }
