@@ -83,8 +83,8 @@ function createSearcher(env, META, base){ base=base||'data/'; // district data d
   function loadIdx(f,p){ const k=f+':'+p; if(!idxCache.has(k)) idxCache.set(k, env.loadObj(base+'i'+f+'-'+p+'.js','__idx',k).then(x=>x||null)); return idxCache.get(k); }
   function loadV(code){ if(!vCache.has(code)) vCache.set(code, env.loadObj(base+'v'+code+'.js','__vno',code).then(x=>x||null)); return vCache.get(code); }
   function loadY(y){ if(!yCache.has(y)) yCache.set(y, env.loadObj(base+'y'+y+'.js','__yidx',y).then(x=>x||null)); return yCache.get(y); }
-  function recFrom(id, l){ const r=[l[0],l[1],l[2],l[3],l[4],l[5],l[6],'',l[7],l[8],l[9],'','',l[10],l[11],l[12]]; return {id, r, a: META.areas[l[0]]}; }
-  async function fetchRecs(ids){ const byChunk=new Map(); for(const id of ids){ const c=Math.floor(id/CH); if(!byChunk.has(c)) byChunk.set(c,[]); byChunk.get(c).push(id); } const out=[]; await Promise.all([...byChunk].map(async([c,list])=>{ const lines=await loadChunk(c); for(const id of list) out.push(recFrom(id, lines[id-c*CH])); })); return out; }
+  function recFrom(id, l){ const r=[l[0],l[1],l[2],l[3],l[4],l[5],l[6],'',l[7],l[8],l[9],'','',l[10]||'',l[11]||'',l[12]||'']; return {id, r, a: META.areas[l[0]]||{}}; }
+  async function fetchRecs(ids){ const byChunk=new Map(); for(const id of ids){ const c=Math.floor(id/CH); if(!byChunk.has(c)) byChunk.set(c,[]); byChunk.get(c).push(id); } const out=[]; await Promise.all([...byChunk].map(async([c,list])=>{ const lines=await loadChunk(c); for(const id of list){ const row=lines&&lines[id-c*CH]; if(row) out.push(recFrom(id,row)); } })); return out; }
   function scopeRanges(q){ if(q.area && META.areas[q.area]){ const a=META.areas[q.area]; return [[a.start,a.end]]; } if(q.unionKey){ const u=META.unions.find(u=>u.key===q.unionKey); if(u) return [[u.start,u.end]]; } if(q.upa){ return META.unions.filter(u=>u.upa===q.upa).map(u=>[u.start,u.end]); } return null; }
   function inRanges(id, ranges){ if(!ranges) return true; return ranges.some(([s,e])=>id>=s&&id<=e); }
   function applyFilters(rec, q){ const r=rec.r, a=rec.a; if(q.unionKey && a.union_key!==q.unionKey) return false; if(q.upa && a.upa!==q.upa) return false; if(q.area && r[0]!==q.area) return false; if(q.ward && a.ward!==q.ward) return false; if(q.gender && r[1]!==q.gender) return false; if(q.dob && r[8]!==q.dob) return false; if(q.year && r[9]!==q.year) return false; if(q.vno && !r[4].includes(q.vno)) return false; return true; }
@@ -107,7 +107,7 @@ function createSearcher(env, META, base){ base=base||'data/'; // district data d
     return {results: out, truncated};
   }
   async function scanFirst(ranges, n){ const out=[]; outer: for(const [s,e] of ranges){ const c0=Math.floor(s/CH), c1=Math.floor(e/CH); for(let c=c0;c<=c1;c++){ const lines=await loadChunk(c); for(let i=0;i<lines.length;i++){ const id=c*CH+i; if(id<s||id>e) continue; out.push(recFrom(id, lines[i])); if(out.length>=n) break outer; } } } for(const rec of out) await loadDetail(rec); return out; }
-  async function loadDetail(rec){ if(rec._det) return; const c=Math.floor(rec.id/CH); const lines=await loadDet(c); const d=lines[rec.id-c*CH]; if(d){ rec.r[7]=d[0]; rec.r[11]=d[1]; rec.r[12]=d[2]; } rec._det=true; }
+  async function loadDetail(rec){ if(rec._det) return; const c=Math.floor(rec.id/CH); const lines=await loadDet(c); const d=lines&&lines[rec.id-c*CH]; if(d){ rec.r[7]=d[0]; rec.r[11]=d[1]; rec.r[12]=d[2]; } rec._det=true; }
   return {search, loadDetail, scanFirst};
 }
 if(typeof module!=='undefined' && module.exports) module.exports={createSearcher, fieldScore, looseKey, transliterate};

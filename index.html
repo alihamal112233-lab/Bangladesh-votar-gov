@@ -23,6 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
 
 <style>
@@ -393,7 +394,7 @@ input::placeholder{opacity:1;color:#7d968b}
 <h1>🇧🇩 সমগ্র <em>বাংলাদেশের</em> ভোটার তালিকা</h1>
 <p class="sub">চূড়ান্ত ভোটার তালিকা ২০২৫ — নাম, পিতা-মাতার নাম, ইউনিয়ন, ওয়ার্ড দিয়ে খুঁজুন (বাংলা বা Banglish)</p>
 <p class="mobile-line">চূড়ান্ত ভোটার তালিকা ২০২৫ • নাম বা যেকোনো তথ্য দিয়ে খুঁজুন</p>
-<div class="stats"><span>মোট ভোটার ৪৫,৫০,৪৫৭</span><span>৩ জেলা</span><span>১৭ উপজেলা</span><span>সব ইউনিয়ন ও ওয়ার্ড</span></div>
+<div class="stats"><span>মোট ভোটার ৪৫,৫০,৪৫৭</span><span id="statDistricts"></span><span>১৭ উপজেলা</span><span>সব ইউনিয়ন ও ওয়ার্ড</span></div>
 </header>
 <main>
 <!-- APP VIEW -->
@@ -456,16 +457,12 @@ input::placeholder{opacity:1;color:#7d968b}
 <script src="script_1_meta.js"></script>
 <script src="script_2_sample.js"></script>
 <script src="script_3_search-core.js"></script>
+<script src="districts.js"></script>
 
 <script>
-/* District config: add future districts here (and in build_site_data_v5.py).
-   Noakhali keeps its original paths (meta.js, data/) so cached pages keep working. */
-const DISTRICTS=[
- {slug:'noakhali', bn:'নোয়াখালী', division:'চট্টগ্রাম', base:'data/', meta:'script_1_meta.js', sample:'script_2_sample.js', unionExample:'চানন্দী'},
- {slug:'feni', bn:'ফেনী', division:'চট্টগ্রাম', base:'data/feni/', meta:'meta-feni.js', sample:'sample-feni.js', unionExample:'ঘোপাল'},
- {slug:'bhola', bn:'ভোলা', division:'বরিশাল', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-/meta-bhola.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-/sample-bhola.js', unionExample:'চর ফ্যাশন'}
-];
-const DIVISIONS=[...new Set(DISTRICTS.map(d=>d.division))];
+/* DISTRICTS তালিকা এখন districts.js ফাইলে আছে */
+const DIVISIONS=BD_DIVISIONS; // সব ৮টি বিভাগ সবসময় দেখাবে (districts.js)
+{ const _n=DISTRICTS.length; const _b=String(_n).replace(/[0-9]/g,d=>'০১২৩৪৫৬৭৮৯'[d]); const _e=document.getElementById('statDistricts'); if(_e) _e.textContent=_b+' জেলা'; }
 let curDivision=DISTRICTS[0].division;
 let curDistrict=DISTRICTS[0];
 let META=window.__meta;
@@ -476,7 +473,7 @@ function loadDataFile(name, obj, key){ if(__fileCache[name]) return __fileCache[
   const ck=obj+':'+key; const prev=__keyChain[ck]||Promise.resolve();
   const p=prev.then(()=>new Promise((resolve)=>{ const s=document.createElement('script'); s.src=name;
     s.onload=()=>resolve(window[obj] ? window[obj][key] : undefined);
-    s.onerror=()=>resolve(undefined); document.head.appendChild(s); }));
+    s.onerror=()=>{ const st=document.getElementById('status'); if(st) st.textContent='⚠️ ডাটা ফাইল পাওয়া যায়নি: '+name+' — data ফোল্ডার ও ফাইলের নাম ঠিক আছে কিনা দেখুন।'; resolve(undefined); }; document.head.appendChild(s); }));
   __keyChain[ck]=p.catch(()=>{});
   __fileCache[name]=p; return p; }
 const env={ loadText: async (name,obj,key)=>{ const b64=await loadDataFile(name,obj,key); const bin=atob(b64); const bytes=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i); const ds=new DecompressionStream('deflate'); return await new Response(new Blob([bytes]).stream().pipeThrough(ds)).text(); }, loadObj: (name,obj,key)=>loadDataFile(name,obj,key) };
@@ -644,10 +641,18 @@ function familyRec(btn){ const rec=lastResults[Number(btn.dataset.i)]; if(!rec) 
   runSearch(1); }
 async function downloadRec(btn){ const gi=Number(btn.dataset.i); const rec=lastResults[gi]; if(!rec) return;
   if(!rec._det){ try{ await searcher.loadDetail(rec); }catch(e){} fillCard(gi,rec); }
-  const r=rec.r,a=rec.a||{}; const upa=(META.upazilas.find(u=>u.en===a.upa)||{}).bn||'';
-  const txt='নাম: '+r[3]+'\nপিতার নাম: '+r[5]+'\nমাতার নাম: '+r[6]+'\nপেশা: '+(r[7]||'')+'\nজন্ম তারিখ: '+r[8]+'\nলিঙ্গ: '+genderBn(r[1])+'\nভোটার নম্বর: '+r[4]+'\nক্রমিক: '+r[2]+'\nজেলা: '+curDistrict.bn+'\nউপজেলা: '+upa+'\nইউনিয়ন: '+(a.union_bn||rec.u||'')+'\nওয়ার্ড: '+(wardOf(rec)||'')+'\nডাকঘর: '+(a.post_office||'')+'\nঠিকানা: '+addrText(rec)+'\n';
-  const u=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'})); const l=document.createElement('a');
-  l.href=u; l.download='voter-'+r[4]+'.txt'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(()=>URL.revokeObjectURL(u),1500); }
+  const el=document.getElementById('res-'+gi); const r=rec.r;
+  if(!el || typeof html2canvas==='undefined'){ toast('❌ কার্ড ডাউনলোড করা যায়নি, ইন্টারনেট চেক করুন'); return; }
+  const old=btn.textContent; btn.textContent='⏳...';
+  try{
+    el.classList.add('capturing');
+    const cv=await html2canvas(el,{scale:3,backgroundColor:'#ffffff',useCORS:true,logging:false});
+    el.classList.remove('capturing');
+    const blob=await new Promise(res=>cv.toBlob(res,'image/png'));
+    slSave(blob,'voter-'+r[4]+'.png'); toast('⬇️ কার্ড ডাউনলোড হয়েছে');
+  }catch(err){ el.classList.remove('capturing'); console.error(err); toast('❌ কার্ড ডাউনলোড ব্যর্থ'); }
+  btn.textContent=old;
+}
 async function shareRec(btn){ const gi=Number(btn.dataset.i); const rec=lastResults[gi]; if(!rec) return;
   if(!rec._det){ try{ await searcher.loadDetail(rec); }catch(e){} fillCard(gi,rec); }
   const r=rec.r;
@@ -1033,11 +1038,13 @@ function slipRec(btn){ const gi=Number(btn.dataset.i); if(!lastResults[gi]) retu
 .pc-av{box-shadow:0 4px 10px rgba(0,0,0,.08)}
 .pc-ribbon{background:linear-gradient(135deg,#f59e0b,#ec4899)!important;font-size:12px!important}
 .pc-id{background:linear-gradient(90deg,#fef3c7,#fde68a)!important;color:#92400e!important;border-color:#fcd34d!important;font-size:12px!important}
-.pc-nm h3{font-size:20px!important;font-weight:900!important;line-height:1.25!important;letter-spacing:.2px;background:linear-gradient(90deg,#1d4ed8,#7c3aed,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent!important}
-.pc.g-f .pc-nm h3{background:linear-gradient(90deg,#db2777,#a855f7,#f59e0b)!important;-webkit-background-clip:text;background-clip:text}
-.pc.g-m .pc-nm h3{background:linear-gradient(90deg,#0ea5e9,#2563eb,#7c3aed)!important;-webkit-background-clip:text;background-clip:text}
+.pc-nm h3{font-size:20px!important;font-weight:900!important;line-height:1.25!important;letter-spacing:.2px;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:currentColor;color:#1e1b4b!important;text-shadow:none!important;display:block}
+.pc.g-f .pc-nm h3{color:#9d174d!important}
+.pc.g-m .pc-nm h3{color:#1e3a8a!important}
 .pc-nm small{font-size:12px!important}
 .step select:disabled{opacity:1;cursor:pointer;color:#1d4ed8}
+.pc.capturing .pc-btns{display:none!important}
+.pc.capturing{transform:none!important}
 </style>
 <script id="location-search-patch">
 /* ক) বিভাগ → জেলা → উপজেলা → ইউনিয়ন: ধাপে ধাপে সঠিকভাবে তালিকা আসবে */
@@ -1064,6 +1071,7 @@ function slipRec(btn){ const gi=Number(btn.dataset.i); if(!lastResults[gi]) retu
     if(!curDivision){ $('status').textContent=''; return; }
     const list=DISTRICTS.filter(d=>d.division===curDivision);
     $('status').textContent=curDivision+' বিভাগ নির্বাচন করা হয়েছে। এখন জেলা নির্বাচন করুন।';
+    if(!list.length){ $('status').textContent=curDivision+' বিভাগে এখনো কোনো জেলার ডাটা যোগ হয়নি।'; return; }
     if(list.length===1) switchDistrict(list[0].slug,false);
   };
   districtSel.onchange=()=>{ if(districtSel.value) switchDistrict(districtSel.value); };
