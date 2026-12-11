@@ -435,7 +435,7 @@ const bnNum=n=>String(n).replace(/[0-9]/g,d=>'০১২৩৪৫৬৭৮৯'[d]
 const $=id=>document.getElementById(id);
 let gender='';
 const unionSel=$('f_union'), wardSel=$('f_ward'), areaSel=$('f_area'), upaSel=$('upaSelect');
-function buildUpaOptions(){ upaSel.innerHTML=''; const o=document.createElement('option'); o.value=''; o.textContent='সব উপজেলা'; upaSel.appendChild(o);
+function buildUpaOptions(){ upaSel.innerHTML=''; const o=document.createElement('option'); o.value=''; o.textContent='উপজেলা নির্বাচন করুন'; upaSel.appendChild(o);
   META.upazilas.forEach(u=>{ const p=document.createElement('option'); p.value=u.en; p.textContent=u.bn; upaSel.appendChild(p); }); }
 buildUpaOptions();
 function buildUnionOptions(){ const upa=upaSel.value; const cur=unionSel.value;
@@ -454,7 +454,7 @@ function refreshWardArea(){ const u=unionSel.value;
 }
 buildUnionOptions();
 refreshWardArea();
-unionSel.onchange=()=>{ refreshWardArea(); scheduleSearch(); };
+unionSel.onchange=()=>{ refreshWardArea(); $('results').innerHTML=''; $('pager').style.display='none'; lastResults=[]; $('status').textContent = unionSel.value ? 'ইউনিয়ন নির্বাচন করা হয়েছে। এখন "অনুসন্ধান করুন" চাপুন।' : ''; };
 upaSel.onchange=()=>{ buildUnionOptions(); refreshWardArea();
   const hasQ=['f_name','f_father','f_mother','f_dob','f_year','f_vno'].some(id=>$(id).value.trim())||unionSel.value||gender;
   if(hasQ) scheduleSearch(); else loadDefault(); };
@@ -609,24 +609,27 @@ __districtState[curDistrict.slug]={meta:META, sample:window.__sample, searcher:s
 const divisionSel=document.getElementById('divisionSelect');
 const districtSel=document.getElementById('districtSelect');
 function refreshDivisions(){
-  divisionSel.innerHTML='';
+  divisionSel.innerHTML='<option value="">বিভাগ নির্বাচন করুন</option>';
   DIVISIONS.forEach(div=>{ const o=document.createElement('option'); o.value=div; o.textContent=div+' বিভাগ'; divisionSel.appendChild(o); });
-  if(!DIVISIONS.includes(curDivision)) curDivision=DIVISIONS[0];
-  divisionSel.value=curDivision;
 }
 function refreshDistricts(){
-  districtSel.innerHTML='';
+  districtSel.innerHTML='<option value="">জেলা নির্বাচন করুন</option>';
+  if(!curDivision) return;
   const list=DISTRICTS.filter(d=>d.division===curDivision);
   list.forEach(d=>{ const o=document.createElement('option'); o.value=d.slug; o.textContent=d.bn; districtSel.appendChild(o); });
-  const keep=list.find(d=>d.slug===curDistrict.slug);
-  districtSel.value = keep ? curDistrict.slug : (list[0]?list[0].slug:'');
 }
 refreshDivisions(); refreshDistricts();
 let __districtSeq=0;
 function loadScriptFile(name){ return new Promise((resolve)=>{ const s=document.createElement('script'); s.src=name; s.onload=()=>resolve(true); s.onerror=()=>resolve(false); document.head.appendChild(s); }); }
 async function switchDistrict(slug, save){ const d=DISTRICTS.find(x=>x.slug===slug);
   if(!d){ return; }
-  if(d===curDistrict){ divisionSel.value=curDivision; districtSel.value=curDistrict.slug; return; }
+  if(d.slug===curDistrict.slug && __districtState[slug]){
+    curDivision=d.division; divisionSel.value=curDivision; refreshDistricts(); districtSel.value=slug;
+    buildUpaOptions(); upaSel.value=''; buildUnionOptions(); unionSel.value=''; refreshWardArea();
+    lastResults=[]; $('results').innerHTML=''; $('pager').style.display='none';
+    $('status').textContent='জেলা: '+d.bn+' নির্বাচন করা হয়েছে। এখন উপজেলা নির্বাচন করুন।';
+    return;
+  }
   const seq=++__districtSeq;
   let st=__districtState[slug];
   if(!st){ $('status').textContent='তালিকা লোড হচ্ছে…';
@@ -645,10 +648,20 @@ async function switchDistrict(slug, save){ const d=DISTRICTS.find(x=>x.slug===sl
   gender=''; document.querySelectorAll('#genderBtns button').forEach((x,i)=>x.classList.toggle('on',i===0));
   buildUpaOptions(); upaSel.value=''; buildUnionOptions(); unionSel.value=''; refreshWardArea();
   lastResults=[]; $('results').innerHTML=''; $('pager').style.display='none';
-  $('status').textContent='জেলা: '+d.bn+' নির্বাচন করা হয়েছে। উপজেলা/ইউনিয়ন বেছে "অনুসন্ধান করুন" চাপুন।';
+  $('status').textContent='জেলা: '+d.bn+' নির্বাচন করা হয়েছে। এখন উপজেলা নির্বাচন করুন।';
 }
-divisionSel.onchange=()=>{ curDivision=divisionSel.value; refreshDistricts(); switchDistrict(districtSel.value, false); };
-districtSel.onchange=()=>switchDistrict(districtSel.value);
+divisionSel.onchange=()=>{ curDivision=divisionSel.value; refreshDistricts();
+  // reset downstream
+  upaSel.innerHTML='<option value="">উপজেলা নির্বাচন করুন</option>';
+  unionSel.innerHTML='<option value="">ইউনিয়ন নির্বাচন করুন</option>';
+  wardSel.innerHTML='<option value="">সব ওয়ার্ড</option>'; areaSel.innerHTML='<option value="">সব এলাকা</option>';
+  lastResults=[]; $('results').innerHTML=''; $('pager').style.display='none';
+  $('status').textContent = curDivision ? (curDivision+' বিভাগ নির্বাচন করা হয়েছে। এখন জেলা নির্বাচন করুন।') : '';
+  // auto-load if only one district in division
+  const list=DISTRICTS.filter(d=>d.division===curDivision);
+  if(list.length===1){ districtSel.value=list[0].slug; switchDistrict(list[0].slug, false); }
+};
+districtSel.onchange=()=>{ if(districtSel.value) switchDistrict(districtSel.value); };
 try{ const saved=localStorage.getItem('vsDistrict'); if(saved&&saved!==curDistrict.slug) switchDistrict(saved,false); }catch(e){}
 </script>
 <script>
