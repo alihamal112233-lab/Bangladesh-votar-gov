@@ -151,4 +151,25 @@ const DISTRICTS=[
     sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/patuakhali-galachipa-dashmina/sample.js",
     unionExample: "গলাচিপা"
   }
+,
+  {
+    slug: "feni-sonagazi-daganbhuiyan",
+    district: "ফেনী",
+    bn: "ফেনী (সোনাগাজী-দাগনভূঞা)",
+    division: "চট্টগ্রাম",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/feni-sonagazi-daganbhuiyan/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/feni-sonagazi-daganbhuiyan/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/feni-sonagazi-daganbhuiyan/sample.js",
+    unionExample: "সোনাগাজী"
+  },
+  {
+    slug: "madaripur-sadar-rajoir",
+    district: "মাদারীপুর",
+    bn: "মাদারীপুর (সদর-রাজৈর)",
+    division: "ঢাকা",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/madaripur-sadar-rajoir/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/madaripur-sadar-rajoir/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/madaripur-sadar-rajoir/sample.js",
+    unionExample: "মাদারীপুর সদর"
+  }
 ];
