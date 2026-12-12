@@ -130,4 +130,25 @@ const DISTRICTS=[
     sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/lalmonirhat-sadar/sample.js",
     unionExample: "লালমনিরহাট"
   }
+,
+  {
+    slug: "barishal-gournadi-agailjhara",
+    district: "বরিশাল",
+    bn: "বরিশাল (গৌরনদী-আগৈলঝাড়া)",
+    division: "বরিশাল",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/barishal-gournadi-agailjhara/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-/barishal-gournadi-agailjhara/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/barishal-gournadi-agailjhara/sample.js",
+    unionExample: "গৌরনদী"
+  },
+  {
+    slug: "patuakhali-galachipa-dashmina",
+    district: "পটুয়াখালী",
+    bn: "পটুয়াখালী (গলাচিপা-দশমিনা)",
+    division: "বরিশাল",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/patuakhali-galachipa-dashmina/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-/patuakhali-galachipa-dashmina/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/patuakhali-galachipa-dashmina/sample.js",
+    unionExample: "গলাচিপা"
+  }
 ];
