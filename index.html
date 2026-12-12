@@ -458,7 +458,7 @@ input::placeholder{opacity:1;color:#7d968b}
 <script src="script_1_meta.js"></script>
 <script src="script_2_sample.js"></script>
 <script src="script_3_search-core.js"></script>
-<script src="districts.js?v=20261212b"></script>
+<script src="districts.js?v=20261212c"></script>
 
 <script>
 /* DISTRICTS তালিকা এখন districts.js ফাইলে আছে */
@@ -1107,59 +1107,7 @@ function slipRec(btn){ const gi=Number(btn.dataset.i); if(!lastResults[gi]) retu
 .pc.g-f .gpill{background:#fce7f3;color:#be185d;border-color:#f9a8d4}
 .pc-id{cursor:pointer;user-select:all}
 </style>
-<script id="location-search-patch">
-/* ক) বিভাগ → জেলা → উপজেলা → ইউনিয়ন: ধাপে ধাপে সঠিকভাবে তালিকা আসবে */
-(function(){
-  ['divisionSelect','districtSelect','upaSelect','f_union'].forEach(id=>{ const el=document.getElementById(id); if(el) el.disabled=false; });
-  function unionKeysOfUpa(upaEn){ const s=new Set(); Object.values((META&&META.areas)||{}).forEach(a=>{ if(a&&a.upa===upaEn&&a.union_key) s.add(a.union_key); }); return s; }
-  window.buildUnionOptions=function(){
-    const upa=upaSel.value, cur=unionSel.value, keys=upa?unionKeysOfUpa(upa):null;
-    unionSel.innerHTML='<option value="">ইউনিয়ন বেছে নিন'+(curDistrict.unionExample?' (যেমন: '+curDistrict.unionExample+')':'')+'</option>';
-    const bnCount={}; (META.unions||[]).forEach(u=>bnCount[u.bn]=(bnCount[u.bn]||0)+1);
-    (META.unions||[]).filter(u=>!upa||(keys&&keys.size?keys.has(u.key):u.upa===upa)).forEach(u=>{
-      const o=document.createElement('option'); o.value=u.key;
-      o.textContent=u.bn+(bnCount[u.bn]>1?' — '+u.upa_short:'')+' ('+bnNum(u.count)+')'; unionSel.appendChild(o); });
-    if([...unionSel.options].some(o=>o.value===cur)) unionSel.value=cur;
-  };
-  function clearResults(){ lastResults=[]; $('results').innerHTML=''; $('pager').style.display='none'; }
-  divisionSel.onchange=()=>{
-    curDivision=divisionSel.value;
-    refreshDistricts();
-    upaSel.innerHTML='<option value="">উপজেলা নির্বাচন করুন</option>';
-    unionSel.innerHTML='<option value="">ইউনিয়ন নির্বাচন করুন</option>';
-    wardSel.innerHTML='<option value="">সব ওয়ার্ড</option>'; areaSel.innerHTML='<option value="">সব এলাকা</option>';
-    clearResults();
-    if(!curDivision){ $('status').textContent=''; return; }
-    const list=DISTRICTS.filter(d=>d.division===curDivision);
-    $('status').textContent=curDivision+' বিভাগ নির্বাচন করা হয়েছে। এখন জেলা নির্বাচন করুন।';
-    if(!list.length){ $('status').textContent=curDivision+' বিভাগে এখনো কোনো জেলার ডাটা যোগ হয়নি।'; return; }
-    if(list.length===1) switchDistrict(list[0].slug,false);
-  };
-  districtSel.onchange=()=>{ if(districtSel.value) switchDistrict(districtSel.value); };
-  upaSel.onchange=()=>{
-    buildUnionOptions(); unionSel.value=''; refreshWardArea(); clearResults();
-    $('status').textContent=upaSel.value?'উপজেলা নির্বাচন করা হয়েছে। এখন ইউনিয়ন বেছে নিন, অথবা নাম লিখে অনুসন্ধান করুন।':'';
-  };
-  // ডিস্ট্রিক্ট বদলালে উপজেলা/ইউনিয়ন আগের মতো থাকলে নতুন জেলার তালিকা দেখাবে
-  const _sw=window.switchDistrict;
-  window.switchDistrict=async function(slug,save){ await _sw(slug,save); refreshDistricts(); districtSel.value=curDistrict.slug; divisionSel.value=curDivision; buildUpaOptions(); buildUnionOptions(); };
-  // শুরুতে বিভাগ/জেলা/উপজেলা সঠিকভাবে দেখানো
-  refreshDivisions(); divisionSel.value=curDivision; refreshDistricts(); districtSel.value=curDistrict.slug;
-})();
 
-/* খ) যেখানে টাইপ করা হবে সেখানেই অনুসন্ধান: Enter চাপলে, এবং নাম/পিতা/মাতার ঘরে টাইপ বন্ধ হলে (২ অক্ষরের বেশি) */
-(function(){
-  let t=null;
-  ['f_name','f_father','f_mother'].forEach(id=>{
-    const el=document.getElementById(id); if(!el) return;
-    el.addEventListener('input',()=>{ clearTimeout(t); const v=el.value.trim(); if(v.length<2) return; t=setTimeout(()=>runSearch(1),600); });
-  });
-  ['f_dob','f_year','f_vno'].forEach(id=>{
-    const el=document.getElementById(id); if(!el) return;
-    el.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); runSearch(1); } });
-  });
-})();
-</script>
 
 </body>
 </html>
