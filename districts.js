@@ -361,4 +361,35 @@ const DISTRICTS=[
     sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-3/moulvibazar-sadar-rajnagar/sample.js",
     unionExample: "মৌলভীবাজার"
   }
+,
+  {
+    slug: "pabna-chatmohar-faridpur-bhangura",
+    district: "পাবনা",
+    bn: "পাবনা (চাটমোহর-ফরিদপুর-ভাঙ্গুড়া)",
+    division: "রাজশাহী",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-4/pabna-chatmohar-faridpur-bhangura/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-4/pabna-chatmohar-faridpur-bhangura/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-4/pabna-chatmohar-faridpur-bhangura/sample.js",
+    unionExample: "চাটমোহর"
+  },
+  {
+    slug: "sherpur-sreebardi-jhenaigati",
+    district: "শেরপুর",
+    bn: "শেরপুর (শ্রীবরদী-ঝিনাইগাতী)",
+    division: "ময়মনসিংহ",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-4/sherpur-sreebardi-jhenaigati/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-4/sherpur-sreebardi-jhenaigati/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-4/sherpur-sreebardi-jhenaigati/sample.js",
+    unionExample: "শ্রীবরদী"
+  },
+  {
+    slug: "sunamganj-chhatak-dowarabazar",
+    district: "সুনামগঞ্জ",
+    bn: "সুনামগঞ্জ (ছাতক-দোয়ারাবাজার)",
+    division: "সিলেট",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-4/sunamganj-chhatak-dowarabazar/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-4/sunamganj-chhatak-dowarabazar/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-4/sunamganj-chhatak-dowarabazar/sample.js",
+    unionExample: "ছাতক"
+  }
 ];
