@@ -204,4 +204,25 @@ const DISTRICTS=[
     sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/cumilla-burichang/sample.js",
     unionExample: "বুড়িচং"
   }
+,
+  {
+    slug: "cumilla-debidwar",
+    district: "কুমিল্লা",
+    bn: "কুমিল্লা (দেবিদ্বার)",
+    division: "চট্টগ্রাম",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/cumilla-debidwar/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/cumilla-debidwar/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/cumilla-debidwar/sample.js",
+    unionExample: "দেবিদ্বার"
+  },
+  {
+    slug: "kushtia-kumarkhali",
+    district: "কুষ্টিয়া",
+    bn: "কুষ্টিয়া (কুমারখালী-খোকসা)",
+    division: "খুলনা",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/kushtia-kumarkhali/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/kushtia-kumarkhali/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/kushtia-kumarkhali/sample.js",
+    unionExample: "কুমারখালী"
+  }
 ];
