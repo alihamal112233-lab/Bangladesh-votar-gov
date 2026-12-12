@@ -225,4 +225,25 @@ const DISTRICTS=[
     sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/kushtia-kumarkhali/sample.js",
     unionExample: "কুমারখালী"
   }
+,
+  {
+    slug: "chandpur-matlab-uttar",
+    district: "চাঁদপুর",
+    bn: "চাঁদপুর (মতলব উত্তর)",
+    division: "চট্টগ্রাম",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/chandpur-matlab-uttar/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/chandpur-matlab-uttar/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/chandpur-matlab-uttar/sample.js",
+    unionExample: "মতলব উত্তর"
+  },
+  {
+    slug: "chandpur-matlab-dakshin",
+    district: "চাঁদপুর",
+    bn: "চাঁদপুর (মতলব দক্ষিণ)",
+    division: "চট্টগ্রাম",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/chandpur-matlab-dakshin/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/chandpur-matlab-dakshin/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/chandpur-matlab-dakshin/sample.js",
+    unionExample: "মতলব দক্ষিণ"
+  }
 ];
