@@ -267,4 +267,25 @@ const DISTRICTS=[
     sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/chandpur-faridganj/sample.js",
     unionExample: "ফরিদগঞ্জ"
   }
+,
+  {
+    slug: "chandpur-shahrasti",
+    district: "চাঁদপুর",
+    bn: "চাঁদপুর (শাহরাস্তি)",
+    division: "চট্টগ্রাম",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/chandpur-shahrasti/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/chandpur-shahrasti/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/chandpur-shahrasti/sample.js",
+    unionExample: "শাহরাস্তি"
+  },
+  {
+    slug: "natore-baraigram",
+    district: "নাটোর",
+    bn: "নাটোর (বড়াইগ্রাম-গুরুদাসপুর)",
+    division: "রাজশাহী",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/natore-baraigram/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/natore-baraigram/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/natore-baraigram/sample.js",
+    unionExample: "বড়াইগ্রাম"
+  }
 ];
