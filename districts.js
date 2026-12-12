@@ -320,4 +320,45 @@ const DISTRICTS=[
     sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/barishal-muladi-babuganj/sample.js",
     unionExample: "মুলাদী"
   }
+,
+  {
+    slug: "coxsbazar-maheshkhali-kutubdia",
+    district: "কক্সবাজার",
+    bn: "কক্সবাজার (মহেশখালী-কুতুবদিয়া)",
+    division: "চট্টগ্রাম",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-3/coxsbazar-maheshkhali-kutubdia/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-3/coxsbazar-maheshkhali-kutubdia/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-3/coxsbazar-maheshkhali-kutubdia/sample.js",
+    unionExample: "মহেশখালী"
+  },
+  {
+    slug: "patuakhali-kalapara-rangabali",
+    district: "পটুয়াখালী",
+    bn: "পটুয়াখালী (কলাপাড়া-রাঙ্গাবালী)",
+    division: "বরিশাল",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-3/patuakhali-kalapara-rangabali/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-3/patuakhali-kalapara-rangabali/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-3/patuakhali-kalapara-rangabali/sample.js",
+    unionExample: "কলাপাড়া"
+  },
+  {
+    slug: "patuakhali-sadar-mirzaganj-dumki",
+    district: "পটুয়াখালী",
+    bn: "পটুয়াখালী (সদর-মির্জাগঞ্জ-দুমকী)",
+    division: "বরিশাল",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-3/patuakhali-sadar-mirzaganj-dumki/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-3/patuakhali-sadar-mirzaganj-dumki/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-3/patuakhali-sadar-mirzaganj-dumki/sample.js",
+    unionExample: "পটুয়াখালী সদর"
+  },
+  {
+    slug: "moulvibazar-sadar-rajnagar",
+    district: "মৌলভীবাজার",
+    bn: "মৌলভীবাজার (সদর-রাজনগর)",
+    division: "সিলেট",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-3/moulvibazar-sadar-rajnagar/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-3/moulvibazar-sadar-rajnagar/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-3/moulvibazar-sadar-rajnagar/sample.js",
+    unionExample: "মৌলভীবাজার"
+  }
 ];
