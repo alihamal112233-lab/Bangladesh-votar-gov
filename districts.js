@@ -288,4 +288,36 @@ const DISTRICTS=[
     sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/natore-baraigram/sample.js",
     unionExample: "বড়াইগ্রাম"
   }
+,
+  {
+    slug: "brahmanbaria-nabinagar",
+    district: "ব্রাহ্মণবাড়িয়া",
+    bn: "ব্রাহ্মণবাড়িয়া (নবীনগর)",
+    division: "চট্টগ্রাম",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/brahmanbaria-nabinagar/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/brahmanbaria-nabinagar/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/brahmanbaria-nabinagar/sample.js",
+    unionExample: "নবীনগর"
+  },
+  {
+    slug: "brahmanbaria-bancharampur",
+    district: "ব্রাহ্মণবাড়িয়া",
+    bn: "ব্রাহ্মণবাড়িয়া (বাঞ্ছারামপুর)",
+    division: "চট্টগ্রাম",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/brahmanbaria-bancharampur/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/brahmanbaria-bancharampur/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/brahmanbaria-bancharampur/sample.js",
+    unionExample: "বাঞ্ছারামপুর"
+  }
+,
+  {
+    slug: "barishal-muladi-babuganj",
+    district: "বরিশাল",
+    bn: "বরিশাল (মুলাদী-বাবুগঞ্জ)",
+    division: "বরিশাল",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/barishal-muladi-babuganj/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/barishal-muladi-babuganj/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/barishal-muladi-babuganj/sample.js",
+    unionExample: "মুলাদী"
+  }
 ];
