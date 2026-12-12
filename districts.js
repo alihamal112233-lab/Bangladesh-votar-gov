@@ -246,4 +246,25 @@ const DISTRICTS=[
     sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/chandpur-matlab-dakshin/sample.js",
     unionExample: "মতলব দক্ষিণ"
   }
+,
+  {
+    slug: "chandpur-sadar",
+    district: "চাঁদপুর",
+    bn: "চাঁদপুর (সদর)",
+    division: "চট্টগ্রাম",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/chandpur-sadar/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/chandpur-sadar/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/chandpur-sadar/sample.js",
+    unionExample: "চাঁদপুর সদর"
+  },
+  {
+    slug: "chandpur-faridganj",
+    district: "চাঁদপুর",
+    bn: "চাঁদপুর (ফরিদগঞ্জ)",
+    division: "চট্টগ্রাম",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/chandpur-faridganj/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/chandpur-faridganj/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/chandpur-faridganj/sample.js",
+    unionExample: "ফরিদগঞ্জ"
+  }
 ];
