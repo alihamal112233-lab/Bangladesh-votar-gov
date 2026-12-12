@@ -43,4 +43,23 @@ const DISTRICTS=[
     sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/dhaka-old-dhaka-1/sample.js",
     unionExample: "লালবাগ"
   }
+,
+  {
+    slug: "haluaghat",
+    bn: "ময়মনসিংহ (হালুয়াঘাট-ধোবাউড়া)",
+    division: "ময়মনসিংহ",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/haluaghat/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-/haluaghat/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/haluaghat/sample.js",
+    unionExample: "হালুয়াঘাট"
+  },
+  {
+    slug: "nalitabari-nakla",
+    bn: "শেরপুর (নালিতাবাড়ী-নকলা)",
+    division: "ময়মনসিংহ",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/nalitabari-nakla/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-/nalitabari-nakla/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/nalitabari-nakla/sample.js",
+    unionExample: "নালিতাবাড়ী"
+  }
 ];
