@@ -1299,19 +1299,51 @@ function slipRec(btn){ const gi=Number(btn.dataset.i); const rec=lastResults[gi]
 
 <!-- ===== VS: তিন-ডট মেনু + ওয়ালেট ===== -->
 <style id="vs-menu-css">
-#vsMenuBtn{position:absolute;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));z-index:90;width:42px;height:42px;border-radius:14px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2);transition:transform .15s,background .2s}
+#vsMenuBtn{position:absolute;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));z-index:90;width:46px;height:46px;border-radius:16px;border:0;background:linear-gradient(135deg,#0ea5e9,#6366f1);box-shadow:0 8px 18px rgba(99,102,241,.4);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:0 12px;cursor:pointer;transition:transform .15s,filter .2s}
 #vsMenuBtn:active{transform:scale(.93)}
-#vsMenuBtn.on{background:rgba(255,255,255,.34)}
-#vsMenuBtn span{width:5px;height:5px;border-radius:50%;background:#fff;display:block}
-#vsMenu{position:absolute;top:calc(max(12px,env(safe-area-inset-top)) + 50px);left:max(12px,env(safe-area-inset-left));z-index:91;width:244px;padding:8px;border-radius:20px;background:rgba(255,255,255,.9);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.8);box-shadow:0 18px 44px rgba(15,23,42,.3);transform-origin:top left;opacity:0;transform:scale(.92) translateY(-6px);pointer-events:none;transition:opacity .18s,transform .18s}
+#vsMenuBtn.on{filter:brightness(1.1)}
+#vsMenuBtn span{height:3px;width:22px;border-radius:3px;background:#fff;display:block}
+#vsMenuBtn span:nth-child(2){width:15px}
 #vsMenu.on{opacity:1;transform:none;pointer-events:auto}
-#vsMenu button{width:100%;border:0;background:none;font-family:inherit;text-align:left;cursor:pointer;color:#17352b}
-.vsm-bal{display:block;padding:12px 14px;border-radius:14px;margin-bottom:6px;background:linear-gradient(135deg,#0b5563,#12996f);color:#fff!important}
-.vsm-bal small{display:block;font-size:12px;opacity:.85}
-.vsm-bal b{font-size:22px;font-weight:800}
-.vsm-it{display:flex!important;align-items:center;gap:10px;padding:10px;border-radius:12px;font-size:14.5px;font-weight:600}
-.vsm-it:hover,.vsm-it:focus-visible{background:rgba(14,122,95,.1);outline:none}
-.vsm-it i{font-style:normal;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:#eef7f2;font-size:16px}
+#vsMenu{position:absolute;top:calc(max(12px,env(safe-area-inset-top)) + 56px);left:max(12px,env(safe-area-inset-left));z-index:91;width:248px;padding:10px;border-radius:20px;background:#fff;border:1px solid #e2e8f0;box-shadow:0 18px 44px rgba(15,23,42,.28);transform-origin:top left;opacity:0;transform:scale(.94) translateY(-6px);pointer-events:none;transition:opacity .18s,transform .18s}
+#vsMenu button{box-sizing:border-box;width:100%;margin:0;border:0;font-family:inherit;text-align:left;cursor:pointer;line-height:1.3}
+#vsMenu .vsm-pay{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:linear-gradient(90deg,#ea580c,#f59e0b);color:#fff;box-shadow:0 3px 0 #c2410c}
+#vsMenu .vsm-pay b{display:block;font-size:15px;font-weight:700}
+#vsMenu .vsm-pay small{display:block;font-size:11px;font-weight:500;opacity:.92}
+#vsMenu .vsm-pay i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:15px;background:rgba(255,255,255,.28)}
+#vsMenu .vsm-bal{display:block;margin:8px 0 0;padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff}
+#vsMenu .vsm-bal small{display:block;font-size:12px;opacity:.92}
+#vsMenu .vsm-bal b{display:block;font-size:20px;font-weight:800}
+#vsMenu .vsm-it{display:flex;align-items:center;gap:10px;padding:9px 12px;margin-top:8px;border-radius:14px;background:#fff;border:1.5px solid #e2e8f0;box-shadow:0 3px 0 #cbd5e1;color:#1e293b;font-size:15px;font-weight:700}
+#vsMenu .vsm-it i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:15px;background:#eef2ff}
+.vsm-it:active{transform:translateY(2px);box-shadow:0 1px 0 #cbd5e1}
+.stp{background:#f8fafc;border:1px solid #e2e8f0;border-radius:18px;padding:12px;margin-top:12px}
+.stp h4{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;color:#1e293b}
+.stp h4 i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#6366f1;color:#fff;display:grid;place-items:center;font-size:12px}
+.pd{width:12px;height:12px;border-radius:50%;flex:none}
+.hp{border:1px solid #e2e8f0;border-radius:14px;margin-top:8px;background:#fff;overflow:hidden}
+.hp summary{padding:12px 14px;font-weight:700;font-size:14.5px;cursor:pointer;list-style:none;display:flex;gap:8px;align-items:center}
+.hp summary::-webkit-details-marker{display:none}
+.hp summary::after{content:'▾';margin-left:auto;color:#94a3b8}
+.hp[open] summary::after{content:'▴'}
+.hp .hb{padding:0 14px 12px;font-size:13.5px;line-height:1.8;color:#334155}
+.hp .hb ol,.hp .hb ul{margin:0 0 0 18px}
+.hp .hb li{margin:3px 0}
+.hp-top{border-radius:18px;padding:14px;color:#fff;background:linear-gradient(135deg,#0ea5e9,#6366f1 60%,#a855f7)}
+.hp-top b{display:block;font-size:17px}.hp-top small{opacity:.9;font-size:13px}
+.vsm-it:focus-visible{outline:2px solid #6366f1}
+.pm{display:flex;align-items:center;gap:10px;width:100%;padding:13px 14px;margin-top:8px;border-radius:14px;border:2px solid #e2e8f0;background:#fff;box-shadow:0 3px 0 #cbd5e1;font:700 16px inherit;font-family:inherit;cursor:pointer;text-align:left;color:#1e293b}
+.pm.on{border-color:#e11d6a;color:#e11d6a}
+.pm span{flex:1}
+.pay-no{display:flex;align-items:center;gap:8px;font-weight:700;margin-top:14px;padding-top:12px;border-top:1px dashed #cbd5e1;font-size:15px}
+.pay-no button{margin-left:auto;border:0;border-radius:10px;background:#0e7a5f;color:#fff;font:700 12.5px inherit;font-family:inherit;padding:6px 12px;cursor:pointer}
+.pay-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pay-chips button{border:2px solid #e2e8f0;background:#fff;border-radius:12px;padding:8px 14px;font:700 14px inherit;font-family:inherit;cursor:pointer}
+.pay-chips button.on{border-color:#6366f1;background:#eef2ff;color:#4338ca}
+.pay-in{width:100%;margin-top:10px;padding:13px 14px;border:2px solid #cfe3d9;border-radius:14px;font:500 15px inherit;font-family:inherit}
+.pay-send{display:block;width:100%;margin-top:12px;border:0;border-radius:14px;padding:14px;font:700 15px inherit;font-family:inherit;color:#fff;background:linear-gradient(90deg,#059669,#10b981);box-shadow:0 3px 0 #047857;cursor:pointer}
+.pay-ct{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:12px;font-weight:700;font-size:14.5px}
+.pay-ct a{color:#2563eb;text-decoration:none}
 #vsSheet{position:fixed;inset:0;z-index:10000;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:14px}
 #vsSheet.on{display:flex}
 .vss-box{width:100%;max-width:420px;max-height:88vh;overflow:auto;background:#fff;border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:vssPop .25s ease both}
@@ -1344,12 +1376,11 @@ function slipRec(btn){ const gi=Number(btn.dataset.i); const rec=lastResults[gi]
 
 <button id="vsMenuBtn" type="button" aria-label="মেনু" aria-haspopup="true" aria-expanded="false"><span></span><span></span><span></span></button>
 <div id="vsMenu" role="menu" aria-hidden="true">
-  <button class="vsm-bal" type="button" data-act="wallet"><small>আমার ব্যালেন্স</small><b id="vsmBal">৳ ০</b></button>
-  <button class="vsm-it" type="button" role="menuitem" data-act="wallet"><i>💰</i><span>ওয়ালেট / রিচার্জ</span></button>
-  <button class="vsm-it" type="button" role="menuitem" data-act="id"><i>🆔</i><span>Device ID কপি করুন</span></button>
-  <button class="vsm-it" type="button" role="menuitem" data-act="history"><i>🧾</i><span>লেনদেনের ইতিহাস</span></button>
-  <button class="vsm-it" type="button" role="menuitem" data-act="share"><i>🔗</i><span>সাইট শেয়ার করুন</span></button>
-  <button class="vsm-it" type="button" role="menuitem" data-act="help"><i>❓</i><span>সাহায্য</span></button>
+  <button class="vsm-it vsm-pay" type="button" role="menuitem" data-act="pay"><i>💳</i><span><b>Add Money</b><small>bKash • Nagad • QR</small></span></button>
+  <button class="vsm-bal" type="button" data-act="wallet"><small>My Balance</small><b id="vsmBal">৳ ০</b></button>
+  <button class="vsm-it" type="button" role="menuitem" data-act="wallet"><i>💰</i><span>Wallet</span></button>
+  <button class="vsm-it" type="button" role="menuitem" data-act="history"><i>🧾</i><span>History</span></button>
+  <button class="vsm-it" type="button" role="menuitem" data-act="help"><i>❓</i><span>Help</span></button>
 </div>
 <div id="vsSheet" role="dialog" aria-modal="true" aria-labelledby="vssTitle"><div class="vss-box"><div class="vss-head"><b id="vssTitle"></b><button id="vssX" type="button" aria-label="বন্ধ করুন">✕</button></div><div class="vss-body" id="vssBody"></div></div></div>
 
@@ -1415,12 +1446,42 @@ function slipRec(btn){ const gi=Number(btn.dataset.i); const rec=lastResults[gi]
   /* শিট (পপআপ) */
   function openSheet(view){
     var b=$('vssBody'); b.innerHTML='';
-    if(view==='wallet') viewWallet(b); else if(view==='history') viewHistory(b); else viewHelp(b);
+    if(view==='pay') viewPay(b); else if(view==='wallet') viewWallet(b); else if(view==='history') viewHistory(b); else viewHelp(b);
     sheet.classList.add('on');
   }
   $('vssX').addEventListener('click',function(){ sheet.classList.remove('on'); });
   sheet.addEventListener('click',function(e){ if(e.target===sheet) sheet.classList.remove('on'); });
 
+  function viewPay(b){
+    $('vssTitle').textContent='💳 টাকা যোগ করুন';
+    var NO='+8801873511967', M={bkash:['বিকাশ (bKash)','#e2136e','বিকাশ অ্যাপ থেকে এই নম্বরে Send Money করুন'],nagad:['নগদ (Nagad)','#f6921e','নগদ অ্যাপ থেকে এই নম্বরে Send Money করুন'],qr:['বাংলা কিউআর (Bangla QR)','#111827','বাংলা QR স্ক্যান করে টাকা পাঠিয়ে কনফার্ম করুন']};
+    var sel='bkash', amt=50;
+    b.innerHTML='<div class="vw-card"><small>বর্তমান ব্যালেন্স</small><b id="vwBal"></b></div>'
+      +'<div class="stp"><h4><i>১</i>কত টাকা যোগ করবেন?</h4><div class="pay-chips" id="pyA"></div></div>'
+      +'<div class="stp"><h4><i>২</i>পেমেন্ট করার মাধ্যম বেছে নিন</h4><div id="pyM"></div>'
+      +'<div class="pay-no">📲 <span>'+NO+'</span><button type="button" id="pyC">কপি</button></div><p class="vw-note" id="pyH"></p></div>'
+      +'<div class="stp"><h4><i>৩</i>টাকা পাঠিয়ে তথ্য দিন</h4>'
+      +'<div class="vw-lbl" style="margin-top:8px">🆔 আপনার Device ID</div><div class="vw-id"><code id="pyD"></code><button type="button" id="pyDC">কপি</button></div>'
+      +'<input class="pay-in" id="pyT" placeholder="ট্রানজেকশন নম্বর (TrxID) দিন" autocomplete="off" autocapitalize="characters"></div>'
+      +'<div class="vw-msg" id="pyMsg" role="status"></div>'
+      +'<button class="pay-send" type="button" id="pyS">📤 পেমেন্ট রিকোয়েস্ট পাঠান (এডমিন অনুমোদন)</button>'
+      +'<div class="pay-ct"><a href="https://t.me/forhadkhandakar" target="_blank" rel="noopener">✈️ @forhadkhandakar</a><a href="tel:+966551528982">📱 +966 55 152 8982</a></div>'
+      +'<p class="vw-note" style="text-align:center">এডমিন অনুমোদন করলে একটি রিচার্জ কোড পাবেন — মেনু → <b>Wallet</b> এ বসান।</p>';
+    refreshBal(); $('pyD').textContent=devId();
+    function drawA(){ var h=$('pyA'); h.innerHTML=''; [20,50,100,200,500].forEach(function(v){ var x=document.createElement('button'); x.type='button'; x.textContent=money(v); if(v===amt) x.className='on'; x.onclick=function(){ amt=v; drawA(); }; h.appendChild(x); }); }
+    function drawM(){ var h=$('pyM'); h.innerHTML=''; Object.keys(M).forEach(function(k){ var x=document.createElement('button'); x.type='button'; x.className='pm'+(k===sel?' on':''); var d=document.createElement('i'); d.className='pd'; d.style.background=M[k][1]; x.appendChild(d); var t=document.createElement('span'); t.textContent=M[k][0]; x.appendChild(t); x.appendChild(document.createTextNode('➜')); x.onclick=function(){ sel=k; drawM(); }; h.appendChild(x); }); $('pyH').textContent=M[sel][2]; }
+    drawA(); drawM();
+    $('pyC').onclick=function(){ copy(NO,'📋 নম্বর কপি হয়েছে'); };
+    $('pyDC').onclick=function(){ copy(devId(),'📋 Device ID কপি হয়েছে'); };
+    $('pyS').onclick=function(){
+      var trx=$('pyT').value.trim().toUpperCase(), m=$('pyMsg');
+      if(trx.length<6){ m.className='vw-msg err'; m.textContent='সঠিক TrxID দিন'; return; }
+      var txt='💳 পেমেন্ট রিকোয়েস্ট\nমাধ্যম: '+M[sel][0]+'\nপরিমাণ: ৳'+amt+'\nTrxID: '+trx+'\nDevice ID: '+devId();
+      copy(txt,'📋 মেসেজ কপি হয়েছে');
+      m.className='vw-msg ok'; m.textContent='Telegram খুলছে — মেসেজটি এডমিনকে পাঠিয়ে দিন';
+      window.open('https://t.me/forhadkhandakar?text='+encodeURIComponent(txt),'_blank');
+    };
+  }
   function viewWallet(b){
     $('vssTitle').textContent='💰 ওয়ালেট';
     b.innerHTML='<div class="vw-card"><small>বর্তমান ব্যালেন্স</small><b id="vwBal"></b></div>'
@@ -1452,15 +1513,25 @@ function slipRec(btn){ const gi=Number(btn.dataset.i); const rec=lastResults[gi]
     });
   }
   function viewHelp(b){
-    $('vssTitle').textContent='❓ সাহায্য';
-    b.innerHTML='<ol class="vhelp"><li>মেনু থেকে <b>ওয়ালেট</b> খুলে আপনার <b>Device ID</b> কপি করুন।</li><li>ID টি এডমিনকে পাঠান ও টাকা দিন।</li><li>এডমিন একটি <b>রিচার্জ কোড</b> দেবে — কোডটি ওয়ালেটে বসিয়ে <b>টাকা যোগ করুন</b> চাপুন।</li><li>প্রতিটি কোড শুধু আপনার ডিভাইসে একবারই কাজ করে।</li><li>কার্ডের তথ্য (ID, জন্ম তারিখ, ঠিকানা) দেখতে <b>🔓 Unlock Card</b> চাপুন — ওয়ালেট থেকে ৳৫ কাটবে। একবার আনলক করলে ওই কার্ড খোলা থাকবে।</li></ol>'
-      +'<p class="vw-note">⚠️ ব্রাউজারের ডাটা মুছলে ব্যালেন্স ও Device ID হারিয়ে যেতে পারে।</p>';
+    $('vssTitle').textContent='❓ Help';
+    var S=[
+      ['🔍','কীভাবে ভোটার খুঁজবেন','<ol><li>বিভাগ → জেলা → উপজেলা → ইউনিয়ন বেছে নিন।</li><li>নাম, পিতা/মাতার নাম, জন্ম তারিখ বা ভোটার নম্বর লিখুন (বাংলা বা Banglish দুটোই চলে)।</li><li><b>খুঁজুন</b> চাপলে ফলাফল কার্ড আকারে আসবে।</li></ol>'],
+      ['🔒','কার্ড লক ও আনলক','<ul><li>ডিফল্টে ভোটার নম্বর, জন্ম তারিখ ও ঠিকানা ঝাপসা (ব্লার) থাকে।</li><li><b>🔓 Unlock Card</b> চাপলে ওয়ালেট থেকে <b>৳৫</b> কাটে এবং ওই কার্ডের সব তথ্য খুলে যায়।</li><li>একবার আনলক করলে ওই কার্ড আবার কিনতে হয় না।</li><li>আনলক ছাড়া ID কপি, সব কপি, শেয়ার ও ডাউনলোড বন্ধ থাকে।</li></ul>'],
+      ['💳','টাকা যোগ করার ধাপ','<ol><li>মেনু → <b>Add Money</b> খুলুন।</li><li>পরিমাণ ও মাধ্যম (বিকাশ / নগদ / বাংলা QR) বেছে দেখানো নম্বরে টাকা পাঠান।</li><li>TrxID লিখে <b>পেমেন্ট রিকোয়েস্ট পাঠান</b> চাপুন — মেসেজ Telegram-এ এডমিনের কাছে যাবে।</li><li>এডমিন যাচাই করে একটি <b>রিচার্জ কোড</b> দেবে।</li><li>মেনু → <b>Wallet</b> এ কোড বসিয়ে <b>টাকা যোগ করুন</b> চাপুন।</li></ol>'],
+      ['👨‍👩‍👧','পরিবার দেখা','<ul><li>কার্ডের <b>পরিবার</b> বাটনে একই পিতা-মাতার সবাইকে দেখা যায়।</li><li>এখানেও ID ও জন্ম তারিখ ব্লার থাকে; প্রতিজনের পাশের <b>Unlock</b> চেপে আলাদাভাবে খুলতে পারবেন।</li></ul>'],
+      ['🎫','Voter Slip','<ul><li>আনলক করা কার্ডে <b>🎫 Voter Slip</b> বাটন আসে।</li><li>ছবি, প্রার্থীর নাম, মার্কা ও ভোটকেন্দ্র বসিয়ে HD ছবি, A4 PDF বা ZIP নামাতে পারবেন।</li><li>All Cards ও ZIP-এ শুধু আনলক করা কার্ড থাকে।</li></ul>'],
+      ['⚠️','গুরুত্বপূর্ণ কথা','<ul><li>ব্যালেন্স ও Device ID এই ব্রাউজারেই সেভ থাকে — ব্রাউজারের ডাটা মুছলে হারিয়ে যাবে।</li><li>রিচার্জ কোড শুধু আপনার Device ID-তে একবারই কাজ করে।</li><li>Device ID কাউকে দেখাতে সমস্যা নেই, তবে রিচার্জ কোড অন্য কাউকে দেবেন না।</li></ul>'],
+      ['📞','যোগাযোগ','<ul><li>✈️ Telegram: <a href="https://t.me/forhadkhandakar" target="_blank" rel="noopener">@forhadkhandakar</a></li><li>📱 ফোন: <a href="tel:+966551528982">+966 55 152 8982</a></li></ul>']
+    ];
+    b.innerHTML='<div class="hp-top"><b>ব্যবহার নির্দেশিকা</b><small>প্রতিটি অংশ চাপলে বিস্তারিত দেখা যাবে</small></div>';
+    S.forEach(function(x,i){ var d=document.createElement('details'); d.className='hp'; if(i===0) d.open=true;
+      d.innerHTML='<summary><span>'+x[0]+'</span><span>'+x[1]+'</span></summary><div class="hb">'+x[2]+'</div>'; b.appendChild(d); });
   }
 
   menu.addEventListener('click',function(e){
     var it=e.target.closest('[data-act]'); if(!it) return;
     var act=it.dataset.act; menuOpen(false);
-    if(act==='wallet'||act==='history'||act==='help') openSheet(act);
+    if(act==='pay'||act==='wallet'||act==='history'||act==='help') openSheet(act);
     else if(act==='id') copy(devId(),'📋 Device ID কপি হয়েছে');
     else if(act==='share'){
       var url=location.href.split('#')[0];
@@ -1471,7 +1542,7 @@ function slipRec(btn){ const gi=Number(btn.dataset.i); const rec=lastResults[gi]
   /* ভবিষ্যৎ ফিচারের জন্য: ব্যালেন্স খরচ করার API */
   window.VSWallet={
     deviceId:devId,
-    open:function(){ openSheet('wallet'); },
+    open:function(){ openSheet('pay'); },
     balance:function(){ return loadW().balance; },
     spend:function(amount,reason){
       amount=parseInt(amount,10); var w=loadW();
