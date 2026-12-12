@@ -33,4 +33,14 @@ const DISTRICTS=[
  {slug:'coxsbazar-4-teknaf', bn:'কক্সবাজার-৪ (টেকনাফ)', division:'চট্টগ্রাম', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-/coxsbazar-4-teknaf/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-/coxsbazar-4-teknaf/meta.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-/coxsbazar-4-teknaf/sample.js', unionExample:'টেকনাফ'},
  {slug:'cumilla-8-chauddagram', bn:'কুমিল্লা-৮ (চৌদ্দগ্রাম)', division:'চট্টগ্রাম', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-/cumilla-8-chauddagram/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-/cumilla-8-chauddagram/meta.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-/cumilla-8-chauddagram/sample.js', unionExample:'চৌদ্দগ্রাম'},
  {slug:'patuakhali-2-bauphal', bn:'পটুয়াখালী-২ (বাউফল)', division:'বরিশাল', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-/patuakhali-2-bauphal/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-/patuakhali-2-bauphal/meta.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-/patuakhali-2-bauphal/sample.js', unionExample:'বাউফল'}
+,
+  {
+    slug: "dhaka-old-dhaka-1",
+    bn: "ঢাকা (পুরান ঢাকা)",
+    division: "ঢাকা",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/dhaka-old-dhaka-1/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-/dhaka-old-dhaka-1/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/dhaka-old-dhaka-1/sample.js",
+    unionExample: "লালবাগ"
+  }
 ];
