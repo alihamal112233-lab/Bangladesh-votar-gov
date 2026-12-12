@@ -104,6 +104,33 @@ const DISTRICTS = [
     meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-/chandpur-1-kachua/meta.js",
     sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/chandpur-1-kachua/sample.js",
     unionExample: "কচুয়া"
+  },
+  {
+    slug: "chandpur-5-hajiganj",
+    bn: "চাঁদপুর-৫ (হাজীগঞ্জ)",
+    division: "চট্টগ্রাম",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/chandpur-5-hajiganj/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-/chandpur-5-hajiganj/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/chandpur-5-hajiganj/sample.js",
+    unionExample: "হাজীগঞ্জ"
+  },
+  {
+    slug: "coxsbazar-1-chakaria",
+    bn: "কক্সবাজার-১ (চকরিয়া)",
+    division: "চট্টগ্রাম",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/coxsbazar-1-chakaria/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-/coxsbazar-1-chakaria/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/coxsbazar-1-chakaria/sample.js",
+    unionExample: "চকরিয়া"
+  },
+  {
+    slug: "coxsbazar-3-sadar",
+    bn: "কক্সবাজার-৩ (সদর)",
+    division: "চট্টগ্রাম",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/coxsbazar-3-sadar/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-/coxsbazar-3-sadar/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/coxsbazar-3-sadar/sample.js",
+    unionExample: "কক্সবাজার সদর"
   }
 ];
 
