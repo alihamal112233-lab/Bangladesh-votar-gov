@@ -172,4 +172,25 @@ const DISTRICTS=[
     sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/madaripur-sadar-rajoir/sample.js",
     unionExample: "মাদারীপুর সদর"
   }
+,
+  {
+    slug: "cumilla-chandina",
+    district: "কুমিল্লা",
+    bn: "কুমিল্লা (চান্দিনা)",
+    division: "চট্টগ্রাম",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/cumilla-chandina/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/cumilla-chandina/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/cumilla-chandina/sample.js",
+    unionExample: "চান্দিনা"
+  },
+  {
+    slug: "cumilla-adarsha-sadar",
+    district: "কুমিল্লা",
+    bn: "কুমিল্লা (আদর্শ সদর)",
+    division: "চট্টগ্রাম",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/cumilla-adarsha-sadar/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/cumilla-adarsha-sadar/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/cumilla-adarsha-sadar/sample.js",
+    unionExample: "কুমিল্লা সদর"
+  }
 ];
