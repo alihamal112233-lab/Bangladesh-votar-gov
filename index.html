@@ -458,7 +458,7 @@ input::placeholder{opacity:1;color:#7d968b}
 <script src="script_1_meta.js"></script>
 <script src="script_2_sample.js"></script>
 <script src="script_3_search-core.js"></script>
-<script src="districts.js?v=20261212d"></script>
+<script src="districts.js?v=20261212e"></script>
 
 <script>
 /* DISTRICTS তালিকা এখন districts.js ফাইলে আছে */
@@ -730,28 +730,20 @@ function refreshDivisions(){
 }
 function refreshDistricts(){
   districtSel.innerHTML='<option value="">জেলা নির্বাচন করুন</option>';
-  datasetStep.style.display='none'; datasetSel.innerHTML='';
+  if(datasetStep) datasetStep.style.display='none';
+  if(datasetSel) datasetSel.innerHTML='';
   if(!curDivision) return;
-  const names=[];
   DISTRICTS.filter(d=>d.division===curDivision).forEach(d=>{
-    const dn=districtNameOf(d); if(!names.includes(dn)) names.push(dn);
+    const o=document.createElement('option'); o.value=d.slug; o.textContent=d.bn; districtSel.appendChild(o);
   });
-  names.forEach(n=>{ const o=document.createElement('option'); o.value=n; o.textContent=n; districtSel.appendChild(o); });
 }
-function refreshDatasets(districtName){
-  const list=DISTRICTS.filter(d=>d.division===curDivision && districtNameOf(d)===districtName);
-  datasetSel.innerHTML='';
-  if(list.length>1){
-    datasetStep.style.display='';
-    datasetSel.innerHTML='<option value="">এলাকা/আসন নির্বাচন করুন</option>';
-    list.forEach(d=>{ const o=document.createElement('option'); o.value=d.slug; o.textContent=d.bn; datasetSel.appendChild(o); });
-  } else {
-    datasetStep.style.display='none';
-    if(list[0]) datasetSel.innerHTML='<option value="'+list[0].slug+'">'+list[0].bn+'</option>';
-  }
-  return list;
+function refreshDatasets(slug){
+  // এলাকা/আসন ধাপ লুকানো: জেলা সিলেক্টেই সরাসরি ডাটাসেট (slug) সিলেক্ট হয়
+  if(datasetStep) datasetStep.style.display='none';
+  if(datasetSel){ datasetSel.innerHTML=''; const d=DISTRICTS.find(x=>x.slug===slug); if(d){ const o=document.createElement('option'); o.value=d.slug; o.textContent=d.bn; datasetSel.appendChild(o); datasetSel.value=d.slug; } }
+  return slug ? [DISTRICTS.find(x=>x.slug===slug)].filter(Boolean) : [];
 }
-refreshDivisions(); refreshDistricts(); divisionSel.value=curDivision; districtSel.value=districtNameOf(curDistrict); refreshDatasets(districtNameOf(curDistrict)); datasetSel.value=curDistrict.slug;
+refreshDivisions(); refreshDistricts(); divisionSel.value=curDivision; districtSel.value=curDistrict.slug; refreshDatasets(curDistrict.slug);
 let __districtSeq=0;
 function loadScriptFile(name){ return new Promise((resolve)=>{ const s=document.createElement('script'); s.src=name; s.onload=()=>resolve(true); s.onerror=()=>resolve(false); document.head.appendChild(s); }); }
 async function switchDistrict(slug, save){ const d=DISTRICTS.find(x=>x.slug===slug);
@@ -759,8 +751,8 @@ async function switchDistrict(slug, save){ const d=DISTRICTS.find(x=>x.slug===sl
   if(d.slug===curDistrict.slug && __districtState[slug]){
     curDivision=d.division;
     if(divisionSel.value!==d.division){ refreshDivisions(); divisionSel.value=d.division; }
-    if(districtSel.value!==districtNameOf(d)){ refreshDistricts(); districtSel.value=districtNameOf(d); }
-    refreshDatasets(districtNameOf(d)); datasetSel.value=slug;
+  const list=DISTRICTS.filter(d=>d.division===curDivision);
+  if(list.length===1){ districtSel.value=list[0].slug; districtSel.onchange(); }
     buildUpaOptions(); if(!upaSel.value){ /* keep */ } upaSel.value=upaSel.value||'';
     buildUnionOptions(); unionSel.value=unionSel.value||''; refreshWardArea();
     $('status').textContent='জেলা: '+districtNameOf(d)+' নির্বাচন করা হয়েছে। এখন উপজেলা নির্বাচন করুন।';
@@ -772,15 +764,15 @@ async function switchDistrict(slug, save){ const d=DISTRICTS.find(x=>x.slug===sl
     const prevMeta=META;
     const okMeta=await loadScriptFile(d.meta); const meta=window.__meta;
     await loadScriptFile(d.sample); const sample=window.__sample;
-    if(!okMeta||!meta||meta===prevMeta){ if(seq===__districtSeq){ $('status').textContent='ডাটা লোড হয়নি (নতুন ডাটা হলে GitHub Pages আপডেট হতে ১-২ মিনিট লাগতে পারে)। একটু পরে আবার নির্বাচন করুন।'; divisionSel.value=curDivision; districtSel.value=districtNameOf(curDistrict); refreshDatasets(districtNameOf(curDistrict)); datasetSel.value=curDistrict.slug; } return; }
+    if(!okMeta||!meta||meta===prevMeta){ if(seq===__districtSeq){ $('status').textContent='ডাটা লোড হয়নি (নতুন ডাটা হলে GitHub Pages আপডেট হতে ১-২ মিনিট লাগতে পারে)। একটু পরে আবার নির্বাচন করুন।'; divisionSel.value=curDivision; refreshDistricts(); districtSel.value=curDistrict.slug; refreshDatasets(curDistrict.slug); datasetSel.value=curDistrict.slug; } return; }
     st={meta:meta, sample:sample, searcher:createSearcher(env, meta, d.base)};
     __districtState[slug]=st; }
   if(seq!==__districtSeq) return;
   curDistrict=d; curDivision=d.division; META=st.meta; searcher=st.searcher; window.__curSample=st.sample;
   // শুধু দরকার হলে রিফ্রেশ করো (বিভাগ/জেলা সিলেক্ট উড়ে যাবে না)
   if(divisionSel.value!==d.division){ refreshDivisions(); divisionSel.value=d.division; }
-  if(districtSel.value!==districtNameOf(d) || !districtSel.options.length){ refreshDistricts(); districtSel.value=districtNameOf(d); }
-  refreshDatasets(districtNameOf(d)); datasetSel.value=slug;
+  const list=DISTRICTS.filter(d=>d.division===curDivision);
+  if(list.length===1){ districtSel.value=list[0].slug; districtSel.onchange(); }
   if(save!==false){ try{ localStorage.setItem('vsDistrict',slug); }catch(e){} }
   searchSeq++;
   buildUpaOptions(); upaSel.value=''; buildUnionOptions(); unionSel.value=''; refreshWardArea();
@@ -794,21 +786,18 @@ divisionSel.onchange=()=>{ curDivision=divisionSel.value; refreshDistricts();
   wardSel.innerHTML='<option value="">সব ওয়ার্ড</option>'; areaSel.innerHTML='<option value="">সব এলাকা</option>';
   lastResults=[]; $('results').innerHTML=''; $('pager').style.display='none';
   $('status').textContent = curDivision ? (curDivision+' বিভাগ নির্বাচন করা হয়েছে। এখন জেলা নির্বাচন করুন।') : '';
-  const names=[...new Set(DISTRICTS.filter(d=>d.division===curDivision).map(districtNameOf))];
-  if(names.length===1){ districtSel.value=names[0]; districtSel.onchange(); }
+  const list=DISTRICTS.filter(d=>d.division===curDivision);
+  if(list.length===1){ districtSel.value=list[0].slug; districtSel.onchange(); }
 };
 districtSel.onchange=()=>{
-  const dn=districtSel.value; const list=refreshDatasets(dn);
+  const slug=districtSel.value; refreshDatasets(slug);
   upaSel.innerHTML='<option value="">উপজেলা নির্বাচন করুন</option>';
   unionSel.innerHTML='<option value="">ইউনিয়ন নির্বাচন করুন</option>';
   wardSel.innerHTML='<option value="">সব ওয়ার্ড</option>'; areaSel.innerHTML='<option value="">সব এলাকা</option>';
   lastResults=[]; $('results').innerHTML=''; $('pager').style.display='none';
-  if(!list.length){ $('status').textContent = dn ? (dn+' জেলা নির্বাচন করা হয়েছে।') : ''; return; }
-  // একাধিক এলাকা/আসন থাকলে সিলেক্টর দেখাও, কিন্তু সাথে সাথে প্রথমটা (বা আগে সেভ করা) লোড করো যাতে উপজেলা আসে
-  let pick=list[0];
-  try{ const saved=localStorage.getItem('vsDistrict'); const found=list.find(x=>x.slug===saved); if(found) pick=found; }catch(e){}
-  datasetSel.value=pick.slug;
-  switchDistrict(pick.slug, false);
+  if(!slug){ $('status').textContent=''; return; }
+  datasetSel.value=slug;
+  switchDistrict(slug, false);
 };
 datasetSel.onchange=()=>{ if(datasetSel.value) switchDistrict(datasetSel.value); };
 try{ const saved=localStorage.getItem('vsDistrict'); if(saved&&saved!==curDistrict.slug) switchDistrict(saved,false); }catch(e){}
