@@ -131,6 +131,24 @@ const DISTRICTS = [
     meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-/coxsbazar-3-sadar/meta.js",
     sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/coxsbazar-3-sadar/sample.js",
     unionExample: "কক্সবাজার সদর"
+  },
+  {
+    slug: "coxsbazar-4-teknaf",
+    bn: "কক্সবাজার-৪ (টেকনাফ)",
+    division: "চট্টগ্রাম",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/coxsbazar-4-teknaf/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-/coxsbazar-4-teknaf/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/coxsbazar-4-teknaf/sample.js",
+    unionExample: "টেকনাফ"
+  },
+  {
+    slug: "cumilla-8-chauddagram",
+    bn: "কুমিল্লা-৮ (চৌদ্দগ্রাম)",
+    division: "চট্টগ্রাম",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/cumilla-8-chauddagram/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-/cumilla-8-chauddagram/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/cumilla-8-chauddagram/sample.js",
+    unionExample: "চৌদ্দগ্রাম"
   }
 ];
 
