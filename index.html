@@ -458,7 +458,7 @@ input::placeholder{opacity:1;color:#7d968b}
 <script src="script_1_meta.js"></script>
 <script src="script_2_sample.js"></script>
 <script src="script_3_search-core.js"></script>
-<script src="districts.js?v=20261212c"></script>
+<script src="districts.js?v=20261212d"></script>
 
 <script>
 /* DISTRICTS তালিকা এখন districts.js ফাইলে আছে */
@@ -569,7 +569,10 @@ async function runSearch(p){ page=p; const seq=++searchSeq;
   const dob=vsDob($('f_dob').value), year=enDigits($('f_year').value).replace(/\D/g,'').slice(0,4), vno=enDigits($('f_vno').value).replace(/\D/g,'');
   if(!name&&!father&&!mother&&!union&&!ward&&!area&&!dob&&!year&&!vno&&!gender){ $('status').textContent='কিছু লিখুন বা ফিল্টার বেছে নিন — তাহলেই ফলাফল আসবে'; $('results').innerHTML=''; $('pager').style.display='none'; return; }
   if(!divisionSel.value || !districtSel.value || !datasetSel.value){ $('status').textContent='আগে বিভাগ ও জেলা নির্বাচন করুন, তারপর অনুসন্ধান করুন'; $('results').innerHTML=''; $('pager').style.display='none'; return; }
-  if(curDistrict.slug !== datasetSel.value){ $('status').textContent='এলাকার ডাটা লোড হচ্ছে, একটু অপেক্ষা করুন...'; $('results').innerHTML=''; $('pager').style.display='none'; return; }
+  if(curDistrict.slug !== datasetSel.value){
+    await switchDistrict(datasetSel.value, false);
+    if(curDistrict.slug !== datasetSel.value){ return; } // load failed
+  }
   $('status').textContent='খোঁজা হচ্ছে…';
   $('results').innerHTML=''; $('pager').style.display='none';
   const q={name, father, mother, unionKey:union, upa:upaSel.value, ward, area, gender, dob, year, vno};
@@ -754,9 +757,12 @@ function loadScriptFile(name){ return new Promise((resolve)=>{ const s=document.
 async function switchDistrict(slug, save){ const d=DISTRICTS.find(x=>x.slug===slug);
   if(!d){ return; }
   if(d.slug===curDistrict.slug && __districtState[slug]){
-    curDivision=d.division; divisionSel.value=curDivision; refreshDistricts(); districtSel.value=districtNameOf(d); refreshDatasets(districtNameOf(d)); datasetSel.value=slug;
-    buildUpaOptions(); upaSel.value=''; buildUnionOptions(); unionSel.value=''; refreshWardArea();
-    lastResults=[]; $('results').innerHTML=''; $('pager').style.display='none';
+    curDivision=d.division;
+    if(divisionSel.value!==d.division){ refreshDivisions(); divisionSel.value=d.division; }
+    if(districtSel.value!==districtNameOf(d)){ refreshDistricts(); districtSel.value=districtNameOf(d); }
+    refreshDatasets(districtNameOf(d)); datasetSel.value=slug;
+    buildUpaOptions(); if(!upaSel.value){ /* keep */ } upaSel.value=upaSel.value||'';
+    buildUnionOptions(); unionSel.value=unionSel.value||''; refreshWardArea();
     $('status').textContent='জেলা: '+districtNameOf(d)+' নির্বাচন করা হয়েছে। এখন উপজেলা নির্বাচন করুন।';
     return;
   }
@@ -771,11 +777,12 @@ async function switchDistrict(slug, save){ const d=DISTRICTS.find(x=>x.slug===sl
     __districtState[slug]=st; }
   if(seq!==__districtSeq) return;
   curDistrict=d; curDivision=d.division; META=st.meta; searcher=st.searcher; window.__curSample=st.sample;
-  refreshDivisions(); refreshDistricts(); districtSel.value=districtNameOf(d); refreshDatasets(districtNameOf(d)); datasetSel.value=slug;
+  // শুধু দরকার হলে রিফ্রেশ করো (বিভাগ/জেলা সিলেক্ট উড়ে যাবে না)
+  if(divisionSel.value!==d.division){ refreshDivisions(); divisionSel.value=d.division; }
+  if(districtSel.value!==districtNameOf(d) || !districtSel.options.length){ refreshDistricts(); districtSel.value=districtNameOf(d); }
+  refreshDatasets(districtNameOf(d)); datasetSel.value=slug;
   if(save!==false){ try{ localStorage.setItem('vsDistrict',slug); }catch(e){} }
   searchSeq++;
-  ['f_name','f_father','f_mother','f_dob','f_year','f_vno'].forEach(id=>$(id).value='');
-  gender=''; document.querySelectorAll('#genderBtns button').forEach((x,i)=>x.classList.toggle('on',i===0));
   buildUpaOptions(); upaSel.value=''; buildUnionOptions(); unionSel.value=''; refreshWardArea();
   lastResults=[]; $('results').innerHTML=''; $('pager').style.display='none';
   const multi = DISTRICTS.filter(x=>x.division===d.division && districtNameOf(x)===districtNameOf(d)).length>1;
