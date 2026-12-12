@@ -394,7 +394,7 @@ input::placeholder{opacity:1;color:#7d968b}
 <h1>🇧🇩 সমগ্র <em>বাংলাদেশের</em> ভোটার তালিকা</h1>
 <p class="sub">চূড়ান্ত ভোটার তালিকা ২০২৫ — নাম, পিতা-মাতার নাম, ইউনিয়ন, ওয়ার্ড দিয়ে খুঁজুন (বাংলা বা Banglish)</p>
 <p class="mobile-line">চূড়ান্ত ভোটার তালিকা ২০২৫ • নাম বা যেকোনো তথ্য দিয়ে খুঁজুন</p>
-<div class="stats"><span>মোট ভোটার ৪৫,৫০,৪৫৭</span><span id="statDistricts"></span><span>১৭ উপজেলা</span><span>সব ইউনিয়ন ও ওয়ার্ড</span></div>
+<div class="stats"><span id="statDistricts"></span><span id="statAreas"></span><span>উপজেলা • ইউনিয়ন • ওয়ার্ড</span><span>নাম/পিতা-মাতা/NID সার্চ</span></div>
 </header>
 <main>
 <!-- APP VIEW -->
@@ -463,7 +463,7 @@ input::placeholder{opacity:1;color:#7d968b}
 <script>
 /* DISTRICTS তালিকা এখন districts.js ফাইলে আছে */
 const DIVISIONS=BD_DIVISIONS.filter(v=>DISTRICTS.some(d=>d.division===v)); // শুধু যে বিভাগে জেলার ডাটা যোগ আছে সেটাই দেখাবে
-{ const _n=DISTRICTS.length; const _b=String(_n).replace(/[0-9]/g,d=>'০১২৩৪৫৬৭৮৯'[d]); const _e=document.getElementById('statDistricts'); if(_e) _e.textContent=_b+' জেলা'; }
+{ const _n=DISTRICTS.length; const _b=String(_n).replace(/[0-9]/g,d=>'০১২৩৪৫৬৭৮৯'[d]); const _e=document.getElementById('statDistricts'); if(_e) _e.textContent=_b+' এলাকা/ডাটাসেট'; const _d=[...new Set(DISTRICTS.map(x=>x.district||x.bn))].length; const _e2=document.getElementById('statAreas'); if(_e2) _e2.textContent=String(_d).replace(/[0-9]/g,d=>'০১২৩৪৫৬৭৮৯'[d])+' জেলা'; }
 let curDivision=DISTRICTS[0].division;
 let curDistrict=DISTRICTS[0];
 let META=window.__meta;
