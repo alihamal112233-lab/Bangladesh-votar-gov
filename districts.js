@@ -62,4 +62,23 @@ const DISTRICTS=[
     sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/nalitabari-nakla/sample.js",
     unionExample: "নালিতাবাড়ী"
   }
+,
+  {
+    slug: "chattogram-city-2",
+    bn: "চট্টগ্রাম (বোয়ালখালী-পাঁচলাইশ-বায়জিদ)",
+    division: "চট্টগ্রাম",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/chattogram-city-2/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-/chattogram-city-2/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/chattogram-city-2/sample.js",
+    unionExample: "বোয়ালখালী"
+  },
+  {
+    slug: "sirajganj-raiganj-tarash",
+    bn: "সিরাজগঞ্জ (রায়গঞ্জ-তাড়াশ)",
+    division: "রাজশাহী",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/sirajganj-raiganj-tarash/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-/sirajganj-raiganj-tarash/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/sirajganj-raiganj-tarash/sample.js",
+    unionExample: "রায়গঞ্জ"
+  }
 ];
