@@ -193,4 +193,15 @@ const DISTRICTS=[
     sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/cumilla-adarsha-sadar/sample.js",
     unionExample: "কুমিল্লা সদর"
   }
+,
+  {
+    slug: "cumilla-burichang",
+    district: "কুমিল্লা",
+    bn: "কুমিল্লা (বুড়িচং-ব্রাহ্মণপাড়া)",
+    division: "চট্টগ্রাম",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/cumilla-burichang/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/cumilla-burichang/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/cumilla-burichang/sample.js",
+    unionExample: "বুড়িচং"
+  }
 ];
