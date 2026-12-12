@@ -81,4 +81,32 @@ const DISTRICTS=[
     sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/sirajganj-raiganj-tarash/sample.js",
     unionExample: "রায়গঞ্জ"
   }
+,
+  {
+    slug: "sirajganj-ullapara",
+    bn: "সিরাজগঞ্জ (উল্লাপাড়া)",
+    division: "রাজশাহী",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/sirajganj-ullapara/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-/sirajganj-ullapara/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/sirajganj-ullapara/sample.js",
+    unionExample: "উল্লাপাড়া"
+  },
+  {
+    slug: "sirajganj-shahjadpur",
+    bn: "সিরাজগঞ্জ (শাহজাদপুর)",
+    division: "রাজশাহী",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/sirajganj-shahjadpur/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-/sirajganj-shahjadpur/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/sirajganj-shahjadpur/sample.js",
+    unionExample: "শাহজাদপুর"
+  },
+  {
+    slug: "chattogram-patiya",
+    bn: "চট্টগ্রাম (পটিয়া)",
+    division: "চট্টগ্রাম",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/chattogram-patiya/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-/chattogram-patiya/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/chattogram-patiya/sample.js",
+    unionExample: "পটিয়া"
+  }
 ];
