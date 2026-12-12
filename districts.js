@@ -109,4 +109,25 @@ const DISTRICTS=[
     sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/chattogram-patiya/sample.js",
     unionExample: "পটিয়া"
   }
+,
+  {
+    slug: "gaibandha-saghata-fulchhari",
+    district: "গাইবান্ধা",
+    bn: "গাইবান্ধা (সাঘাটা-ফুলছড়ি)",
+    division: "রংপুর",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/gaibandha-saghata-fulchhari/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-/gaibandha-saghata-fulchhari/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/gaibandha-saghata-fulchhari/sample.js",
+    unionExample: "সাঘাটা"
+  },
+  {
+    slug: "lalmonirhat-sadar",
+    district: "লালমনিরহাট",
+    bn: "লালমনিরহাট (সদর)",
+    division: "রংপুর",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/lalmonirhat-sadar/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-/lalmonirhat-sadar/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/lalmonirhat-sadar/sample.js",
+    unionExample: "লালমনিরহাট"
+  }
 ];
