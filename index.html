@@ -568,7 +568,8 @@ async function runSearch(p){ page=p; const seq=++searchSeq;
   const union=unionSel.value, ward=wardSel.value, area=areaSel.value;
   const dob=vsDob($('f_dob').value), year=enDigits($('f_year').value).replace(/\D/g,'').slice(0,4), vno=enDigits($('f_vno').value).replace(/\D/g,'');
   if(!name&&!father&&!mother&&!union&&!ward&&!area&&!dob&&!year&&!vno&&!gender){ $('status').textContent='কিছু লিখুন বা ফিল্টার বেছে নিন — তাহলেই ফলাফল আসবে'; $('results').innerHTML=''; $('pager').style.display='none'; return; }
-  if(districtSel.value!==curDistrict.slug){ $('status').textContent='আগে বিভাগ ও জেলা নির্বাচন করুন, তারপর অনুসন্ধান করুন'; $('results').innerHTML=''; $('pager').style.display='none'; return; }
+  if(!divisionSel.value || !districtSel.value || !datasetSel.value){ $('status').textContent='আগে বিভাগ ও জেলা নির্বাচন করুন, তারপর অনুসন্ধান করুন'; $('results').innerHTML=''; $('pager').style.display='none'; return; }
+  if(curDistrict.slug !== datasetSel.value){ $('status').textContent='এলাকার ডাটা লোড হচ্ছে, একটু অপেক্ষা করুন...'; $('results').innerHTML=''; $('pager').style.display='none'; return; }
   $('status').textContent='খোঁজা হচ্ছে…';
   $('results').innerHTML=''; $('pager').style.display='none';
   const q={name, father, mother, unionKey:union, upa:upaSel.value, ward, area, gender, dob, year, vno};
