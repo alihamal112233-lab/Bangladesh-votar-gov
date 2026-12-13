@@ -935,11 +935,13 @@ async function switchDistrict(slug, save){
     siblings.forEach(sd=>{
       const st=__districtState[sd.slug]; if(!st) return;
       (st.meta.upazilas||[]).forEach(u=>{
-        const key=sd.slug+'||'+u.en; if(seen.has(key)) return; seen.add(key);
+        const key=sd.slug+'||'+u.en;
+        const bnKey=(u.bn||'').trim();
+        if(seen.has(key) || (bnKey && seen.has('bn:'+bnKey))) return;
+        seen.add(key); if(bnKey) seen.add('bn:'+bnKey);
         __upaSlugMap[key]={slug:sd.slug, upaEn:u.en};
         const o=document.createElement('option'); o.value=key;
-        const short=sd.bn.replace(dn,'').replace(/^[\s()\-–]+|[\s()\-–]+$/g,'').trim();
-        o.textContent = short ? (u.bn+' — '+short) : u.bn;
+        o.textContent = u.bn;
         upaSel.appendChild(o); totalUpa++;
       });
     });
@@ -979,11 +981,12 @@ async function selectDistrictName(dn, save){
   states.forEach(({d,st})=>{
     (st.meta.upazilas||[]).forEach(u=>{
       const key=d.slug+'||'+u.en;
-      if(seen.has(key)) return; seen.add(key);
+      const bnKey=(u.bn||'').trim();
+      if(seen.has(key) || (bnKey && seen.has('bn:'+bnKey))) return;
+      seen.add(key); if(bnKey) seen.add('bn:'+bnKey);
       __upaSlugMap[key]={slug:d.slug, upaEn:u.en};
       const o=document.createElement('option'); o.value=key;
-      // একাধিক ডাটাসেট হলে কোন এলাকার উপজেলা বোঝাতে bn দেখাই
-      o.textContent = (list.length>1 && d.bn!==dn) ? (u.bn+' — '+d.bn.replace(dn,'').replace(/^[\s()\-–]+|[\s()\-–]+$/g,'').trim() || u.bn) : u.bn;
+      o.textContent = u.bn;
       o.dataset.slug=d.slug; o.dataset.upa=u.en; o.dataset.bn=u.bn;
       upaSel.appendChild(o); totalUpa++;
     });
