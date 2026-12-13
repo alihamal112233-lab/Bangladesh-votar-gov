@@ -69,7 +69,10 @@ function fieldScore(q,row,fidx){ const bnCol={13:3,14:5,15:6}[fidx]; const lk=ro
   if(isBn(q)){ const qb=normalizeBn(q); const bn=normalizeBn(row[bnCol]);
     if(bn.includes(qb)) return 100;
     if(qb.split(' ').every(t=>bn.includes(t))) return 85;
-    return 0; }
+    // ধ্বনিগত মিল: আলি / আলী / আলিম … লিপ্যন্তর করে মেলানো
+    const qb2=looseKey(transliterate(qb)).split(' ').filter(Boolean); if(!qb2.length) return 0;
+    let t2=0; for(const qt of qb2){ const sc=tokenMatchFuzzy(qt,toks); if(sc===0) return 0; t2+=sc; }
+    return Math.round(t2/qb2.length*0.9); }
   const qts=looseKey(q).split(' ').filter(Boolean); if(!qts.length) return 0;
   let tot=0; for(const qt of qts){ const sc=tokenMatchFuzzy(qt,toks); if(sc===0) return 0; tot+=sc; }
   return tot/qts.length; }

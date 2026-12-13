@@ -673,6 +673,8 @@ function addrText(rec){ const r=rec.r,a=rec.a||{};
     .filter(s=>!/^ওয়ার্ড\s*(নং)?\s*[-–]?\s*[০-৯0-9]+$/.test(s))
     .filter(s=>{ if(seen.has(s)) return false; seen.add(s); return true; }).join(', '); }
 /* ===== Unlock core: প্রতি কার্ড ৳৫ — আনলক ছাড়া ID / জন্ম তারিখ / ঠিকানা আড়াল ===== */
+const FAM_BASE=100000;
+function recAt(i){ i=Number(i); return i>=FAM_BASE ? ((window.__fam&&window.__fam.recs)||[])[i-FAM_BASE] : lastResults[i]; }
 const UNLOCK_PRICE=5, UNLOCK_KEY='vs_unlocked_v1';
 const LK_ID='১২৩৪৫৬৭৮৯০১২৩', LK_DOB='০১/০১/১৯৯০', LK_AGE='(৩০ বছর)', LK_ADDR='গ্রাম-নমুনা, ডাকঘর-নমুনা, উপজেলা-নমুনা, জেলা-নমুনা';
 let _unl=null;
@@ -682,13 +684,14 @@ function isUnlockedNo(no){ return unlSet().has(String(no)); }
 function isUnlocked(rec){ return !!(rec&&rec.r&&isUnlockedNo(rec.r[4])); }
 function bnMoney(n){ return '৳'+String(n).replace(/[0-9]/g,d=>'০১২৩৪৫৬৭৮৯'[d]); }
 function closeUnl(){ const o=document.getElementById('unlModal'); if(o) o.classList.remove('on'); }
-function askUnlock(no,name){
+function askUnlock(no,name,direct){
   let o=document.getElementById('unlModal');
   if(!o){ o=document.createElement('div'); o.id='unlModal';
     o.addEventListener('click',ev=>{ if(ev.target===o) closeUnl(); });
     document.body.appendChild(o); }
   if(isUnlockedNo(no)){ afterUnlock(no); return; }
   const W=window.VSWallet, bal=W?W.balance():0, enough=bal>=UNLOCK_PRICE;
+  if(direct&&enough){ doUnlock(no); return; }
   o.innerHTML='';
   const box=document.createElement('div'); box.className='unl-box';
   const mk=(tag,cls,txt)=>{ const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; };
@@ -719,26 +722,28 @@ function doUnlock(no){
   afterUnlock(no);
 }
 function afterUnlock(no){
-  document.querySelectorAll('#results .pc').forEach(el=>{ const gi=Number(String(el.id||'').replace('res-','')); const rec=lastResults[gi]; if(rec&&String(rec.r[4])===String(no)) refreshCard(gi); });
+  document.querySelectorAll('#results .pc, #famPop .pc').forEach(el=>{ const gi=Number(String(el.id||'').replace('res-','')); const rec=recAt(gi); if(rec&&String(rec.r[4])===String(no)) refreshCard(gi); });
   if(window.__famRedraw) window.__famRedraw();
 }
-async function refreshCard(gi){ const rec=lastResults[gi]; if(!rec||!document.getElementById('res-'+gi)) return;
+async function refreshCard(gi){ const rec=recAt(gi); if(!rec||!document.getElementById('res-'+gi)) return;
   if(!rec._det){ try{ await searcher.loadDetail(rec); }catch(e){} }
-  const cur=document.getElementById('res-'+gi); if(!cur||lastResults[gi]!==rec) return;
+  const cur=document.getElementById('res-'+gi); if(!cur||recAt(gi)!==rec) return;
   cur.outerHTML=cardHTML(rec,gi); fillCard(gi,rec); }
-function unlockGi(gi){ const rec=lastResults[Number(gi)]; if(rec) askUnlock(rec.r[4],rec.r[3]); }
+function unlockGi(gi){ const rec=recAt(gi); if(rec) askUnlock(rec.r[4],rec.r[3],true); }
 function unlockRec(btn){ unlockGi(btn.dataset.i); }
 function fieldList(rec){ const r=rec.r,a=rec.a||{}; const upa=(META.upazilas.find(u=>u.en===a.upa)||{}).bn||'';
   return [ // [লেবেল, মান, সংবেদনশীল?, data-f]
     ['ক্রমিক (id)',r[2],0],['এলাকা কোড',r[0],0],['লিঙ্গ',genderBn(r[1]),0],['ওয়ার্ড',wardOf(rec),0],
     ['ডাকঘর',poName(a),0],['পোস্টকোড',postcodeOf(a),0],['নাম',r[3],0],['ভোটার নম্বর',r[4],1],
     ['পিতার নাম',r[5],0],['মাতার নাম',r[6],0],['পেশা',r[7],0,'pesha2'],['জন্ম তারিখ',r[8],1],
-    ['ঠিকানা',addrText(rec),1,'addr2'],['জেলা',curDistrict.district||curDistrict.bn,0],['উপজেলা',upa,0],
+    ['ঠিকানা',rec.r[11]||addrText(rec),1,'addr2'],['জেলা',curDistrict.district||curDistrict.bn,0],['উপজেলা',upa,0],
     ['ইউনিয়ন',a.union_bn||rec.u||'',0],['গ্রাম / ভোটার এলাকা',a.village||a.name||'',0] ]; }
+async function fullInfoOpen(d){ if(!d.open) return; const el=d.closest('.pc'); if(!el) return; const gi=Number(String(el.id||'').replace('res-','')); const rec=recAt(gi); if(!rec) return;
+  if(!rec._det){ try{ await searcher.loadDetail(rec); }catch(e){} } fillCard(gi,rec); }
 function fullInfoHTML(rec,ul){
   const h=fieldList(rec).map(f=>{ const sens=f[2]&&!ul; const v=sens?'████████':(f[1]==null||f[1]===''?'—':bnNum(f[1]));
     return '<div class="fi"><small>'+f[0]+'</small><b'+(f[3]?' data-f="'+f[3]+'"':'')+(sens?' class="lk"':'')+'>'+v+'</b></div>'; }).join('');
-  return '<details class="pc-more"><summary>📑 সম্পূর্ণ তথ্য দেখুন</summary><div class="fi-g">'+h+'</div></details>'; }
+  return '<details class="pc-more" ontoggle="fullInfoOpen(this)"><summary>📑 সম্পূর্ণ তথ্য দেখুন</summary><div class="fi-g">'+h+'</div></details>'; }
 function cardHTML(rec,gi){ const r=rec.r,a=rec.a||{}; const ul=isUnlocked(rec); const pc=postcodeOf(a), wd=wardOf(rec);
   const upa=(META.upazilas.find(u=>u.en===a.upa)||{}).bn||'';
   const gc=r[1]==='Male'?'g-m':r[1]==='Female'?'g-f':'g-h';
@@ -781,38 +786,30 @@ function openFamPop(title){ let o=document.getElementById('famPop');
     document.head.appendChild(st); document.body.appendChild(o); }
   o.querySelector('.fp-title').textContent=title; const b=o.querySelector('.fp-body'); b.innerHTML=''; o.classList.add('on'); return b; }
 function famLine(cls,txt){ const d=document.createElement('div'); d.className=cls; d.textContent=txt; return d; }
-function famRow(txt){ const d=document.createElement('div'); d.className='fp-row'; d.textContent=txt; return d; }
-function drawFam(body){ const F=window.__fam; if(!F) return;
-  F.list.forEach(m=>{ const x=m.r; const me=(x[4]===F.meNo); const ul=isUnlockedNo(x[4]);
-    const item=document.createElement('div'); item.className='fp-item'+(me?' me':'');
-    item.appendChild(famLine('fp-nm', x[3]+(me?'  (এই ভোটার)':'')));
-    item.appendChild(famRow('পিতা: '+(x[5]||'—')+'   •   মাতা: '+(x[6]||'—')));
-    const dob=document.createElement('div'); dob.className='fp-row'; dob.appendChild(document.createTextNode('জন্ম: '));
-    const dv=document.createElement('span'); dv.textContent=ul?(x[8]||'—'):LK_DOB; if(!ul) dv.className='lk'; dob.appendChild(dv);
-    dob.appendChild(document.createTextNode('   •   '+genderBn(x[1]))); item.appendChild(dob);
-    const idb=document.createElement('span'); idb.className='fp-id'; idb.setAttribute('role','button');
-    if(ul){ idb.dataset.id=x[4]; idb.textContent='ID: '+bnNum(x[4])+' 📋'; idb.onclick=()=>copyId(idb); item.appendChild(idb); }
-    else{ idb.classList.add('lkd'); idb.appendChild(document.createTextNode('ID: ')); const iv=document.createElement('span'); iv.className='lk'; iv.textContent=LK_ID; idb.appendChild(iv); idb.appendChild(document.createTextNode(' 🔒'));
-      idb.onclick=()=>askUnlock(x[4],x[3]); item.appendChild(idb);
-      const ub=document.createElement('button'); ub.type='button'; ub.className='fp-ub'; ub.textContent='🔓 Unlock '+bnMoney(UNLOCK_PRICE); ub.onclick=()=>askUnlock(x[4],x[3]); item.appendChild(ub); }
-    body.appendChild(item); });
-  if(F.capped) body.appendChild(famLine('fp-msg','প্রায় '+bnNum(F.capped)+' জন মিলেছে, প্রথম '+bnNum(F.list.length)+' জন দেখানো হচ্ছে।')); }
-window.__famRedraw=function(){ const o=document.getElementById('famPop'); if(!o||!o.classList.contains('on')||!window.__fam) return;
-  const b=o.querySelector('.fp-body'), y=b.scrollTop; b.innerHTML=''; drawFam(b); b.scrollTop=y; };
-async function familyRec(btn){ const rec=lastResults[Number(btn.dataset.i)]; if(!rec) return; const r=rec.r;
+function famNorm(x){ return String(x||'').replace(/\s+/g,' ').trim(); }
+function famTag(g){ return g==='Male'?'<span class="fam-tag b">👦 ছেলে</span>':g==='Female'?'<span class="fam-tag g">👧 মেয়ে</span>':'<span class="fam-tag">🧑 অন্যান্য</span>'; }
+function drawFam(body){ const F=window.__fam; if(!F) return; const y=body.scrollTop; body.innerHTML='';
+  F.recs.forEach((m,k)=>{ const me=String(m.r[4])===String(F.me.r[4]); const w=document.createElement('div'); w.className='fam-item';
+    w.innerHTML=famTag(m.r[1])+(me?'<span class="fam-tag me">এই ভোটার</span>':'')+cardHTML(m,FAM_BASE+k); body.appendChild(w); });
+  body.scrollTop=y;
+  F.recs.forEach((m,k)=>{ Promise.resolve(searcher.loadDetail(m)).then(()=>fillCard(FAM_BASE+k,m)).catch(()=>{}); }); }
+window.__famRedraw=function(){ const o=document.getElementById('famPop'); if(!o||!o.classList.contains('on')||!window.__fam) return; drawFam(o.querySelector('.fp-body')); };
+async function familyRec(btn){ const rec=recAt(btn.dataset.i); if(!rec) return; const r=rec.r, a=rec.a||{};
   const body=openFamPop('পরিবার: '+(r[5]||'—')+' / '+(r[6]||'—'));
+  if(!famNorm(r[5])||!famNorm(r[6])){ body.appendChild(famLine('fp-msg','পিতা/মাতার নাম না থাকায় পরিবার খোঁজা যায়নি।')); return; }
   body.appendChild(famLine('fp-msg','খোঁজা হচ্ছে…'));
   try{
-    const q={name:'',father:r[5]||'',mother:r[6]||'',unionKey:'',upa:'',ward:'',area:'',gender:'',dob:'',year:'',vno:''};
+    const q={name:'',father:r[5],mother:r[6],unionKey:a.union_key||'',upa:'',ward:a.ward||'',area:'',gender:'',dob:'',year:'',vno:''};
     const res=await searcher.search(q);
-    body.innerHTML='';
-    const list=(res&&res.results)||[];
-    if(!list.length){ body.appendChild(famLine('fp-msg','এই পরিবারের আর কারও তথ্য পাওয়া যায়নি।')); return; }
-    window.__fam={list:list,capped:res.capped,meNo:r[4]};
-    drawFam(body);
+    let list=((res&&res.results)||[]).filter(m=>famNorm(m.r[5])===famNorm(r[5])&&famNorm(m.r[6])===famNorm(r[6])); // পিতা ও মাতা হুবহু মিলতে হবে
+    const mine=wardOf(rec); list=list.filter(m=>{ const w=wardOf(m); return !(w&&mine)||w===mine; });                    // একই ওয়ার্ড
+    if(!list.some(m=>String(m.r[4])===String(r[4]))) list.push(rec);
+    list.forEach(m=>{ m.u=m.a?m.a.union_key:''; });
+    list.sort((x,y)=>(Number(x.r[9])||9999)-(Number(y.r[9])||9999));
+    body.innerHTML=''; window.__fam={recs:list,me:rec}; drawFam(body);
   }catch(err){ console.error(err); body.innerHTML=''; body.appendChild(famLine('fp-msg','❌ পরিবারের তথ্য আনা যায়নি।')); }
 }
-async function downloadRec(btn){ const gi=Number(btn.dataset.i); const rec=lastResults[gi]; if(!rec) return; if(!isUnlocked(rec)){ askUnlock(rec.r[4],rec.r[3]); return; }
+async function downloadRec(btn){ const gi=Number(btn.dataset.i); const rec=recAt(gi); if(!rec) return; if(!isUnlocked(rec)){ askUnlock(rec.r[4],rec.r[3]); return; }
   if(!rec._det){ try{ await searcher.loadDetail(rec); }catch(e){} fillCard(gi,rec); }
   const el=document.getElementById('res-'+gi); const r=rec.r;
   if(!el || typeof html2canvas==='undefined'){ toast('❌ কার্ড ডাউনলোড করা যায়নি, ইন্টারনেট চেক করুন'); return; }
@@ -826,18 +823,18 @@ async function downloadRec(btn){ const gi=Number(btn.dataset.i); const rec=lastR
   }catch(err){ el.classList.remove('capturing'); console.error(err); toast('❌ কার্ড ডাউনলোড ব্যর্থ'); }
   btn.textContent=old;
 }
-async function shareRec(btn){ const gi=Number(btn.dataset.i); const rec=lastResults[gi]; if(!rec) return; if(!isUnlocked(rec)){ askUnlock(rec.r[4],rec.r[3]); return; }
+async function shareRec(btn){ const gi=Number(btn.dataset.i); const rec=recAt(gi); if(!rec) return; if(!isUnlocked(rec)){ askUnlock(rec.r[4],rec.r[3]); return; }
   if(!rec._det){ try{ await searcher.loadDetail(rec); }catch(e){} fillCard(gi,rec); }
   const r=rec.r;
   const txt='নাম: '+r[3]+'\nপিতা: '+r[5]+'\nমাতা: '+r[6]+'\nজন্ম তারিখ: '+r[8]+'\nভোটার নম্বর: '+r[4]+'\nঠিকানা: '+addrText(rec);
   if(navigator.share){ try{ await navigator.share({title:r[3],text:txt}); return; }catch(e){} }
   try{ await navigator.clipboard.writeText(txt); const o=btn.textContent; btn.textContent='কপি হয়েছে'; setTimeout(()=>btn.textContent=o,1500); }catch(e){}
 }
-function fillCard(gi,rec){ if(lastResults[gi]!==rec) return; const el=document.getElementById('res-'+gi); if(!el) return;
+function fillCard(gi,rec){ if(recAt(gi)!==rec) return; const el=document.getElementById('res-'+gi); if(!el) return;
   const pe=el.querySelector('[data-f="pesha"]'); if(pe) pe.textContent=rec.r[7]||'—';
   const ad=el.querySelector('[data-f="addr"]'); if(ad && isUnlocked(rec)) ad.textContent=addrText(rec)||'—';
   const p2=el.querySelector('[data-f="pesha2"]'); if(p2) p2.textContent=rec.r[7]||'—';
-  const a2=el.querySelector('[data-f="addr2"]'); if(a2 && isUnlocked(rec)) a2.textContent=addrText(rec)||'—'; }
+  const a2=el.querySelector('[data-f="addr2"]'); if(a2 && isUnlocked(rec)) a2.textContent=(rec.r[11]||addrText(rec)||'—'); }
 async function hydrate(slice,offset){ const queue=[]; slice.forEach((rec,i)=>{ if(!rec._det) queue.push([rec,offset+i]); });
   let k=0;
   const worker=async()=>{ while(k<queue.length){ const [rec,gi]=queue[k++];
@@ -854,7 +851,7 @@ function renderPage(p){ page=p; const per=50; const total=lastResults.length;
   hydrate(slice,(p-1)*per);
   window.scrollTo({top:$('status').offsetTop-10,behavior:'smooth'});
 }
-async function copyRec(btn){ const rec=lastResults[Number(btn.dataset.i)]; if(rec && !isUnlocked(rec)){ askUnlock(rec.r[4],rec.r[3]); return; } if(rec && !rec._det) await searcher.loadDetail(rec); const r=rec.r,a=rec.a||{};
+async function copyRec(btn){ const rec=recAt(btn.dataset.i); if(rec && !isUnlocked(rec)){ askUnlock(rec.r[4],rec.r[3]); return; } if(rec && !rec._det) await searcher.loadDetail(rec); const r=rec.r,a=rec.a||{};
   const txt=fieldList(rec).map(f=>f[0]+': '+(f[1]==null?'':f[1])).concat(['বয়স: '+r[10]]).join('\n');
   navigator.clipboard.writeText(txt).then(()=>{ const old=btn.textContent; btn.textContent='কপি হয়েছে'; setTimeout(()=>btn.textContent=old,1500); });
 }
@@ -1342,8 +1339,9 @@ function toV(rec){ if(rec._v) return rec._v; const r=rec.r;
   Object.defineProperty(v,'address',{get(){ return addrText(rec)||''; }});
   Object.defineProperty(v,'ward_no',{get(){ const w=wardOf(rec); return w?bnNum(w):''; }});
   rec._v=v; return v; }
-function slipRec(btn){ const gi=Number(btn.dataset.i); const rec=lastResults[gi]; if(!rec) return;
+function slipRec(btn){ const gi=Number(btn.dataset.i); const rec=recAt(gi); if(!rec) return;
   if(!isUnlocked(rec)){ askUnlock(rec.r[4],rec.r[3]); return; }
+  if(gi>=FAM_BASE){ VIEW=[toV(rec)]; openSlip(0); return; }
   const all=lastResults.map(toV); VIEW=all.filter(v=>isUnlocked(v._rec)); openSlip(VIEW.indexOf(all[gi])); }
 </script>
 <style id="premium-card-patch">
@@ -1401,6 +1399,37 @@ function slipRec(btn){ const gi=Number(btn.dataset.i); const rec=lastResults[gi]
 .hp-top{border-radius:18px;padding:14px;color:#fff;background:linear-gradient(135deg,#0ea5e9,#6366f1 60%,#a855f7)}
 .hp-top b{display:block;font-size:17px}.hp-top small{opacity:.9;font-size:13px}
 .vsm-it:focus-visible{outline:2px solid #6366f1}
+#vsMenu{width:214px;padding:8px;border-radius:18px}
+#vsMenu .vsm-bal{padding:8px 12px;margin:0 0 6px;border-radius:12px;background:linear-gradient(135deg,#0b5563,#12996f);color:#fff}
+#vsMenu .vsm-bal small{font-size:11px}#vsMenu .vsm-bal b{font-size:16px}
+#vsMenu .vsm-it{font-size:12.5px;font-weight:600;padding:7px 10px;margin-top:5px;border-radius:11px;box-shadow:none;border:1px solid #e5e9f2;letter-spacing:.1px}
+#vsMenu .vsm-it i{width:24px;height:24px;border-radius:8px;font-size:12px;background:#eaf6f1}
+#vsMenu .vsm-pay{margin-top:0;background:linear-gradient(135deg,#0b5563,#12996f)!important;color:#fff!important;border-color:transparent!important}
+#vsMenu .vsm-pay i{background:rgba(255,255,255,.22)}
+.vss-head b{font-size:14.5px}.vss-head{padding:11px 14px}.vss-body{padding:14px}
+.bl{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;border-radius:10px;background:#f3f8f6;border:1px solid #d7e9e0;box-shadow:inset 0 2px 0 #12996f;font-size:12px;color:#3c5a4f}
+.bl b{font-size:14px;color:#0b5563}
+.wt{display:flex;gap:4px;margin:10px 0 12px;background:#f1f5f9;border-radius:11px;padding:3px}
+.wt button{flex:1;border:0;background:transparent;font:600 12px inherit;font-family:inherit;padding:7px;border-radius:8px;color:#64748b;cursor:pointer}
+.wt button.on{background:#fff;color:#0b5563;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.pn{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #d7e9e0;border-radius:12px;background:#f3f8f6;text-decoration:none;color:#0b5563;font-weight:700;font-size:13.5px}
+.pn em{font-style:normal;font-size:11px;color:#fff;background:#25d366;padding:3px 9px;border-radius:99px;font-weight:600}
+.pm2{display:flex;gap:8px;margin-top:10px}
+.pm2 button{flex:1;padding:9px;border-radius:11px;border:1.5px solid #e2e8f0;background:#fff;font:700 12.5px inherit;font-family:inherit;cursor:pointer;color:#475569}
+.pm2 button[data-m=bkash].on{border-color:#e2136e;color:#e2136e;background:#fff0f6}
+.pm2 button[data-m=nagad].on{border-color:#f6921e;color:#c26a00;background:#fff7ed}
+.vw-id.sm{margin-top:10px;padding:6px 10px}.vw-id.sm code{font-size:12.5px}.vw-id button{font-size:11.5px;padding:6px 12px}
+.pay-in{font-size:13.5px!important;padding:10px 12px!important;margin-top:10px}
+.pay-send,.vw-go{font-size:12.5px!important;padding:11px!important;border-radius:12px!important}
+.pay-ct{font-size:12px!important;gap:12px!important}
+.vw-note{font-size:12px}.vw-lbl{font-size:12px}
+.ad-b{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-top:8px;border-radius:12px;border:1px solid #e2e8f0;text-decoration:none;color:#1e293b;font-size:13px;background:#fff}
+.ad-b i{font-style:normal;font-size:16px}.ad-b b{display:block;font-size:13px}.ad-b small{display:block;color:#64748b;font-size:11.5px}
+.fam-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;margin:8px 4px 4px 0;background:#eef2f7;color:#475569}
+.fam-tag.b{background:#e0f2fe;color:#0369a1}.fam-tag.g{background:#fce7f3;color:#be185d}.fam-tag.me{background:#fef3c7;color:#92400e}
+.fam-item .pc{margin-top:0}
+.pc-btns .pb{font-size:10px!important}
+.unl-btn{font-size:13.5px!important;padding:11px!important}
 .pm{display:flex;align-items:center;gap:10px;width:100%;padding:13px 14px;margin-top:8px;border-radius:14px;border:2px solid #e2e8f0;background:#fff;box-shadow:0 3px 0 #cbd5e1;font:700 16px inherit;font-family:inherit;cursor:pointer;text-align:left;color:#1e293b}
 .pm.on{border-color:#e11d6a;color:#e11d6a}
 .pm span{flex:1}
@@ -1445,11 +1474,11 @@ function slipRec(btn){ const gi=Number(btn.dataset.i); const rec=lastResults[gi]
 
 <button id="vsMenuBtn" type="button" aria-label="মেনু" aria-haspopup="true" aria-expanded="false"><span></span><span></span><span></span></button>
 <div id="vsMenu" role="menu" aria-hidden="true">
-  <button class="vsm-it vsm-pay" type="button" role="menuitem" data-act="pay"><i>💳</i><span><b>Add Money</b><small>bKash • Nagad • QR</small></span></button>
   <button class="vsm-bal" type="button" data-act="wallet"><small>My Balance</small><b id="vsmBal">৳ ০</b></button>
-  <button class="vsm-it" type="button" role="menuitem" data-act="wallet"><i>💰</i><span>Wallet</span></button>
+  <button class="vsm-it vsm-pay" type="button" role="menuitem" data-act="wallet"><i>💳</i><span>Wallet</span></button>
   <button class="vsm-it" type="button" role="menuitem" data-act="history"><i>🧾</i><span>History</span></button>
   <button class="vsm-it" type="button" role="menuitem" data-act="help"><i>❓</i><span>Help</span></button>
+  <button class="vsm-it" type="button" role="menuitem" data-act="admin"><i>🛡️</i><span>Admin</span></button>
 </div>
 <div id="vsSheet" role="dialog" aria-modal="true" aria-labelledby="vssTitle"><div class="vss-box"><div class="vss-head"><b id="vssTitle"></b><button id="vssX" type="button" aria-label="বন্ধ করুন">✕</button></div><div class="vss-body" id="vssBody"></div></div></div>
 
@@ -1515,57 +1544,62 @@ function slipRec(btn){ const gi=Number(btn.dataset.i); const rec=lastResults[gi]
   /* শিট (পপআপ) */
   function openSheet(view){
     var b=$('vssBody'); b.innerHTML='';
-    if(view==='pay') viewPay(b); else if(view==='wallet') viewWallet(b); else if(view==='history') viewHistory(b); else viewHelp(b);
+    if(view==='pay') viewWallet(b,'add'); else if(view==='wallet') viewWallet(b); else if(view==='admin') viewAdmin(b); else if(view==='history') viewHistory(b); else viewHelp(b);
     sheet.classList.add('on');
   }
   $('vssX').addEventListener('click',function(){ sheet.classList.remove('on'); });
   sheet.addEventListener('click',function(e){ if(e.target===sheet) sheet.classList.remove('on'); });
 
-  function viewPay(b){
-    $('vssTitle').textContent='💳 টাকা যোগ করুন';
-    var NO='+8801873511967', M={bkash:['বিকাশ (bKash)','#e2136e','বিকাশ অ্যাপ থেকে এই নম্বরে Send Money করুন'],nagad:['নগদ (Nagad)','#f6921e','নগদ অ্যাপ থেকে এই নম্বরে Send Money করুন'],qr:['বাংলা কিউআর (Bangla QR)','#111827','বাংলা QR স্ক্যান করে টাকা পাঠিয়ে কনফার্ম করুন']};
-    var sel='bkash', amt=50;
-    b.innerHTML='<div class="vw-card"><small>বর্তমান ব্যালেন্স</small><b id="vwBal"></b></div>'
-      +'<div class="stp"><h4><i>১</i>কত টাকা যোগ করবেন?</h4><div class="pay-chips" id="pyA"></div></div>'
-      +'<div class="stp"><h4><i>২</i>পেমেন্ট করার মাধ্যম বেছে নিন</h4><div id="pyM"></div>'
-      +'<div class="pay-no">📲 <span>'+NO+'</span><button type="button" id="pyC">কপি</button></div><p class="vw-note" id="pyH"></p></div>'
-      +'<div class="stp"><h4><i>৩</i>টাকা পাঠিয়ে তথ্য দিন</h4>'
-      +'<div class="vw-lbl" style="margin-top:8px">🆔 আপনার Device ID</div><div class="vw-id"><code id="pyD"></code><button type="button" id="pyDC">কপি</button></div>'
-      +'<input class="pay-in" id="pyT" placeholder="ট্রানজেকশন নম্বর (TrxID) দিন" autocomplete="off" autocapitalize="characters"></div>'
+  var NO='+8801873511967', WA='8801873511967';
+  function waLink(t,n){ return 'https://wa.me/'+(n||WA)+(t?'?text='+encodeURIComponent(t):''); }
+  function viewWallet(b,tab){
+    $('vssTitle').textContent='💰 Wallet';
+    b.innerHTML='<div class="bl"><span>বর্তমান ব্যালেন্স</span><b id="vwBal"></b></div><div class="wt"><button type="button" data-t="add">টাকা যোগ করুন</button><button type="button" data-t="code">রিচার্জ কোড</button></div><div id="wtPane"></div>';
+    var pane=$('wtPane'), tabs=b.querySelectorAll('.wt button');
+    function show(t){ tabs.forEach(function(x){ x.classList.toggle('on',x.dataset.t===t); }); pane.innerHTML=''; if(t==='code') paneCode(pane); else paneAdd(pane); refreshBal(); }
+    tabs.forEach(function(x){ x.onclick=function(){ show(x.dataset.t); }; });
+    show(tab||'add');
+  }
+  function paneAdd(p){
+    var sel='bkash', N={bkash:'বিকাশ',nagad:'নগদ'};
+    p.innerHTML='<a class="pn" id="pyWa" target="_blank" rel="noopener"><span>📲 '+NO+'</span><em>WhatsApp ➜</em></a>'
+      +'<div class="pm2"><button type="button" data-m="bkash">বিকাশ</button><button type="button" data-m="nagad">নগদ</button></div>'
+      +'<p class="vw-note" id="pyH"></p>'
+      +'<div class="vw-id sm"><span>🆔</span><code id="pyD"></code><button type="button" id="pyDC">কপি</button></div>'
+      +'<input class="pay-in" id="pyT" placeholder="ট্রানজেকশন নম্বর (TrxID)" autocomplete="off" autocapitalize="characters">'
       +'<div class="vw-msg" id="pyMsg" role="status"></div>'
-      +'<button class="pay-send" type="button" id="pyS">📤 পেমেন্ট রিকোয়েস্ট পাঠান (এডমিন অনুমোদন)</button>'
-      +'<div class="pay-ct"><a href="https://t.me/forhadkhandakar" target="_blank" rel="noopener">✈️ @forhadkhandakar</a><a href="tel:+966551528982">📱 +966 55 152 8982</a></div>'
-      +'<p class="vw-note" style="text-align:center">এডমিন অনুমোদন করলে একটি রিচার্জ কোড পাবেন — মেনু → <b>Wallet</b> এ বসান।</p>';
-    refreshBal(); $('pyD').textContent=devId();
-    function drawA(){ var h=$('pyA'); h.innerHTML=''; [20,50,100,200,500].forEach(function(v){ var x=document.createElement('button'); x.type='button'; x.textContent=money(v); if(v===amt) x.className='on'; x.onclick=function(){ amt=v; drawA(); }; h.appendChild(x); }); }
-    function drawM(){ var h=$('pyM'); h.innerHTML=''; Object.keys(M).forEach(function(k){ var x=document.createElement('button'); x.type='button'; x.className='pm'+(k===sel?' on':''); var d=document.createElement('i'); d.className='pd'; d.style.background=M[k][1]; x.appendChild(d); var t=document.createElement('span'); t.textContent=M[k][0]; x.appendChild(t); x.appendChild(document.createTextNode('➜')); x.onclick=function(){ sel=k; drawM(); }; h.appendChild(x); }); $('pyH').textContent=M[sel][2]; }
-    drawA(); drawM();
-    $('pyC').onclick=function(){ copy(NO,'📋 নম্বর কপি হয়েছে'); };
+      +'<button class="pay-send" type="button" id="pyS">📤 পেমেন্ট রিকোয়েস্ট পাঠান (WhatsApp)</button>'
+      +'<div class="pay-ct"><a href="'+waLink('')+'" target="_blank" rel="noopener">💬 WhatsApp</a><a href="https://t.me/forhadkhandakar" target="_blank" rel="noopener">✈️ Telegram</a><a href="tel:+966551528982">📞 Call</a></div>';
+    $('pyD').textContent=devId();
+    $('pyWa').href=waLink('আসসালামু আলাইকুম, ওয়ালেটে টাকা যোগ করতে চাই।\nDevice ID: '+devId());
+    function draw(){ p.querySelectorAll('.pm2 button').forEach(function(x){ x.classList.toggle('on',x.dataset.m===sel); }); $('pyH').textContent=N[sel]+' অ্যাপ থেকে এই নম্বরে Send Money করুন'; }
+    p.querySelectorAll('.pm2 button').forEach(function(x){ x.onclick=function(){ sel=x.dataset.m; draw(); copy(NO,'📋 '+N[sel]+' নম্বর কপি হয়েছে'); }; });
+    draw();
     $('pyDC').onclick=function(){ copy(devId(),'📋 Device ID কপি হয়েছে'); };
     $('pyS').onclick=function(){
       var trx=$('pyT').value.trim().toUpperCase(), m=$('pyMsg');
       if(trx.length<6){ m.className='vw-msg err'; m.textContent='সঠিক TrxID দিন'; return; }
-      var txt='💳 পেমেন্ট রিকোয়েস্ট\nমাধ্যম: '+M[sel][0]+'\nপরিমাণ: ৳'+amt+'\nTrxID: '+trx+'\nDevice ID: '+devId();
-      copy(txt,'📋 মেসেজ কপি হয়েছে');
-      m.className='vw-msg ok'; m.textContent='Telegram খুলছে — মেসেজটি এডমিনকে পাঠিয়ে দিন';
-      window.open('https://t.me/forhadkhandakar?text='+encodeURIComponent(txt),'_blank');
+      var txt='💳 পেমেন্ট রিকোয়েস্ট\nমাধ্যম: '+N[sel]+'\nTrxID: '+trx+'\nDevice ID: '+devId();
+      copy(txt,'📋 মেসেজ কপি হয়েছে'); m.className='vw-msg ok'; m.textContent='WhatsApp খুলছে — মেসেজটি পাঠিয়ে দিন';
+      window.open(waLink(txt),'_blank');
     };
   }
-  function viewWallet(b){
-    $('vssTitle').textContent='💰 ওয়ালেট';
-    b.innerHTML='<div class="vw-card"><small>বর্তমান ব্যালেন্স</small><b id="vwBal"></b></div>'
-      +'<div class="vw-lbl">আপনার Device ID</div><div class="vw-id"><code id="vwId"></code><button type="button" id="vwCopy">কপি</button></div>'
-      +'<p class="vw-note">রিচার্জ করতে এই Device ID এডমিনকে পাঠান। এডমিন আপনাকে একটি রিচার্জ কোড দেবে।</p>'
-      +'<div class="vw-lbl">রিচার্জ কোড</div><textarea id="vwCode" rows="3" placeholder="এখানে কোড পেস্ট করুন (VSC1.…)" autocomplete="off" spellcheck="false"></textarea>'
-      +'<button class="vw-go" type="button" id="vwGo">✅ টাকা যোগ করুন</button><div class="vw-msg" id="vwMsg" role="status"></div>';
-    $('vwId').textContent=devId(); refreshBal();
-    $('vwCopy').onclick=function(){ copy(devId(),'📋 Device ID কপি হয়েছে'); };
+  function paneCode(p){
+    p.innerHTML='<div class="vw-lbl" style="margin-top:2px">রিচার্জ কোড</div><textarea id="vwCode" rows="3" placeholder="এডমিনের দেওয়া কোড এখানে পেস্ট করুন (VSC1.…)" autocomplete="off" spellcheck="false"></textarea>'
+      +'<button class="vw-go" type="button" id="vwGo">✅ কোড দিয়ে টাকা যোগ করুন</button><div class="vw-msg" id="vwMsg" role="status"></div>';
     $('vwGo').onclick=async function(){
       var go=$('vwGo'), msg=$('vwMsg'); msg.className='vw-msg'; msg.textContent='যাচাই হচ্ছে…'; go.disabled=true;
       try{ var amt=await redeem($('vwCode').value); msg.className='vw-msg ok'; msg.textContent='✅ '+money(amt)+' যোগ হয়েছে'; $('vwCode').value=''; refreshBal(); }
       catch(e){ msg.className='vw-msg err'; msg.textContent=e.message||'কিছু একটা ভুল হয়েছে'; }
       go.disabled=false;
     };
+  }
+  function viewAdmin(b){
+    $('vssTitle').textContent='🛡️ Admin';
+    var L=[['💬','WhatsApp',NO,waLink('আসসালামু আলাইকুম, একটা সাহায্য দরকার।\nDevice ID: '+devId())],['✈️','Telegram','@forhadkhandakar','https://t.me/forhadkhandakar'],['📞','Call / WhatsApp','+966 55 152 8982','tel:+966551528982']];
+    b.innerHTML='<p class="vw-note" style="margin:0 0 6px">রিচার্জ বা যেকোনো সমস্যায় সরাসরি যোগাযোগ করুন।</p>';
+    L.forEach(function(x){ var a=document.createElement('a'); a.className='ad-b'; a.href=x[3]; a.target='_blank'; a.rel='noopener';
+      a.innerHTML='<i></i><span><b></b><small></small></span>'; a.querySelector('i').textContent=x[0]; a.querySelector('b').textContent=x[1]; a.querySelector('small').textContent=x[2]; b.appendChild(a); });
   }
   function viewHistory(b){
     $('vssTitle').textContent='🧾 লেনদেনের ইতিহাস';
@@ -1586,11 +1620,11 @@ function slipRec(btn){ const gi=Number(btn.dataset.i); const rec=lastResults[gi]
     var S=[
       ['🔍','কীভাবে ভোটার খুঁজবেন','<ol><li>বিভাগ → জেলা → উপজেলা → ইউনিয়ন বেছে নিন।</li><li>নাম, পিতা/মাতার নাম, জন্ম তারিখ বা ভোটার নম্বর লিখুন (বাংলা বা Banglish দুটোই চলে)।</li><li><b>খুঁজুন</b> চাপলে ফলাফল কার্ড আকারে আসবে।</li></ol>'],
       ['🔒','কার্ড লক ও আনলক','<ul><li>ডিফল্টে ভোটার নম্বর, জন্ম তারিখ ও ঠিকানা ঝাপসা (ব্লার) থাকে।</li><li><b>🔓 Unlock Card</b> চাপলে ওয়ালেট থেকে <b>৳৫</b> কাটে এবং ওই কার্ডের সব তথ্য খুলে যায়।</li><li>একবার আনলক করলে ওই কার্ড আবার কিনতে হয় না।</li><li>আনলক ছাড়া ID কপি, সব কপি, শেয়ার ও ডাউনলোড বন্ধ থাকে।</li></ul>'],
-      ['💳','টাকা যোগ করার ধাপ','<ol><li>মেনু → <b>Add Money</b> খুলুন।</li><li>পরিমাণ ও মাধ্যম (বিকাশ / নগদ / বাংলা QR) বেছে দেখানো নম্বরে টাকা পাঠান।</li><li>TrxID লিখে <b>পেমেন্ট রিকোয়েস্ট পাঠান</b> চাপুন — মেসেজ Telegram-এ এডমিনের কাছে যাবে।</li><li>এডমিন যাচাই করে একটি <b>রিচার্জ কোড</b> দেবে।</li><li>মেনু → <b>Wallet</b> এ কোড বসিয়ে <b>টাকা যোগ করুন</b> চাপুন।</li></ol>'],
+      ['💳','টাকা যোগ করার ধাপ','<ol><li>মেনু → <b>Wallet → টাকা যোগ করুন</b> খুলুন।</li><li>বিকাশ বা নগদ বাটনে চাপলে নম্বর কপি হয় — ওই নম্বরে Send Money করুন।</li><li>TrxID লিখে <b>পেমেন্ট রিকোয়েস্ট পাঠান</b> চাপুন — মেসেজ WhatsApp-এ এডমিনের কাছে যাবে।</li><li>এডমিন যাচাই করে একটি <b>রিচার্জ কোড</b> দেবে।</li><li><b>রিচার্জ কোড</b> ট্যাবে কোড বসিয়ে টাকা যোগ করুন।</li></ol>'],
       ['👨‍👩‍👧','পরিবার দেখা','<ul><li>কার্ডের <b>পরিবার</b> বাটনে একই পিতা-মাতার সবাইকে দেখা যায়।</li><li>এখানেও ID ও জন্ম তারিখ ব্লার থাকে; প্রতিজনের পাশের <b>Unlock</b> চেপে আলাদাভাবে খুলতে পারবেন।</li></ul>'],
       ['🎫','Voter Slip','<ul><li>আনলক করা কার্ডে <b>🎫 Voter Slip</b> বাটন আসে।</li><li>ছবি, প্রার্থীর নাম, মার্কা ও ভোটকেন্দ্র বসিয়ে HD ছবি, A4 PDF বা ZIP নামাতে পারবেন।</li><li>All Cards ও ZIP-এ শুধু আনলক করা কার্ড থাকে।</li></ul>'],
       ['⚠️','গুরুত্বপূর্ণ কথা','<ul><li>ব্যালেন্স ও Device ID এই ব্রাউজারেই সেভ থাকে — ব্রাউজারের ডাটা মুছলে হারিয়ে যাবে।</li><li>রিচার্জ কোড শুধু আপনার Device ID-তে একবারই কাজ করে।</li><li>Device ID কাউকে দেখাতে সমস্যা নেই, তবে রিচার্জ কোড অন্য কাউকে দেবেন না।</li></ul>'],
-      ['📞','যোগাযোগ','<ul><li>✈️ Telegram: <a href="https://t.me/forhadkhandakar" target="_blank" rel="noopener">@forhadkhandakar</a></li><li>📱 ফোন: <a href="tel:+966551528982">+966 55 152 8982</a></li></ul>']
+      ['📞','যোগাযোগ','<ul><li>💬 WhatsApp: <a href="https://wa.me/8801873511967" target="_blank" rel="noopener">+880 1873-511967</a></li><li>✈️ Telegram: <a href="https://t.me/forhadkhandakar" target="_blank" rel="noopener">@forhadkhandakar</a></li><li>📱 ফোন: <a href="tel:+966551528982">+966 55 152 8982</a></li></ul>']
     ];
     b.innerHTML='<div class="hp-top"><b>ব্যবহার নির্দেশিকা</b><small>প্রতিটি অংশ চাপলে বিস্তারিত দেখা যাবে</small></div>';
     S.forEach(function(x,i){ var d=document.createElement('details'); d.className='hp'; if(i===0) d.open=true;
@@ -1600,7 +1634,7 @@ function slipRec(btn){ const gi=Number(btn.dataset.i); const rec=lastResults[gi]
   menu.addEventListener('click',function(e){
     var it=e.target.closest('[data-act]'); if(!it) return;
     var act=it.dataset.act; menuOpen(false);
-    if(act==='pay'||act==='wallet'||act==='history'||act==='help') openSheet(act);
+    if(act==='pay'||act==='wallet'||act==='history'||act==='help'||act==='admin') openSheet(act);
     else if(act==='id') copy(devId(),'📋 Device ID কপি হয়েছে');
     else if(act==='share'){
       var url=location.href.split('#')[0];
