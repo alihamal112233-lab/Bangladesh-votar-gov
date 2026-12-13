@@ -91,18 +91,35 @@ function createSearcher(env, META, base){ base=base||'data/'; // district data d
   function scoreRec(rec, q){ const r=rec.r; const ss=[]; if(q.name){ const s=fieldScore(q.name, r, 13); if(!s) return -1; ss.push(s); } if(q.father){ const s=fieldScore(q.father, r, 14); if(!s) return -1; ss.push(s); } if(q.mother){ const s=fieldScore(q.mother, r, 15); if(!s) return -1; ss.push(s); } return ss.length? Math.round(ss.reduce((x,y)=>x+y,0)/ss.length) : 100; }
   function finish(recs, q){ const out=[]; for(const rec of recs){ if(!applyFilters(rec,q)) continue; const pct=scoreRec(rec,q); if(pct<0) continue; rec.pct=pct; out.push(rec); } out.sort((x,y)=>y.pct-x.pct || x.id-y.id); return out; }
   function qTokens(val){ if(!val) return []; const base=isBn(val)? looseKey(transliterate(val)) : looseKey(val); return base.split(' ').filter(Boolean); }
-  async function bucketScan(f, qt){ let plist; if(qt.length<=3){ plist=META.prefixes[f].filter(p=>p.startsWith(qt)||qt.startsWith(p)); } else { const p=qt.slice(0,3); plist=META.prefixes[f].includes(p)?[p]:[]; } const idmap=new Map(); for(const p of plist){ const b=await loadIdx(f,p); if(!b) continue; for(const st in b){ const sc=tokenMatchFuzzy(qt,[st]); if(sc>0){ for(const id of decodeDeltas(b[st])){ if(sc>(idmap.get(id)||0)) idmap.set(id,sc); } } } } return idmap; }
-  async function genIds(q){ const fields=[['n',q.name],['f',q.father],['m',q.mother]].filter(([,v])=>v); let acc=null; for(const [f,v] of fields){ let qts=[...new Set(qTokens(v))]; const long=qts.filter(t=>t.length>2); if(long.length) qts=long; if(!qts.length) continue; const tmaps=[]; for(const qt of qts){ tmaps.push(await bucketScan(f,qt)); } const fmap=new Map(); for(const [id] of tmaps[0]){ let sum=0, ok=true; for(const m of tmaps){ const s=m.get(id); if(s===undefined){ ok=false; break; } sum+=s; } if(ok) fmap.set(id, sum/tmaps.length); } if(acc===null){ acc=new Map(); for(const [id,fs] of fmap) acc.set(id,[fs,1]); } else { const nm=new Map(); for(const [id,pr] of acc){ if(fmap.has(id)) nm.set(id,[pr[0]+fmap.get(id), pr[1]+1]); } acc=nm; } if(acc.size===0) break; } const out=new Map(); if(acc) for(const [id,pr] of acc) out.set(id, pr[0]/pr[1]); return out; }
+  async function bucketScan(f, qt, ranges){ let plist; if(qt.length<=3){ plist=META.prefixes[f].filter(p=>p.startsWith(qt)||qt.startsWith(p)); } else { const p=qt.slice(0,3); plist=META.prefixes[f].includes(p)?[p]:[]; }
+    const blocks=await Promise.all(plist.map(p=>loadIdx(f,p))); const idmap=new Map();
+    for(const b of blocks){ if(!b) continue; for(const st in b){ const sc=tokenMatchFuzzy(qt,[st]); if(sc>0){ for(const id of decodeDeltas(b[st])){ if(ranges && !inRanges(id,ranges)) continue; if(sc>(idmap.get(id)||0)) idmap.set(id,sc); } } } }
+    return idmap; }
+  async function genIds(q, ranges){
+    const fields=[['n',q.name],['f',q.father],['m',q.mother]].filter(([,v])=>v);
+    const prepared=fields.map(([f,v])=>{ let qts=[...new Set(qTokens(v))]; const long=qts.filter(t=>t.length>2); if(long.length) qts=long;
+      // খুব প্রচলিত শব্দ (khatun, begum, md…) ইনডেক্সে লাখ লাখ এন্ট্রি — সেগুলো স্ক্যান না করে বিরল শব্দ দিয়ে খুঁজি; প্রচলিত শব্দ পরে scoreRec দিয়ে মেলানো হয়
+      const H=META.heavy||{}; const rare=qts.filter(t=>!H[t]);
+      if(rare.length) qts=rare; else if(qts.length>1) qts=[qts.reduce((a,b)=>(H[a]||0)<=(H[b]||0)?a:b)];
+      return [f,qts]; }).filter(([,qts])=>qts.length);
+    // সব ফিল্ড ও টোকেনের ইনডেক্স একসাথে (parallel) লোড হয়
+    const fmaps=await Promise.all(prepared.map(async([f,qts])=>{
+      const tmaps=await Promise.all(qts.map(qt=>bucketScan(f,qt,ranges)));
+      const fmap=new Map(); for(const [id] of tmaps[0]){ let sum=0, ok=true; for(const m of tmaps){ const sc=m.get(id); if(sc===undefined){ ok=false; break; } sum+=sc; } if(ok) fmap.set(id, sum/tmaps.length); }
+      return fmap; }));
+    let acc=null;
+    for(const fmap of fmaps){ if(acc===null){ acc=new Map(); for(const [id,fs] of fmap) acc.set(id,[fs,1]); } else { const nm=new Map(); for(const [id,pr] of acc){ if(fmap.has(id)) nm.set(id,[pr[0]+fmap.get(id), pr[1]+1]); } acc=nm; } if(acc.size===0) break; }
+    const out=new Map(); if(acc) for(const [id,pr] of acc) out.set(id, pr[0]/pr[1]); return out; }
   async function search(q){
     if(q.vno){ if(q.vno.length<6) return {error:'vno_short'}; const vm=await loadV(q.vno.slice(0,6)); let ids=[]; if(vm) for(const k in vm){ if(k.includes(q.vno)) ids=ids.concat(vm[k]); } const ranges=scopeRanges(q); if(ranges) ids=ids.filter(id=>inRanges(id,ranges)); if(ids.length>150){ const total=ids.length; ids.sort((a,b)=>a-b); const recs=await fetchRecs(ids.slice(0,150)); return {results: finish(recs,q).slice(0,30), capped:total}; } const recs=await fetchRecs(ids); return {results: finish(recs,q)}; }
     const hasText=q.name||q.father||q.mother;
-    if(hasText){ const prov=await genIds(q); let ids=[...prov.keys()]; const ranges=scopeRanges(q); if(ranges) ids=ids.filter(id=>inRanges(id,ranges)); if(ids.length>150){ const total=ids.length; ids.sort((a,b)=> (prov.get(b)-prov.get(a)) || (a-b)); const recs=await fetchRecs(ids.slice(0,150)); return {results: finish(recs,q).slice(0,30), capped:total}; } const recs=await fetchRecs(ids); return {results: finish(recs,q)}; }
+    if(hasText){ const ranges=scopeRanges(q); const prov=await genIds(q,ranges); let ids=[...prov.keys()]; if(ranges) ids=ids.filter(id=>inRanges(id,ranges)); if(ids.length>150){ const total=ids.length; ids.sort((a,b)=> (prov.get(b)-prov.get(a)) || (a-b)); const recs=await fetchRecs(ids.slice(0,150)); return {results: finish(recs,q).slice(0,30), capped:total}; } const recs=await fetchRecs(ids); return {results: finish(recs,q)}; }
     if(q.year){ const yd=await loadY(q.year); let ids=yd?decodeDeltas(yd):[]; const ranges=scopeRanges(q); if(ranges) ids=ids.filter(id=>inRanges(id,ranges)); if(ids.length>150){ const total=ids.length; ids.sort((a,b)=>a-b); const recs=await fetchRecs(ids.slice(0,150)); return {results: finish(recs,q).slice(0,30), capped:total}; } const recs=await fetchRecs(ids); return {results: finish(recs,q)}; }
     let ranges=scopeRanges(q);
     if(q.ward && q.unionKey && !q.area){ ranges=Object.values(META.areas).filter(a=>a.union_key===q.unionKey && a.ward===q.ward).map(a=>[a.start,a.end]); }
     if(!ranges) ranges=[[0, META.total-1]];
     const out=[]; let truncated=false;
-    outer: for(const [s,e] of ranges){ const c0=Math.floor(s/CH), c1=Math.floor(e/CH); for(let c=c0;c<=c1;c++){ const lines=await loadChunk(c); for(let i=0;i<lines.length;i++){ const id=c*CH+i; if(id<s||id>e) continue; const rec=recFrom(id, lines[i]); if(!applyFilters(rec,q)) continue; rec.pct=100; out.push(rec); if(out.length>=500){ truncated=true; break outer; } } } }
+    outer: for(const [s,e] of ranges){ const c0=Math.floor(s/CH), c1=Math.floor(e/CH); for(let c=c0;c<=c1;c++){ for(let k=1;k<=4&&c+k<=c1;k++) loadChunk(c+k); const lines=await loadChunk(c); for(let i=0;i<lines.length;i++){ const id=c*CH+i; if(id<s||id>e) continue; const rec=recFrom(id, lines[i]); if(!applyFilters(rec,q)) continue; rec.pct=100; out.push(rec); if(out.length>=500){ truncated=true; break outer; } } } }
     out.sort((x,y)=>x.id-y.id);
     return {results: out, truncated};
   }

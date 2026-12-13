@@ -416,6 +416,12 @@ input::placeholder{opacity:1;color:#7d968b}
 .unl-rc{background:linear-gradient(90deg,#0e7a5f,#12996f)}
 .unl-no{background:#1e293b}
 .unl-btn:disabled{opacity:.6}
+
+.pc-more{margin:4px 0 8px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc}
+.pc-more summary{padding:7px 10px;font-size:12px;font-weight:700;color:#0b5563;cursor:pointer;list-style:none}
+.pc-more summary::-webkit-details-marker{display:none}
+.fi-g{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:2px 10px 10px}
+.fi small{display:block;font-size:10.5px;color:#64748b}.fi b{font-size:12px;font-weight:600;word-break:break-word}
 </style>
 </head>
 <body>
@@ -593,11 +599,35 @@ function vsRefine(list,q){
     if(q.name){ if(nm===vsClean(q.name)) n+=4; else if(toks.length&&toks.every(t=>nm.includes(t))) n+=2; }
     if(eq(r[5],q.father)) n+=2; if(eq(r[6],q.mother)) n+=2; return n; };
   return out.map((rec,i)=>({rec,i,n:sc(rec)})).sort((a,b)=>b.n-a.n||a.i-b.i).map(x=>x.rec); }
+function acHints(){ try{ return JSON.parse(localStorage.getItem('vsAcHint')||'{}')||{}; }catch(e){ return {}; } }
+function learnAc(slug,meta){ try{ const h=acHints(); const pf=new Set(Object.keys(meta.areas||{}).map(c=>c.slice(0,2)));
+  pf.forEach(k=>{ const l=h[k]||(h[k]=[]); if(!l.includes(slug)) l.push(slug); }); localStorage.setItem('vsAcHint',JSON.stringify(h)); }catch(e){} }
+async function findDatasetByVno(vno,seq){
+  const code=vno.slice(0,6); // ভোটার নম্বরের প্রথম ৬ সংখ্যাই এলাকা কোড
+  let list=DISTRICTS.slice(); if(divisionSel.value) list=list.filter(d=>d.division===divisionSel.value);
+  const hint=acHints()[code.slice(0,2)]||[];
+  const rank=d=>hint.includes(d.slug)?0:(__districtState[d.slug]?1:2);
+  list.sort((a,b)=>rank(a)-rank(b)); // আগে জানা/লোড হওয়া ডাটাসেট
+  let n=0;
+  for(const d of list){ if(seq!==searchSeq) return null; n++;
+    $('status').textContent='ভোটার নম্বর খোঁজা হচ্ছে… ('+bnNum(n)+'/'+bnNum(list.length)+') '+d.bn;
+    const st=__districtState[d.slug]||await ensureDistrictState(d.slug); if(!st) continue;
+    learnAc(d.slug,st.meta);
+    if(st.meta.areas && st.meta.areas[code]) return d.slug; }
+  return null; }
 async function runSearch(p){ page=p; const seq=++searchSeq;
   const name=vsClean($('f_name').value), father=vsClean($('f_father').value), mother=vsClean($('f_mother').value);
   const union=unionSel.value, ward=wardSel.value, area=areaSel.value;
   const dob=vsDob($('f_dob').value), year=enDigits($('f_year').value).replace(/\D/g,'').slice(0,4), vno=enDigits($('f_vno').value).replace(/\D/g,'');
-  if(!name&&!father&&!mother&&!union&&!ward&&!area&&!dob&&!year&&!vno&&!gender){ $('status').textContent='কিছু লিখুন বা ফিল্টার বেছে নিন — তাহলেই ফলাফল আসবে'; $('results').innerHTML=''; $('pager').style.display='none'; return; }
+  if(!name&&!father&&!mother&&!union&&!upaSel.value&&!ward&&!area&&!dob&&!year&&!vno&&!gender){ $('status').textContent='কিছু লিখুন বা ফিল্টার বেছে নিন — তাহলেই ফলাফল আসবে'; $('results').innerHTML=''; $('pager').style.display='none'; return; }
+  if((!districtSel.value || !datasetSel.value) && vno.length>=6){
+    const slug=await findDatasetByVno(vno,seq);
+    if(seq!==searchSeq) return;
+    if(!slug){ $('status').textContent='এই ভোটার নম্বর পাওয়া যায়নি — নম্বর ঠিক আছে কিনা দেখুন, অথবা বিভাগ/জেলা বেছে নিয়ে খুঁজুন'; $('results').innerHTML=''; $('pager').style.display='none'; return; }
+    await switchDistrict(slug,false); updateLocks();
+    if(curDistrict.slug!==slug) return;
+    return runSearch(p);
+  }
   if(!districtSel.value || !datasetSel.value){ $('status').textContent='আগে জেলা নির্বাচন করুন, তারপর অনুসন্ধান করুন'; $('results').innerHTML=''; $('pager').style.display='none'; return; }
   if(curDistrict.slug !== datasetSel.value){
     await switchDistrict(datasetSel.value, false);
@@ -629,6 +659,7 @@ function enDigits(s){ return String(s||'').replace(/[০-৯]/g,d=>String('০�
 function postcodeOf(a){ const m=enDigits(a&&a.post_office).match(/(\d{4})\s*$/); return m?m[1]:''; }
 function poName(a){ return String((a&&a.post_office)||'').replace(/[_\s]*[০-৯0-9]{4}\s*$/,'').trim(); }
 function wardOf(rec){ const a=(rec&&rec.a)||{}; if(a.ward) return String(a.ward);
+  const dw=((rec&&rec.r)||[])[12]; if(dw && /^[০-৯0-9]+$/.test(String(dw))) return String(dw).replace(/[০-৯]/g,d=>String('০১২৩৪৫৬৭৮৯'.indexOf(d)));
   const src=String(a.name||'')+' '+String(((rec&&rec.r)||[])[11]||'');
   const m=src.match(/ওয়ার্ড\s*(?:নং[-–\s]*)?([০-৯0-9]+)/);
   if(!m) return '';
@@ -697,6 +728,17 @@ async function refreshCard(gi){ const rec=lastResults[gi]; if(!rec||!document.ge
   cur.outerHTML=cardHTML(rec,gi); fillCard(gi,rec); }
 function unlockGi(gi){ const rec=lastResults[Number(gi)]; if(rec) askUnlock(rec.r[4],rec.r[3]); }
 function unlockRec(btn){ unlockGi(btn.dataset.i); }
+function fieldList(rec){ const r=rec.r,a=rec.a||{}; const upa=(META.upazilas.find(u=>u.en===a.upa)||{}).bn||'';
+  return [ // [লেবেল, মান, সংবেদনশীল?, data-f]
+    ['ক্রমিক (id)',r[2],0],['এলাকা কোড',r[0],0],['লিঙ্গ',genderBn(r[1]),0],['ওয়ার্ড',wardOf(rec),0],
+    ['ডাকঘর',poName(a),0],['পোস্টকোড',postcodeOf(a),0],['নাম',r[3],0],['ভোটার নম্বর',r[4],1],
+    ['পিতার নাম',r[5],0],['মাতার নাম',r[6],0],['পেশা',r[7],0,'pesha2'],['জন্ম তারিখ',r[8],1],
+    ['ঠিকানা',addrText(rec),1,'addr2'],['জেলা',curDistrict.district||curDistrict.bn,0],['উপজেলা',upa,0],
+    ['ইউনিয়ন',a.union_bn||rec.u||'',0],['গ্রাম / ভোটার এলাকা',a.village||a.name||'',0] ]; }
+function fullInfoHTML(rec,ul){
+  const h=fieldList(rec).map(f=>{ const sens=f[2]&&!ul; const v=sens?'████████':(f[1]==null||f[1]===''?'—':bnNum(f[1]));
+    return '<div class="fi"><small>'+f[0]+'</small><b'+(f[3]?' data-f="'+f[3]+'"':'')+(sens?' class="lk"':'')+'>'+v+'</b></div>'; }).join('');
+  return '<details class="pc-more"><summary>📑 সম্পূর্ণ তথ্য দেখুন</summary><div class="fi-g">'+h+'</div></details>'; }
 function cardHTML(rec,gi){ const r=rec.r,a=rec.a||{}; const ul=isUnlocked(rec); const pc=postcodeOf(a), wd=wardOf(rec);
   const upa=(META.upazilas.find(u=>u.en===a.upa)||{}).bn||'';
   const gc=r[1]==='Male'?'g-m':r[1]==='Female'?'g-f':'g-h';
@@ -718,6 +760,7 @@ function cardHTML(rec,gi){ const r=rec.r,a=rec.a||{}; const ul=isUnlocked(rec); 
   +'<div class="pt t-po">'+ICON.mail+'<span>ডাকঘর</span><b>'+(poName(a)||'—')+'</b></div>'
   +'</div>'
   +'<div class="pc-addr">'+ICON.home+'<span><b>ঠিকানা:</b> '+(ul?'<span data-f="addr">'+(addrText(rec)||'—')+'</span>':'<span data-f="addr" class="lk">'+LK_ADDR+'</span>')+'</span></div>'
+  +fullInfoHTML(rec,ul)
   +'<div class="pc-btns">'
   +'<button class="pb b-g" onclick="copyRec(this)" data-i="'+gi+'">📄 সব কপি</button>'
   +'<button class="pb b-g" onclick="shareRec(this)" data-i="'+gi+'">💬 শেয়ার</button>'
@@ -792,13 +835,15 @@ async function shareRec(btn){ const gi=Number(btn.dataset.i); const rec=lastResu
 }
 function fillCard(gi,rec){ if(lastResults[gi]!==rec) return; const el=document.getElementById('res-'+gi); if(!el) return;
   const pe=el.querySelector('[data-f="pesha"]'); if(pe) pe.textContent=rec.r[7]||'—';
-  const ad=el.querySelector('[data-f="addr"]'); if(ad && isUnlocked(rec)) ad.textContent=addrText(rec)||'—'; }
+  const ad=el.querySelector('[data-f="addr"]'); if(ad && isUnlocked(rec)) ad.textContent=addrText(rec)||'—';
+  const p2=el.querySelector('[data-f="pesha2"]'); if(p2) p2.textContent=rec.r[7]||'—';
+  const a2=el.querySelector('[data-f="addr2"]'); if(a2 && isUnlocked(rec)) a2.textContent=addrText(rec)||'—'; }
 async function hydrate(slice,offset){ const queue=[]; slice.forEach((rec,i)=>{ if(!rec._det) queue.push([rec,offset+i]); });
   let k=0;
   const worker=async()=>{ while(k<queue.length){ const [rec,gi]=queue[k++];
     try{ await searcher.loadDetail(rec); }catch(e){ continue; }
     fillCard(gi,rec); } };
-  await Promise.all(Array.from({length:4},worker)); }
+  await Promise.all(Array.from({length:6},worker)); }
 function renderPage(p){ page=p; const per=50; const total=lastResults.length;
   const pages=Math.max(1,Math.ceil(total/per));
   const slice=lastResults.slice((p-1)*per,p*per);
@@ -810,7 +855,7 @@ function renderPage(p){ page=p; const per=50; const total=lastResults.length;
   window.scrollTo({top:$('status').offsetTop-10,behavior:'smooth'});
 }
 async function copyRec(btn){ const rec=lastResults[Number(btn.dataset.i)]; if(rec && !isUnlocked(rec)){ askUnlock(rec.r[4],rec.r[3]); return; } if(rec && !rec._det) await searcher.loadDetail(rec); const r=rec.r,a=rec.a||{};
-  const txt='নাম: '+r[3]+'\nপিতার নাম: '+r[5]+'\nমাতার নাম: '+r[6]+'\nজেলা: '+curDistrict.bn+'\nউপজেলা: '+((META.upazilas.find(u=>u.en===a.upa)||{}).bn||'')+'\nইউনিয়ন: '+(a.union_bn||rec.u)+'\nওয়ার্ড: '+(a.ward||'')+'\nভোটার এলাকা: '+(a.name||'')+'\nলিঙ্গ: '+genderBn(r[1])+'\nজন্ম তারিখ: '+r[8]+'\nবয়স: '+r[10]+'\nভোটার নম্বর: '+r[4]+'\nক্রমিক: '+r[2]+'\nপেশা: '+r[7]+'\nডাকঘর: '+(a.post_office||'')+'\nঠিকানা: '+r[11];
+  const txt=fieldList(rec).map(f=>f[0]+': '+(f[1]==null?'':f[1])).concat(['বয়স: '+r[10]]).join('\n');
   navigator.clipboard.writeText(txt).then(()=>{ const old=btn.textContent; btn.textContent='কপি হয়েছে'; setTimeout(()=>btn.textContent=old,1500); });
 }
 </script>
@@ -905,7 +950,7 @@ async function switchDistrict(slug, save){
   }
   buildUnionOptions(); unionSel.value=''; refreshWardArea();
   lastResults=[]; $('results').innerHTML=''; $('pager').style.display='none';
-  $('status').textContent='জেলা: '+dn+' নির্বাচন করা হয়েছে। এখন উপজেলা নির্বাচন করুন।';
+  $('status').textContent='জেলা: '+dn+' নির্বাচন করা হয়েছে। এখন উপজেলা নির্বাচন করুন।'; updateLocks();
 }
 async function selectDistrictName(dn, save){
   let list=DISTRICTS.filter(d=>(!curDivision || d.division===curDivision) && districtNameOf(d)===dn);
@@ -923,7 +968,6 @@ async function selectDistrictName(dn, save){
   if(!states.length){ $('status').textContent='ডাটা লোড হয়নি। একটু পরে আবার চেষ্টা করুন।'; return; }
   // ডিফল্ট ডাটাসেট
   let pick=states[0];
-  try{ const saved=localStorage.getItem('vsDistrict'); const found=states.find(x=>x.d.slug===saved); if(found) pick=found; }catch(e){}
   curDistrict=pick.d; curDivision=pick.d.division; META=pick.st.meta; searcher=pick.st.searcher; window.__curSample=pick.st.sample;
   refreshDatasets(pick.d.slug);
   if(save!==false){ try{ localStorage.setItem('vsDistrict',pick.d.slug); }catch(e){} }
@@ -949,7 +993,7 @@ async function selectDistrictName(dn, save){
   if(totalUpa===0){ buildUpaOptions(); setUpaPlaceholder((META.upazilas||[]).length); }
   buildUnionOptions(); unionSel.value=''; refreshWardArea();
   lastResults=[]; $('results').innerHTML=''; $('pager').style.display='none';
-  $('status').textContent='জেলা: '+dn+' নির্বাচন করা হয়েছে। এখন উপজেলা নির্বাচন করুন।';
+  $('status').textContent='জেলা: '+dn+' নির্বাচন করা হয়েছে। এখন উপজেলা নির্বাচন করুন।'; updateLocks();
 }
 divisionSel.onchange=()=>{ curDivision=divisionSel.value; refreshDistricts();
   upaSel.innerHTML='<option value="">উপজেলা নির্বাচন করুন</option>'; setUpaPlaceholder(0);
@@ -987,7 +1031,29 @@ upaSel.onchange=async()=>{
   lastResults=[]; $('results').innerHTML=''; $('pager').style.display='none';
   $('status').textContent = val ? 'উপজেলা নির্বাচন করা হয়েছে। এখন নাম লিখে "অনুসন্ধান করুন" চাপুন।' : '';
 };
-try{ const saved=localStorage.getItem('vsDistrict'); if(saved&&saved!==curDistrict.slug) switchDistrict(saved,false); }catch(e){}
+/* ===== কাস্কেড লক (বিভাগ → জেলা → উপজেলা → ইউনিয়ন) + রিফ্রেশ/রিসেটে ডিফল্ট অবস্থা ===== */
+function lockSel(sel,locked,msg){ const o=sel.options[0]; if(locked){ if(o&&o.dataset.lk!=='1'){ o.dataset.orig=o.textContent; o.dataset.lk='1'; } if(o) o.textContent=msg; sel.disabled=true; }
+  else{ if(o&&o.dataset.lk==='1'){ o.textContent=o.dataset.orig||o.textContent; o.dataset.lk='0'; } sel.disabled=false; } }
+function updateLocks(){
+  lockSel(districtSel,!divisionSel.value,'🔒 আগে বিভাগ নির্বাচন করুন');
+  lockSel(upaSel,!districtSel.value,'🔒 আগে জেলা নির্বাচন করুন');
+  lockSel(unionSel,!upaSel.value,'🔒 আগে উপজেলা নির্বাচন করুন');
+}
+function resetFilters(msg){
+  ['f_name','f_father','f_mother','f_dob','f_year','f_vno'].forEach(id=>{ const e=$(id); if(e) e.value=''; });
+  gender=''; document.querySelectorAll('#genderBtns button').forEach((x,i)=>x.classList.toggle('on',i===0));
+  curDivision=''; refreshDivisions(); divisionSel.value=''; refreshDistricts(); districtSel.value='';
+  upaSel.innerHTML='<option value="">উপজেলা নির্বাচন করুন</option>'; __upaSlugMap={}; delete upaSel.dataset.upaEn;
+  unionSel.innerHTML='<option value="">ইউনিয়ন নির্বাচন করুন</option>';
+  wardSel.innerHTML='<option value="">সব ওয়ার্ড</option>'; areaSel.innerHTML='<option value="">সব এলাকা</option>';
+  searchSeq++; lastResults=[]; $('results').innerHTML=''; $('pager').style.display='none';
+  $('status').textContent=msg||''; updateLocks();
+}
+document.querySelectorAll('.search-card select,.search-card input').forEach(e=>e.setAttribute('autocomplete','off'));
+document.querySelector('.search-card').addEventListener('change',()=>updateLocks());
+$('clearBtn').onclick=()=>resetFilters('সব ফিল্টার রিসেট হয়েছে। বিভাগ নির্বাচন করে শুরু করুন।');
+resetFilters();
+window.addEventListener('pageshow',e=>{ if(e.persisted) resetFilters(); });
 </script>
 <script>
 /* ===== login gate + package system ===== */
@@ -1286,7 +1352,7 @@ function slipRec(btn){ const gi=Number(btn.dataset.i); const rec=lastResults[gi]
 .pc.g-f .pc-nm h3{color:#9d174d!important}
 .pc.g-m .pc-nm h3{color:#1e3a8a!important}
 .pc-nm small{font-size:12px!important}
-.step select:disabled{opacity:1;cursor:pointer;color:#1d4ed8}
+.step select:disabled{opacity:.6!important;cursor:not-allowed!important;color:#64748b!important;background:#f1f5f9!important}
 .pc.capturing .pc-btns{display:none!important}
 .pc.capturing{transform:none!important}
 .gpill{display:inline-block;margin-left:6px;vertical-align:middle;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;background:#ede9fe;color:#6d28d9;border:1px solid #c4b5fd}
@@ -1299,7 +1365,7 @@ function slipRec(btn){ const gi=Number(btn.dataset.i); const rec=lastResults[gi]
 
 <!-- ===== VS: তিন-ডট মেনু + ওয়ালেট ===== -->
 <style id="vs-menu-css">
-#vsMenuBtn{position:absolute;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));z-index:90;width:46px;height:46px;border-radius:16px;border:0;background:linear-gradient(135deg,#0ea5e9,#6366f1);box-shadow:0 8px 18px rgba(99,102,241,.4);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:0 12px;cursor:pointer;transition:transform .15s,filter .2s}
+#vsMenuBtn{position:absolute;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));z-index:90;width:46px;height:46px;border-radius:16px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:0 12px;cursor:pointer;transition:transform .15s,filter .2s}
 #vsMenuBtn:active{transform:scale(.93)}
 #vsMenuBtn.on{filter:brightness(1.1)}
 #vsMenuBtn span{height:3px;width:22px;border-radius:3px;background:#fff;display:block}
@@ -1311,11 +1377,11 @@ function slipRec(btn){ const gi=Number(btn.dataset.i); const rec=lastResults[gi]
 #vsMenu .vsm-pay b{display:block;font-size:15px;font-weight:700}
 #vsMenu .vsm-pay small{display:block;font-size:11px;font-weight:500;opacity:.92}
 #vsMenu .vsm-pay i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:15px;background:rgba(255,255,255,.28)}
-#vsMenu .vsm-bal{display:block;margin:8px 0 0;padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff}
+#vsMenu .vsm-bal{display:block;margin:8px 0 0;padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,#0b5563,#12996f);color:#fff}
 #vsMenu .vsm-bal small{display:block;font-size:12px;opacity:.92}
 #vsMenu .vsm-bal b{display:block;font-size:20px;font-weight:800}
 #vsMenu .vsm-it{display:flex;align-items:center;gap:10px;padding:9px 12px;margin-top:8px;border-radius:14px;background:#fff;border:1.5px solid #e2e8f0;box-shadow:0 3px 0 #cbd5e1;color:#1e293b;font-size:15px;font-weight:700}
-#vsMenu .vsm-it i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:15px;background:#eef2ff}
+#vsMenu .vsm-it i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:15px;background:#eaf6f1}
 .vsm-it:active{transform:translateY(2px);box-shadow:0 1px 0 #cbd5e1}
 .stp{background:#f8fafc;border:1px solid #e2e8f0;border-radius:18px;padding:12px;margin-top:12px}
 .stp h4{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;color:#1e293b}
