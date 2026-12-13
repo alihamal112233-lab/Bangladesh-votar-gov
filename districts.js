@@ -36,6 +36,7 @@ const DISTRICTS=[
 ,
   {
     slug: "dhaka-old-dhaka-1",
+    district: "ঢাকা",
     bn: "ঢাকা (পুরান ঢাকা)",
     division: "ঢাকা",
     base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/dhaka-old-dhaka-1/data/",
@@ -46,6 +47,7 @@ const DISTRICTS=[
 ,
   {
     slug: "haluaghat",
+    district: "ময়মনসিংহ",
     bn: "ময়মনসিংহ (হালুয়াঘাট-ধোবাউড়া)",
     division: "ময়মনসিংহ",
     base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/haluaghat/data/",
@@ -55,6 +57,7 @@ const DISTRICTS=[
   },
   {
     slug: "nalitabari-nakla",
+    district: "শেরপুর",
     bn: "শেরপুর (নালিতাবাড়ী-নকলা)",
     division: "ময়মনসিংহ",
     base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/nalitabari-nakla/data/",
@@ -65,6 +68,7 @@ const DISTRICTS=[
 ,
   {
     slug: "chattogram-city-2",
+    district: "চট্টগ্রাম",
     bn: "চট্টগ্রাম (বোয়ালখালী-পাঁচলাইশ-বায়জিদ)",
     division: "চট্টগ্রাম",
     base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/chattogram-city-2/data/",
@@ -74,6 +78,7 @@ const DISTRICTS=[
   },
   {
     slug: "sirajganj-raiganj-tarash",
+    district: "সিরাজগঞ্জ",
     bn: "সিরাজগঞ্জ (রায়গঞ্জ-তাড়াশ)",
     division: "রাজশাহী",
     base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/sirajganj-raiganj-tarash/data/",
@@ -84,6 +89,7 @@ const DISTRICTS=[
 ,
   {
     slug: "sirajganj-ullapara",
+    district: "সিরাজগঞ্জ",
     bn: "সিরাজগঞ্জ (উল্লাপাড়া)",
     division: "রাজশাহী",
     base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/sirajganj-ullapara/data/",
@@ -93,6 +99,7 @@ const DISTRICTS=[
   },
   {
     slug: "sirajganj-shahjadpur",
+    district: "সিরাজগঞ্জ",
     bn: "সিরাজগঞ্জ (শাহজাদপুর)",
     division: "রাজশাহী",
     base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/sirajganj-shahjadpur/data/",
@@ -102,6 +109,7 @@ const DISTRICTS=[
   },
   {
     slug: "chattogram-patiya",
+    district: "চট্টগ্রাম",
     bn: "চট্টগ্রাম (পটিয়া)",
     division: "চট্টগ্রাম",
     base: "https://lmlmhuof.github.io/Bangladesh-voter-database-/chattogram-patiya/data/",
