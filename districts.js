@@ -361,4 +361,25 @@ const DISTRICTS=[
     sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-3/moulvibazar-sadar-rajnagar/sample.js",
     unionExample: "মৌলভীবাজার"
   }
+,
+  {
+    slug: "chattogram-hathazari-bayezid",
+    district: "চট্টগ্রাম",
+    bn: "চট্টগ্রাম (হাটহাজারী-বায়েজিদ)",
+    division: "চট্টগ্রাম",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-4/chattogram-hathazari-bayezid/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-4/chattogram-hathazari-bayezid/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-4/chattogram-hathazari-bayezid/sample.js",
+    unionExample: "হাটহাজারী"
+  },
+  {
+    slug: "noakhali-companiganj-kabirhat",
+    district: "নোয়াখালী",
+    bn: "নোয়াখালী (কোম্পানীগঞ্জ-কবিরহাট)",
+    division: "চট্টগ্রাম",
+    base: "https://lmlmhuof.github.io/Bangladesh-voter-database-4/noakhali-companiganj-kabirhat/data/",
+    meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-4/noakhali-companiganj-kabirhat/meta.js",
+    sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-4/noakhali-companiganj-kabirhat/sample.js",
+    unionExample: "কোম্পানীগঞ্জ"
+  }
 ];
