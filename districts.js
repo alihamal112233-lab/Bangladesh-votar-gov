@@ -123,7 +123,6 @@ const DISTRICTS=[
 ,
   {
     slug: "gaibandha-saghata-fulchhari",
- {slug:'gaibandha-3-sadullapur', district:'গাইবান্ধা', bn:'গাইবান্ধা-৩ (সাদুল্লাপুর-পলাশবাড়ী)', division:'রংপুর', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-4/gaibandha-3-sadullapur/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-4/gaibandha-3-sadullapur/meta.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-4/gaibandha-3-sadullapur/sample.js', unionExample:'সাদুল্লাপুর'},
     district: "গাইবান্ধা",
     bn: "গাইবান্ধা (সাঘাটা-ফুলছড়ি)",
     division: "রংপুর",
@@ -132,6 +131,8 @@ const DISTRICTS=[
     sample: "https://lmlmhuof.github.io/Bangladesh-voter-database-/gaibandha-saghata-fulchhari/sample.js",
     unionExample: "সাঘাটা"
   },
+ {slug:'gaibandha-3-sadullapur', district:'গাইবান্ধা', bn:'গাইবান্ধা-৩ (সাদুল্লাপুর-পলাশবাড়ী)', division:'রংপুর', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-4/gaibandha-3-sadullapur/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-4/gaibandha-3-sadullapur/meta.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-4/gaibandha-3-sadullapur/sample.js', unionExample:'সাদুল্লাপুর'},
+
   {
     slug: "lalmonirhat-sadar",
     district: "লালমনিরহাট",
