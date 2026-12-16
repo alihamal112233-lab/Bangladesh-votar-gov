@@ -19,7 +19,8 @@ function transliterate(s){ s=normalizeBn(s); return s.split(' ').map(word=>{
     if(VSIGN[c]!==undefined){ out+=VSIGN[c]; continue; }
     if(VOW[c]){ out+=VOW[c]; continue; }
   } return out; }).join(' '); }
-const ALIAS={}; function _a(c,v){ v.forEach(x=>ALIAS[x]=c); }
+const ALIAS={}, ALIASV={};
+function _a(c,v){ v.forEach(x=>{ ALIAS[x]=c; if(x!==c) (ALIASV[c]=ALIASV[c]||[]).push(x); }); ALIAS[c]=c; }
 _a('hak',['haque','hoque','haq','hak','hok','hoq','hague']);
 _a('md',['md','moh','muh','mo','mohd','muhd','mohammad','mohammed','muhammad','mohamad','muhammed','mohammod','mahammad']);
 _a('uddin',['uddin','udin','uddeen']); _a('islam',['islam','eslam']);
@@ -37,13 +38,31 @@ _a('molla',['molla','mollah','mulla']); _a('kazi',['kazi','kaji','quazi']);
 _a('sheikh',['sheikh','sheik','shaikh','shek']); _a('mir',['mir','meer']);
 _a('sultana',['sultana']); _a('yeasmin',['yeasmin','yasmin','easmin','yesmin']);
 _a('abdur',['abdur','abdul','abdoul']); _a('nur',['nur','noor']);
-function looseToken(tok){ let t=tok.toLowerCase().replace(/[^a-z0-9]/g,'');
-  if(ALIAS[t]) return ALIAS[t];
-  t=t.replace(/ph/g,'f').replace(/bh/g,'b').replace(/v/g,'b').replace(/z/g,'j').replace(/q/g,'k')
+function _rep(t){ return t.replace(/ph/g,'f').replace(/bh/g,'b').replace(/v/g,'b').replace(/z/g,'j').replace(/q/g,'k')
      .replace(/chh/g,'ch').replace(/sh/g,'s').replace(/kh/g,'k').replace(/gh/g,'g').replace(/jh/g,'j').replace(/ch/g,'s')
      .replace(/aa/g,'a').replace(/ee/g,'i').replace(/oo/g,'u').replace(/ou/g,'o').replace(/oi/g,'o').replace(/ai/g,'a')
-     .replace(/(.)\1+/g,'$1');
+     .replace(/(.)\1+/g,'$1'); }
+function looseToken(tok){ let t=tok.toLowerCase().replace(/[^a-z0-9]/g,'');
+  if(ALIAS[t]) return ALIAS[t];
+  t=_rep(t);
   return ALIAS[t]||t; }
+function _bn(c,list){ list.forEach(b=>{ const r=transliterate(b).replace(/[^a-z0-9]/g,''); [r,_rep(r)].forEach(v=>{ if(v && v!==c && !ALIAS[v]){ ALIAS[v]=c; (ALIASV[c]=ALIASV[c]||[]).push(v); } }); }); ALIAS[c]=c; }
+/* উপাধি/সম্মানসূচক শব্দ — সার্চে ঐচ্ছিক (মোঃ রুবেল → রুবেল, মোঃ রুবেল চৌধুরী) */
+const TITLES=new Set(['md','mst','haji','alhaj','dr']);
+_bn('md',['মোঃ','মো','মোহাম্মদ','মুহাম্মদ','মোহাম্মাদ','মুহাম্মাদ','মোহাম্মেদ','মুহাম্মেদ','মহাম্মদ','মোহাঃ','মোহা','মোহামদ','মোহাম্মদ']);
+_a('mst',['mst','mosammat','mosammot','mosamat','mosa','mocha','mosha','musammat']);
+_bn('mst',['মোছাঃ','মোছা','মোসাঃ','মোসা','মোসাম্মৎ','মোছাম্মৎ','মোসাম্মাৎ','মোছাম্মাৎ','মোসাম্মাত','মোছাম্মাত','মোছাম্মত','মোসাম্মত','মোসামমৎ']);
+_a('haji',['haji','hazi','hajee','hajji','hajy']); _bn('haji',['হাজী','হাজি','হাজ্বী']);
+_a('alhaj',['alhaj','alhaz','alhajj','alhajh']); _bn('alhaj',['আলহাজ্ব','আলহাজ','আলহাজ্জ','আলহাজ্জ্ব']);
+_a('dr',['dr','doctor','dactar','daktar']); _bn('dr',['ডাঃ','ডা','ডাক্তার','ডাক্টার']);
+/* সাধারণ বানান-ভেদ: আব্দুল/আবদুল, আহমেদ/আহমদ, মোস্তফা/মুস্তাফা … */
+_a('abdur',['abdur','abdul','abdoul','abdol','abodul','abodur','abodol']); _bn('abdur',['আবদুল','আব্দুল','আবদুর','আব্দুর','আবদুল','আব্দূল']);
+_bn('abdullah',['আব্দুল্লাহ','আবদুল্লাহ','আব্দুল্লা','আবদুল্লা','আব্দুল্লাহ']); _a('abdullah',['abdullah','abdulla','abdulah','abdullha']);
+_a('ahmed',['ahmed','ahmad','ahamed','ahamad','ahammed','ahammad','ahmod','ahomod','ahomed','ahomad','ahammod','ahommod','ahommed','ahmmed']);
+_bn('ahmed',['আহমেদ','আহমদ','আহম্মদ','আহাম্মদ','আহাম্মেদ','আহমাদ','আহম্মেদ','আহমাদ']);
+_a('mostafa',['mostafa','mustafa','mostofa','mustofa','mostapha','mustapha']); _bn('mostafa',['মোস্তফা','মোস্তাফা','মুস্তাফা','মুস্তফা','মোস্তাফা']);
+_a('jahangir',['jahangir','jahangeer','johangir','jahamgir']); _bn('jahangir',['জাহাঙ্গীর','জাহাঙ্গির','জাহাংগীর','জাহাংগির','জাহাঙ্গীর']);
+_a('hossain',['hosen','hosein','hosan']); _bn('hossain',['হোসেন','হোসাইন','হুসাইন','হোসেইন','হুসেন','হোছেন','হোসাইন']);
 function looseKey(lat){ return lat.split(/\s+/).filter(Boolean).map(looseToken).join(' '); }
 function skeleton(t){ return t.replace(/[aeiou]/g,''); }
 function lev(a,b,limit){ if(Math.abs(a.length-b.length)>limit) return limit+1;
@@ -65,18 +84,30 @@ function tokenMatchFuzzy(qt,storedToks){ let best=tokenMatch(qt,storedToks,store
     else if(qt.length>=7&&d===2) best=Math.max(best,60); }
   return best; }
 const isBn=s=>/[\u0980-\u09FF]/.test(s);
-function fieldScore(q,row,fidx){ const bnCol={13:3,14:5,15:6}[fidx]; const lk=row[fidx]; const toks=lk?lk.split(' '):[]; const skels=toks.map(skeleton);
+const BN_TITLES=new Set(['মো','মোহা','মোহাম্মদ','মুহাম্মদ','মোহাম্মাদ','মুহাম্মাদ','মোহাম্মেদ','মুহাম্মেদ','মোছা','মোসা','মোসাম্মৎ','মোছাম্মৎ','মোসাম্মাৎ','মোছাম্মাৎ','মোসাম্মাত','মোছাম্মাত','হাজী','হাজি','আলহাজ্ব','আলহাজ','ডা','ডাক্তার']);
+const _bnTitle=t=>BN_TITLES.has(t.replace(/[.:\u0983।,]/g,''));
+const _stCache=new Map();
+function storedToks(lk){ let r=_stCache.get(lk); if(r) return r; const raw=lk?lk.split(' '):[]; const set=new Set(raw); for(const t of raw) set.add(looseToken(t)); r=[...set]; if(_stCache.size>20000) _stCache.clear(); _stCache.set(lk,r); return r; }
+/* সব টোকেন মিলতে হবে; উপাধি (md, haji…) থাকলেও না থাকলেও চলবে, মিললে সামান্য বোনাস */
+function scoreTokens(qts,toks){ let core=qts.filter(t=>!TITLES.has(t)); const titles=core.length?qts.filter(t=>TITLES.has(t)):[]; if(!core.length) core=qts;
+  let tot=0; for(const qt of core){ const sc=tokenMatchFuzzy(qt,toks); if(sc===0) return 0; tot+=sc; }
+  let r=tot/core.length; for(const t of titles){ if(toks.includes(t)){ r=Math.min(100,r+3); break; } } return r; }
+function fieldScore(q,row,fidx){ const bnCol={13:3,14:5,15:6}[fidx]; const toks=storedToks(row[fidx]);
   if(isBn(q)){ const qb=normalizeBn(q); const bn=normalizeBn(row[bnCol]);
-    if(bn.includes(qb)) return 100;
+    const bt=bn.split(' '), whole=t=>t.split(' ').every(w=>bt.includes(w)); // পুরো শব্দ মিললে ওপরে, শব্দের অংশ মিললে একটু নিচে
+    if(bn.includes(qb)) return whole(qb)?100:88;
     if(qb.split(' ').every(t=>bn.includes(t))) return 85;
+    const qcore=qb.split(' ').filter(t=>!_bnTitle(t));
+    if(qcore.length && qcore.length<qb.split(' ').length){ if(bn.includes(qcore.join(' '))) return whole(qcore.join(' '))?96:86; if(qcore.every(t=>bn.includes(t))) return 84; }
     // ধ্বনিগত মিল: আলি / আলী / আলিম … লিপ্যন্তর করে মেলানো
     const qb2=looseKey(transliterate(qb)).split(' ').filter(Boolean); if(!qb2.length) return 0;
-    let t2=0; for(const qt of qb2){ const sc=tokenMatchFuzzy(qt,toks); if(sc===0) return 0; t2+=sc; }
-    return Math.round(t2/qb2.length*0.9); }
+    return Math.round(scoreTokens(qb2,toks)*0.9); }
   const qts=looseKey(q).split(' ').filter(Boolean); if(!qts.length) return 0;
-  let tot=0; for(const qt of qts){ const sc=tokenMatchFuzzy(qt,toks); if(sc===0) return 0; tot+=sc; }
-  return tot/qts.length; }
+  return scoreTokens(qts,toks); }
 /* ============ Searcher (index-driven, chunked records) ============ */
+/* ইনডেক্স প্রথম ৩ অক্ষরে ভাগ করা — স্বরের ভেদ (rahim/rohim, hosen/hosein, mohammad/muhammad) যেন মিস না হয় */
+const VSWAP={a:'o',o:'au',u:'o',i:'e',e:'i'};
+function prefVariants(p){ const out=new Set(); for(let i=1;i<p.length;i++){ const alt=VSWAP[p[i]]; if(alt) for(const c of alt) out.add(p.slice(0,i)+c+p.slice(i+1)); } return out; }
 function decodeDeltas(arr){ const out=[]; let s=0; for(const d of arr){ s+=d; out.push(s); } return out; }
 function createSearcher(env, META, base){ base=base||'data/'; // district data dir: 'data/' Noakhali, 'data/feni/' Feni, ...
   const CH=META.chunk;
@@ -91,16 +122,25 @@ function createSearcher(env, META, base){ base=base||'data/'; // district data d
   function scopeRanges(q){ if(q.area && META.areas[q.area]){ const a=META.areas[q.area]; return [[a.start,a.end]]; } if(q.unionKey){ const u=META.unions.find(u=>u.key===q.unionKey); if(u) return [[u.start,u.end]]; } if(q.upa){ return META.unions.filter(u=>u.upa===q.upa).map(u=>[u.start,u.end]); } return null; }
   function inRanges(id, ranges){ if(!ranges) return true; return ranges.some(([s,e])=>id>=s&&id<=e); }
   function applyFilters(rec, q){ const r=rec.r, a=rec.a; if(q.unionKey && a.union_key!==q.unionKey) return false; if(q.upa && a.upa!==q.upa) return false; if(q.area && r[0]!==q.area) return false; if(q.ward && a.ward!==q.ward) return false; if(q.gender && r[1]!==q.gender) return false; if(q.dob && r[8]!==q.dob) return false; if(q.year && r[9]!==q.year) return false; if(q.vno && !r[4].includes(q.vno)) return false; return true; }
-  function scoreRec(rec, q){ const r=rec.r; const ss=[]; if(q.name){ const s=fieldScore(q.name, r, 13); if(!s) return -1; ss.push(s); } if(q.father){ const s=fieldScore(q.father, r, 14); if(!s) return -1; ss.push(s); } if(q.mother){ const s=fieldScore(q.mother, r, 15); if(!s) return -1; ss.push(s); } return ss.length? Math.round(ss.reduce((x,y)=>x+y,0)/ss.length) : 100; }
-  function finish(recs, q){ const out=[]; for(const rec of recs){ if(!applyFilters(rec,q)) continue; const pct=scoreRec(rec,q); if(pct<0) continue; rec.pct=pct; out.push(rec); } out.sort((x,y)=>y.pct-x.pct || x.id-y.id); return out; }
+  const PART_MAX=30; // আংশিক মিল (শুধু নাম / শুধু পিতা-মাতা) সর্বোচ্চ কতজন দেখানো হবে
+  function scoreRec(rec, q){ const r=rec.r; const f=[]; if(q.name) f.push(['name',fieldScore(q.name,r,13)]); if(q.father) f.push(['father',fieldScore(q.father,r,14)]); if(q.mother) f.push(['mother',fieldScore(q.mother,r,15)]);
+    if(!f.length) return 100;
+    const hit=f.filter(x=>x[1]>0); rec.m={}; f.forEach(([k,v])=>{ rec.m[k]=Math.round(v); }); rec.fq=f.length; rec.partial=false;
+    const avg=a=>a.reduce((x,y)=>x+y[1],0)/a.length;
+    if(hit.length===f.length) return Math.round(avg(hit));
+    if(q.partial && f.length>=2 && hit.length>=1){ rec.partial=true; return Math.round(avg(hit)*hit.length/f.length); }
+    return -1; }
+  function finish(recs, q){ const out=[]; for(const rec of recs){ if(!applyFilters(rec,q)) continue; const pct=scoreRec(rec,q); if(pct<0) continue; rec.pct=pct; out.push(rec); }
+    out.sort((x,y)=>(x.partial-y.partial) || y.pct-x.pct || x.id-y.id); // সব মিলেছে → আগে
+    if(!q.partial) return out; const full=out.filter(r=>!r.partial); return full.concat(out.filter(r=>r.partial).slice(0,PART_MAX)); }
   function qTokens(val){ if(!val) return []; const base=isBn(val)? looseKey(transliterate(val)) : looseKey(val); return base.split(' ').filter(Boolean); }
-  async function bucketScan(f, qt, ranges){ let plist; if(qt.length<=3){ plist=META.prefixes[f].filter(p=>p.startsWith(qt)||qt.startsWith(p)); } else { const p=qt.slice(0,3); plist=META.prefixes[f].includes(p)?[p]:[]; }
-    const blocks=await Promise.all(plist.map(p=>loadIdx(f,p))); const idmap=new Map();
-    for(const b of blocks){ if(!b) continue; for(const st in b){ const sc=tokenMatchFuzzy(qt,[st]); if(sc>0){ for(const id of decodeDeltas(b[st])){ if(ranges && !inRanges(id,ranges)) continue; if(sc>(idmap.get(id)||0)) idmap.set(id,sc); } } } }
+  async function bucketScan(f, qt, ranges){ const pset=new Set(); for(const v of [qt,...(ALIASV[qt]||[])]){ if(v.length<=3){ META.prefixes[f].forEach(p=>{ if(p.startsWith(v)||v.startsWith(p)) pset.add(p); }); } else { const p=v.slice(0,3); if(META.prefixes[f].includes(p)) pset.add(p); if(v.length>=4) prefVariants(p).forEach(x=>{ if(META.prefixes[f].includes(x)) pset.add(x); }); } }
+    const blocks=await Promise.all([...pset].map(p=>loadIdx(f,p))); const idmap=new Map();
+    for(const b of blocks){ if(!b) continue; for(const st in b){ const lt=looseToken(st); const sc=tokenMatchFuzzy(qt,lt===st?[st]:[st,lt]); if(sc>0){ for(const id of decodeDeltas(b[st])){ if(ranges && !inRanges(id,ranges)) continue; if(sc>(idmap.get(id)||0)) idmap.set(id,sc); } } } }
     return idmap; }
   async function genIds(q, ranges){
     const fields=[['n',q.name],['f',q.father],['m',q.mother]].filter(([,v])=>v);
-    const prepared=fields.map(([f,v])=>{ let qts=[...new Set(qTokens(v))]; const long=qts.filter(t=>t.length>2); if(long.length) qts=long;
+    const prepared=fields.map(([f,v])=>{ let qts=[...new Set(qTokens(v))]; const nt=qts.filter(t=>!TITLES.has(t)); if(nt.length) qts=nt; const long=qts.filter(t=>t.length>2); if(long.length) qts=long;
       // খুব প্রচলিত শব্দ (khatun, begum, md…) ইনডেক্সে লাখ লাখ এন্ট্রি — সেগুলো স্ক্যান না করে বিরল শব্দ দিয়ে খুঁজি; প্রচলিত শব্দ পরে scoreRec দিয়ে মেলানো হয়
       const H=META.heavy||{}; const rare=qts.filter(t=>!H[t]);
       if(rare.length) qts=rare; else if(qts.length>1) qts=[qts.reduce((a,b)=>(H[a]||0)<=(H[b]||0)?a:b)];
@@ -112,11 +152,14 @@ function createSearcher(env, META, base){ base=base||'data/'; // district data d
       return fmap; }));
     let acc=null;
     for(const fmap of fmaps){ if(acc===null){ acc=new Map(); for(const [id,fs] of fmap) acc.set(id,[fs,1]); } else { const nm=new Map(); for(const [id,pr] of acc){ if(fmap.has(id)) nm.set(id,[pr[0]+fmap.get(id), pr[1]+1]); } acc=nm; } if(acc.size===0) break; }
-    const out=new Map(); if(acc) for(const [id,pr] of acc) out.set(id, pr[0]/pr[1]); return out; }
+    const out=new Map(); if(acc) for(const [id,pr] of acc) out.set(id, pr[0]/pr[1]);
+    const uni=new Map(); if(fmaps.length>1) for(const fm of fmaps) for(const [id,sc] of fm){ if(!out.has(id) && sc>(uni.get(id)||0)) uni.set(id,sc); }
+    return {full:out, uni}; }
   async function search(q){
     if(q.vno){ if(q.vno.length<6) return {error:'vno_short'}; const vm=await loadV(q.vno.slice(0,6)); let ids=[]; if(vm) for(const k in vm){ if(k.includes(q.vno)) ids=ids.concat(vm[k]); } const ranges=scopeRanges(q); if(ranges) ids=ids.filter(id=>inRanges(id,ranges)); if(ids.length>150){ const total=ids.length; ids.sort((a,b)=>a-b); const recs=await fetchRecs(ids.slice(0,150)); return {results: finish(recs,q).slice(0,30), capped:total}; } const recs=await fetchRecs(ids); return {results: finish(recs,q)}; }
     const hasText=q.name||q.father||q.mother;
-    if(hasText){ const ranges=scopeRanges(q); const prov=await genIds(q,ranges); let ids=[...prov.keys()]; if(ranges) ids=ids.filter(id=>inRanges(id,ranges)); if(ids.length>150){ const total=ids.length; ids.sort((a,b)=> (prov.get(b)-prov.get(a)) || (a-b)); const recs=await fetchRecs(ids.slice(0,150)); return {results: finish(recs,q).slice(0,30), capped:total}; } const recs=await fetchRecs(ids); return {results: finish(recs,q)}; }
+    if(hasText){ const ranges=scopeRanges(q); const g=await genIds(q,ranges), prov=g.full; let ids=[...prov.keys()]; if(ranges) ids=ids.filter(id=>inRanges(id,ranges));
+      if(q.partial && ids.length<=150 && g.uni.size){ let pid=[...g.uni.keys()]; if(ranges) pid=pid.filter(id=>inRanges(id,ranges)); pid.sort((a,b)=>(g.uni.get(b)-g.uni.get(a))||(a-b)); ids=ids.concat(pid.slice(0,150)); } if(ids.length>150){ const total=ids.length; ids.sort((a,b)=> (prov.get(b)-prov.get(a)) || (a-b)); const recs=await fetchRecs(ids.slice(0,150)); return {results: finish(recs,q).slice(0,30), capped:total}; } const recs=await fetchRecs(ids); return {results: finish(recs,q)}; }
     if(q.year){ const yd=await loadY(q.year); let ids=yd?decodeDeltas(yd):[]; const ranges=scopeRanges(q); if(ranges) ids=ids.filter(id=>inRanges(id,ranges)); if(ids.length>150){ const total=ids.length; ids.sort((a,b)=>a-b); const recs=await fetchRecs(ids.slice(0,150)); return {results: finish(recs,q).slice(0,30), capped:total}; } const recs=await fetchRecs(ids); return {results: finish(recs,q)}; }
     let ranges=scopeRanges(q);
     if(q.ward && q.unionKey && !q.area){ ranges=Object.values(META.areas).filter(a=>a.union_key===q.unionKey && a.ward===q.ward).map(a=>[a.start,a.end]); }
@@ -130,4 +173,4 @@ function createSearcher(env, META, base){ base=base||'data/'; // district data d
   async function loadDetail(rec){ if(rec._det) return; const c=Math.floor(rec.id/CH); const lines=await loadDet(c); const d=lines&&lines[rec.id-c*CH]; if(d){ rec.r[7]=d[0]; rec.r[11]=d[1]; rec.r[12]=d[2]; } rec._det=true; }
   return {search, loadDetail, scanFirst};
 }
-if(typeof module!=='undefined' && module.exports) module.exports={createSearcher, fieldScore, looseKey, transliterate};
+if(typeof module!=='undefined' && module.exports) module.exports={createSearcher, fieldScore, looseKey, transliterate, looseToken};
