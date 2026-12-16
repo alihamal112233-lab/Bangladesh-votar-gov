@@ -635,7 +635,7 @@ async function runSearch(p){ page=p; const seq=++searchSeq;
   }
   $('status').textContent='খোঁজা হচ্ছে…';
   $('results').innerHTML=''; $('pager').style.display='none';
-  const q={name, father, mother, partial:true, unionKey:union, upa:(typeof selectedUpaEn==='function'?selectedUpaEn():upaSel.value), ward, area, gender, dob, year, vno};
+  const q={name, father, mother, partial:false, unionKey:union, upa:(typeof selectedUpaEn==='function'?selectedUpaEn():upaSel.value), ward, area, gender, dob, year, vno};
   let res; try{ res=await searcher.search(q); }catch(e){ if(seq===searchSeq) $('status').textContent='আবার চেষ্টা করুন'; return; }
   if(seq!==searchSeq) return;
   if(res.error==='vno_short'){ $('status').textContent='ভোটার নম্বর দিয়ে খুঁজতে অন্তত প্রথম ৬টি সংখ্যা লিখুন'; lastResults=[]; renderPage(1); return; }

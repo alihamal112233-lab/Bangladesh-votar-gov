@@ -75,7 +75,7 @@ function tokenMatch(qt,storedToks,storedSkels){ let best=0; const qsk=skeleton(q
   for(let i=0;i<storedToks.length;i++){ const st=storedToks[i];
     if(qt===st) return 100;
     if(qt.length>=3&&qsk.length>=2&&qsk===storedSkels[i]) best=Math.max(best,90);
-    else if(qt.length>=3&&(st.includes(qt)||qt.includes(st))) best=Math.max(best,85);
+    else if(qt.length>=3&&st.includes(qt)&&qt.length>=st.length-2) best=Math.max(best,85); // লম্বা শব্দ ছোট নামে মিলবে না (ফরিদুল ≠ ফরিদ)
   } return best; }
 function tokenMatchFuzzy(qt,storedToks){ let best=tokenMatch(qt,storedToks,storedToks.map(skeleton));
   if(best>0) return best;
@@ -123,7 +123,8 @@ function createSearcher(env, META, base){ base=base||'data/'; // district data d
   function inRanges(id, ranges){ if(!ranges) return true; return ranges.some(([s,e])=>id>=s&&id<=e); }
   function applyFilters(rec, q){ const r=rec.r, a=rec.a; if(q.unionKey && a.union_key!==q.unionKey) return false; if(q.upa && a.upa!==q.upa) return false; if(q.area && r[0]!==q.area) return false; if(q.ward && a.ward!==q.ward) return false; if(q.gender && r[1]!==q.gender) return false; if(q.dob && r[8]!==q.dob) return false; if(q.year && r[9]!==q.year) return false; if(q.vno && !r[4].includes(q.vno)) return false; return true; }
   const PART_MAX=30; // আংশিক মিল (শুধু নাম / শুধু পিতা-মাতা) সর্বোচ্চ কতজন দেখানো হবে
-  function scoreRec(rec, q){ const r=rec.r; const f=[]; if(q.name) f.push(['name',fieldScore(q.name,r,13)]); if(q.father) f.push(['father',fieldScore(q.father,r,14)]); if(q.mother) f.push(['mother',fieldScore(q.mother,r,15)]);
+  function scoreRec(rec, q){ const r=rec.r; const FIELD_MIN=60, fs=(v,i)=>{ const x=fieldScore(v,r,i); return x>=FIELD_MIN?x:0; }; // দুর্বল মিল (ফরিদুল ≈ ফরিদ) বাদ
+    const f=[]; if(q.name) f.push(['name',fs(q.name,13)]); if(q.father) f.push(['father',fs(q.father,14)]); if(q.mother) f.push(['mother',fs(q.mother,15)]);
     if(!f.length) return 100;
     const hit=f.filter(x=>x[1]>0); rec.m={}; f.forEach(([k,v])=>{ rec.m[k]=Math.round(v); }); rec.fq=f.length; rec.partial=false;
     const nt=s=>normalizeBn(s||'').split(' ').filter(t=>t&&!_bnTitle(t)).length; // বাড়তি শব্দ কম হলে আগে (ফরহাদ → "ফরহাদ" আগে, "ফরহাদ আলী খান" পরে)
