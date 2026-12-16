@@ -126,12 +126,14 @@ function createSearcher(env, META, base){ base=base||'data/'; // district data d
   function scoreRec(rec, q){ const r=rec.r; const f=[]; if(q.name) f.push(['name',fieldScore(q.name,r,13)]); if(q.father) f.push(['father',fieldScore(q.father,r,14)]); if(q.mother) f.push(['mother',fieldScore(q.mother,r,15)]);
     if(!f.length) return 100;
     const hit=f.filter(x=>x[1]>0); rec.m={}; f.forEach(([k,v])=>{ rec.m[k]=Math.round(v); }); rec.fq=f.length; rec.partial=false;
+    const nt=s=>normalizeBn(s||'').split(' ').filter(t=>t&&!_bnTitle(t)).length; // বাড়তি শব্দ কম হলে আগে (ফরহাদ → "ফরহাদ" আগে, "ফরহাদ আলী খান" পরে)
+    rec.ex=(q.name?Math.max(0,nt(r[3])-nt(q.name)):0)+(q.father?Math.max(0,nt(r[5])-nt(q.father)):0)+(q.mother?Math.max(0,nt(r[6])-nt(q.mother)):0);
     const avg=a=>a.reduce((x,y)=>x+y[1],0)/a.length;
     if(hit.length===f.length) return Math.round(avg(hit));
     if(q.partial && f.length>=2 && hit.length>=1){ rec.partial=true; return Math.round(avg(hit)*hit.length/f.length); }
     return -1; }
   function finish(recs, q){ const out=[]; for(const rec of recs){ if(!applyFilters(rec,q)) continue; const pct=scoreRec(rec,q); if(pct<0) continue; rec.pct=pct; out.push(rec); }
-    out.sort((x,y)=>(x.partial-y.partial) || y.pct-x.pct || x.id-y.id); // সব মিলেছে → আগে
+    out.sort((x,y)=>(x.partial-y.partial) || y.pct-x.pct || (x.ex||0)-(y.ex||0) || x.id-y.id); // সব মিলেছে → আগে
     if(!q.partial) return out; const full=out.filter(r=>!r.partial); return full.concat(out.filter(r=>r.partial).slice(0,PART_MAX)); }
   function qTokens(val){ if(!val) return []; const base=isBn(val)? looseKey(transliterate(val)) : looseKey(val); return base.split(' ').filter(Boolean); }
   async function bucketScan(f, qt, ranges){ const pset=new Set(); for(const v of [qt,...(ALIASV[qt]||[])]){ if(v.length<=3){ META.prefixes[f].forEach(p=>{ if(p.startsWith(v)||v.startsWith(p)) pset.add(p); }); } else { const p=v.slice(0,3); if(META.prefixes[f].includes(p)) pset.add(p); if(v.length>=4) prefVariants(p).forEach(x=>{ if(META.prefixes[f].includes(x)) pset.add(x); }); } }
