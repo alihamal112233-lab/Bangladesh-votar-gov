@@ -533,7 +533,7 @@ function buildUnionOptions(){ const upa=(typeof selectedUpaEn==='function'?selec
 function refreshWardArea(){ const u=unionSel.value;
   wardSel.innerHTML='<option value="">সব ওয়ার্ড</option>'; areaSel.innerHTML='<option value="">সব এলাকা</option>';
   const wards=new Set(), areas=[];
-  Object.entries(META.areas).forEach(([code,a])=>{ if(!u||a.union_key===u){ if(a.ward)wards.add(a.ward); areas.push([code,a]); } });
+  Object.entries(META.areas).forEach(([code,a])=>{ if(!u||a.union_key===u){ const w=wardNorm(a.ward); if(w)wards.add(w); areas.push([code,a]); } });
   [...wards].sort((a,b)=>a-b).forEach(w=>{ const o=document.createElement('option'); o.value=w; o.textContent='ওয়ার্ড '+bnNum(w); wardSel.appendChild(o); });
   areas.sort((a,b)=>a[0].localeCompare(b[0])).forEach(([code,a])=>{ const o=document.createElement('option'); o.value=code; o.textContent=a.name; areaSel.appendChild(o); });
 }
@@ -662,7 +662,8 @@ ICON.hash=ICON.hash||'<svg fill="none" stroke="currentColor" stroke-linecap="rou
 function enDigits(s){ return String(s||'').replace(/[০-৯]/g,d=>String('০১২৩৪৫৬৭৮৯'.indexOf(d))); }
 function postcodeOf(a){ const m=enDigits(a&&a.post_office).match(/(\d{4})\s*$/); return m?m[1]:''; }
 function poName(a){ return String((a&&a.post_office)||'').replace(/[_\s]*[০-৯0-9]{4}\s*$/,'').trim(); }
-function wardOf(rec){ const a=(rec&&rec.a)||{}; if(a.ward) return String(a.ward);
+function wardNorm(w){ return String(w==null?'':w).replace(/[০-৯]/g,d=>String('০১২৩৪৫৬৭৮৯'.indexOf(d))).replace(/[^0-9]/g,'').replace(/^0+(?=\d)/,''); }
+function wardOf(rec){ const a=(rec&&rec.a)||{}; if(a.ward) return wardNorm(a.ward)||String(a.ward);
   const dw=((rec&&rec.r)||[])[12]; if(dw && /^[০-৯0-9]+$/.test(String(dw))) return String(dw).replace(/[০-৯]/g,d=>String('০১২৩৪৫৬৭৮৯'.indexOf(d)));
   const src=String(a.name||'')+' '+String(((rec&&rec.r)||[])[11]||'');
   const m=src.match(/ওয়ার্ড\s*(?:নং[-–\s]*)?([০-৯0-9]+)/);
