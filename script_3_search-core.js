@@ -119,7 +119,7 @@ function createSearcher(env, META, base){ base=base||'data/'; // district data d
   function loadY(y){ if(!yCache.has(y)) yCache.set(y, env.loadObj(base+'y'+y+'.js','__yidx',y).then(x=>x||null)); return yCache.get(y); }
   function recFrom(id, l){ const r=[l[0],l[1],l[2],l[3],l[4],l[5],l[6],'',l[7],l[8],l[9],'','',l[10]||'',l[11]||'',l[12]||'']; return {id, r, a: META.areas[l[0]]||{}}; }
   async function fetchRecs(ids){ const byChunk=new Map(); for(const id of ids){ const c=Math.floor(id/CH); if(!byChunk.has(c)) byChunk.set(c,[]); byChunk.get(c).push(id); } const out=[]; await Promise.all([...byChunk].map(async([c,list])=>{ const lines=await loadChunk(c); for(const id of list){ const row=lines&&lines[id-c*CH]; if(row) out.push(recFrom(id,row)); } })); return out; }
-  function _w(x){ return String(x==null?'':x).replace(/[০-৯]/g,d=>String('০১২৩৪৫৬৭৮৯'.indexOf(d))).replace(/[^0-9]/g,''); }
+  function _w(x){ return String(x==null?'':x).replace(/[০-৯]/g,d=>String('০১২৩৪৫৬৭৮৯'.indexOf(d))).replace(/[^0-9]/g,'').replace(/^0+(?=\d)/,''); }
   function scopeRanges(q){ if(q.area && META.areas[q.area]){ const a=META.areas[q.area]; return [[a.start,a.end]]; }
     if(q.ward){ const rs=Object.values(META.areas||{}).filter(a=>(!q.unionKey||a.union_key===q.unionKey)&&(!q.upa||a.upa===q.upa)&&(String(a.ward||'')===String(q.ward)||_w(a.ward)===_w(q.ward))).map(a=>[a.start,a.end]); if(rs.length) return rs; }
     if(q.unionKey){ const u=(META.unions||[]).find(u=>u.key===q.unionKey); if(u) return [[u.start,u.end]]; }
