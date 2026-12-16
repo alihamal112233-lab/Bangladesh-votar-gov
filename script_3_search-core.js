@@ -120,7 +120,10 @@ function createSearcher(env, META, base){ base=base||'data/'; // district data d
   function recFrom(id, l){ const r=[l[0],l[1],l[2],l[3],l[4],l[5],l[6],'',l[7],l[8],l[9],'','',l[10]||'',l[11]||'',l[12]||'']; return {id, r, a: META.areas[l[0]]||{}}; }
   async function fetchRecs(ids){ const byChunk=new Map(); for(const id of ids){ const c=Math.floor(id/CH); if(!byChunk.has(c)) byChunk.set(c,[]); byChunk.get(c).push(id); } const out=[]; await Promise.all([...byChunk].map(async([c,list])=>{ const lines=await loadChunk(c); for(const id of list){ const row=lines&&lines[id-c*CH]; if(row) out.push(recFrom(id,row)); } })); return out; }
   function _w(x){ return String(x==null?'':x).replace(/[০-৯]/g,d=>String('০১২৩৪৫৬৭৮৯'.indexOf(d))).replace(/[^0-9]/g,''); }
-  function scopeRanges(q){ if(q.area && META.areas[q.area]){ const a=META.areas[q.area]; return [[a.start,a.end]]; } if(q.unionKey){ const u=(META.unions||[]).find(u=>u.key===q.unionKey); if(u) return [[u.start,u.end]]; } if(q.upa){ const rs=(META.unions||[]).filter(u=>u.upa===q.upa).map(u=>[u.start,u.end]); if(rs.length) return rs; const ars=Object.values(META.areas||{}).filter(a=>a.upa===q.upa).map(a=>[a.start,a.end]); if(ars.length) return ars; } return null; }
+  function scopeRanges(q){ if(q.area && META.areas[q.area]){ const a=META.areas[q.area]; return [[a.start,a.end]]; }
+    if(q.ward){ const rs=Object.values(META.areas||{}).filter(a=>(!q.unionKey||a.union_key===q.unionKey)&&(!q.upa||a.upa===q.upa)&&(String(a.ward||'')===String(q.ward)||_w(a.ward)===_w(q.ward))).map(a=>[a.start,a.end]); if(rs.length) return rs; }
+    if(q.unionKey){ const u=(META.unions||[]).find(u=>u.key===q.unionKey); if(u) return [[u.start,u.end]]; }
+    if(q.upa){ const rs=(META.unions||[]).filter(u=>u.upa===q.upa).map(u=>[u.start,u.end]); if(rs.length) return rs; const ars=Object.values(META.areas||{}).filter(a=>a.upa===q.upa).map(a=>[a.start,a.end]); if(ars.length) return ars; } return null; }
   function inRanges(id, ranges){ if(!ranges) return true; return ranges.some(([s,e])=>id>=s&&id<=e); }
   function applyFilters(rec, q){ const r=rec.r, a=rec.a; if(q.unionKey && a.union_key!==q.unionKey) return false; if(q.upa && a.upa!==q.upa) return false; if(q.area && r[0]!==q.area) return false; if(q.ward && String(a.ward||'')!==String(q.ward) && _w(a.ward)!==_w(q.ward)) return false; if(q.gender && r[1]!==q.gender) return false; if(q.dob && r[8]!==q.dob) return false; if(q.year && r[9]!==q.year) return false; if(q.vno && !r[4].includes(q.vno)) return false; return true; }
   const PART_MAX=30; // আংশিক মিল (শুধু নাম / শুধু পিতা-মাতা) সর্বোচ্চ কতজন দেখানো হবে
@@ -137,10 +140,15 @@ function createSearcher(env, META, base){ base=base||'data/'; // district data d
   function finish(recs, q){ const out=[]; for(const rec of recs){ if(!applyFilters(rec,q)) continue; const pct=scoreRec(rec,q); if(pct<0) continue; rec.pct=pct; out.push(rec); }
     out.sort((x,y)=>(x.partial-y.partial) || y.pct-x.pct || (x.ex||0)-(y.ex||0) || x.id-y.id); // সব মিলেছে → আগে
     if(!q.partial) return out; const full=out.filter(r=>!r.partial); return full.concat(out.filter(r=>r.partial).slice(0,PART_MAX)); }
-  function qTokens(val){ if(!val) return []; const base=isBn(val)? looseKey(transliterate(val)) : looseKey(val); return base.split(' ').filter(Boolean); }
+  const RAWTOK=new Map();
+  function qTokens(val){ if(!val) return []; const bn=isBn(val); const raw=bn? transliterate(val) : String(val).toLowerCase(); const base=bn? looseKey(raw) : looseKey(val);
+    const rts=raw.split(/[^a-z0-9]+/).filter(Boolean), lts=base.split(' ').filter(Boolean);
+    lts.forEach((t,i)=>{ const set=RAWTOK.get(t)||new Set(); set.add(rts[i]||t); RAWTOK.set(t,set); });
+    return lts; }
   async function bucketScan(f, qt, ranges){ const pset=new Set(); for(const v of [qt,...(ALIASV[qt]||[])]){ if(v.length<=3){ META.prefixes[f].forEach(p=>{ if(p.startsWith(v)||v.startsWith(p)) pset.add(p); }); } else { const p=v.slice(0,3); if(META.prefixes[f].includes(p)) pset.add(p); if(v.length>=4) prefVariants(p).forEach(x=>{ if(META.prefixes[f].includes(x)) pset.add(x); }); } }
+    for(const rv of (RAWTOK.get(qt)||[])){ if(rv.length>3){ const rp=rv.slice(0,3); if(META.prefixes[f].includes(rp)) pset.add(rp); } }
     const blocks=await Promise.all([...pset].map(p=>loadIdx(f,p))); const idmap=new Map();
-    for(const b of blocks){ if(!b) continue; for(const st in b){ const lt=looseToken(st); const sc=tokenMatchFuzzy(qt,lt===st?[st]:[st,lt]); if(sc>0){ for(const id of decodeDeltas(b[st])){ if(ranges && !inRanges(id,ranges)) continue; if(sc>(idmap.get(id)||0)) idmap.set(id,sc); } } } }
+    for(const b of blocks){ if(!b) continue; for(const st in b){ const lt=looseToken(st); const cands=lt===st?[st]:[st,lt]; const l2=lt.replace(/o$/,''); if(l2!==lt){ cands.push(l2); if(ALIAS[l2]) cands.push(ALIAS[l2]); } const sc=tokenMatchFuzzy(qt,cands); if(sc>0){ for(const id of decodeDeltas(b[st])){ if(ranges && !inRanges(id,ranges)) continue; if(sc>(idmap.get(id)||0)) idmap.set(id,sc); } } } }
     return idmap; }
   async function genIds(q, ranges){
     const fields=[['n',q.name],['f',q.father],['m',q.mother]].filter(([,v])=>v);
