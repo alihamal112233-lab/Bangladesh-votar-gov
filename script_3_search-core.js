@@ -65,6 +65,9 @@ _a('jahangir',['jahangir','jahangeer','johangir','jahamgir']); _bn('jahangir',['
 _a('hossain',['hosen','hosein','hosan']); _bn('hossain',['হোসেন','হোসাইন','হুসাইন','হোসেইন','হুসেন','হোছেন','হোসাইন']);
 function looseKey(lat){ return lat.split(/\s+/).filter(Boolean).map(looseToken).join(' '); }
 function skeleton(t){ return t.replace(/[aeiou]/g,''); }
+function skeletonY(t){ return t.replace(/[aeiouy]/g,''); } // y-ও স্বরের মতো (য়-এর বানান-ভেদ: পিয়ার = piyar/piar/pior) — একটু কম স্কোর
+/* য়/y এর সম্ভাব্য রূপ: piar ⇄ piyar ⇄ pir — ইনডেক্সের প্রথম-৩-অক্ষরের বালতি যেন মিস না হয় */
+function yVars(v){ const o=new Set([v]); if(v.indexOf('y')>0) o.add(v.replace(/(?!^)y/g,'')); const ins=v.replace(/([aeiou])(?=[aeiou])/g,'$1y'); if(ins!==v) o.add(ins); const vy=v.replace(/(?!^)y/g,'i'); if(vy!==v) o.add(vy); return [...o]; }
 function lev(a,b,limit){ if(Math.abs(a.length-b.length)>limit) return limit+1;
   let prev=[...Array(b.length+1).keys()];
   for(let i=1;i<=a.length;i++){ const cur=[i]; let best=i;
@@ -75,7 +78,8 @@ function tokenMatch(qt,storedToks,storedSkels){ let best=0; const qsk=skeleton(q
   for(let i=0;i<storedToks.length;i++){ const st=storedToks[i];
     if(qt===st) return 100;
     if(qt.length>=3&&qsk.length>=2&&qsk===storedSkels[i]) best=Math.max(best,90);
-    else if(qt.length>=3&&st.includes(qt)&&qt.length>=st.length-2) best=Math.max(best,85); // লম্বা শব্দ ছোট নামে মিলবে না (ফরিদুল ≠ ফরিদ)
+    else if(qt.length>=3&&st.includes(qt)&&qt.length>=st.length-2) best=Math.max(best,85);
+    if(best<80 && qt.length>=3){ const ys=skeletonY(qt); if(ys.length>=2 && ys===skeletonY(st)) best=Math.max(best,80); } // লম্বা শব্দ ছোট নামে মিলবে না (ফরিদুল ≠ ফরিদ)
   } return best; }
 function tokenMatchFuzzy(qt,storedToks){ let best=tokenMatch(qt,storedToks,storedToks.map(skeleton));
   if(best>0) return best;
@@ -126,6 +130,7 @@ function createSearcher(env, META, base){ base=base||'data/'; // district data d
     if(q.upa){ const rs=(META.unions||[]).filter(u=>u.upa===q.upa).map(u=>[u.start,u.end]); if(rs.length) return rs; const ars=Object.values(META.areas||{}).filter(a=>a.upa===q.upa).map(a=>[a.start,a.end]); if(ars.length) return ars; } return null; }
   function inRanges(id, ranges){ if(!ranges) return true; return ranges.some(([s,e])=>id>=s&&id<=e); }
   function applyFilters(rec, q){ const r=rec.r, a=rec.a; if(q.unionKey && a.union_key!==q.unionKey) return false; if(q.upa && a.upa!==q.upa) return false; if(q.area && r[0]!==q.area) return false; if(q.ward && String(a.ward||'')!==String(q.ward) && _w(a.ward)!==_w(q.ward)) return false; if(q.gender && r[1]!==q.gender) return false; if(q.dob && r[8]!==q.dob) return false; if(q.year && r[9]!==q.year) return false; if(q.vno && !r[4].includes(q.vno)) return false; return true; }
+  const TEXT_CAP=300, TEXT_SHOW=120; // নাম/পিতা/মাতা সার্চে সর্বোচ্চ কতজন প্রার্থী আনা ও দেখানো হবে
   const PART_MAX=30; // আংশিক মিল (শুধু নাম / শুধু পিতা-মাতা) সর্বোচ্চ কতজন দেখানো হবে
   function scoreRec(rec, q){ const r=rec.r; const FIELD_MIN=60, fs=(v,i)=>{ const x=fieldScore(v,r,i); return x>=FIELD_MIN?x:0; }; // দুর্বল মিল (ফরিদুল ≈ ফরিদ) বাদ
     const f=[]; if(q.name) f.push(['name',fs(q.name,13)]); if(q.father) f.push(['father',fs(q.father,14)]); if(q.mother) f.push(['mother',fs(q.mother,15)]);
@@ -145,8 +150,8 @@ function createSearcher(env, META, base){ base=base||'data/'; // district data d
     const rts=raw.split(/[^a-z0-9]+/).filter(Boolean), lts=base.split(' ').filter(Boolean);
     lts.forEach((t,i)=>{ const set=RAWTOK.get(t)||new Set(); set.add(rts[i]||t); RAWTOK.set(t,set); });
     return lts; }
-  async function bucketScan(f, qt, ranges){ const pset=new Set(); for(const v of [qt,...(ALIASV[qt]||[])]){ if(v.length<=3){ META.prefixes[f].forEach(p=>{ if(p.startsWith(v)||v.startsWith(p)) pset.add(p); }); } else { const p=v.slice(0,3); if(META.prefixes[f].includes(p)) pset.add(p); if(v.length>=4) prefVariants(p).forEach(x=>{ if(META.prefixes[f].includes(x)) pset.add(x); }); } }
-    for(const rv of (RAWTOK.get(qt)||[])){ if(rv.length>3){ const rp=rv.slice(0,3); if(META.prefixes[f].includes(rp)) pset.add(rp); } }
+  async function bucketScan(f, qt, ranges){ const pset=new Set(); const _vs=new Set(); for(const v0 of [qt,...(ALIASV[qt]||[])]) for(const v1 of yVars(v0)) _vs.add(v1); for(const v of _vs){ if(v.length<=3){ META.prefixes[f].forEach(p=>{ if(p.startsWith(v)||v.startsWith(p)) pset.add(p); }); } else { const p=v.slice(0,3); if(META.prefixes[f].includes(p)) pset.add(p); if(v.length>=4) prefVariants(p).forEach(x=>{ if(META.prefixes[f].includes(x)) pset.add(x); }); } }
+    for(const rv0 of (RAWTOK.get(qt)||[])) for(const rv of yVars(rv0)){ if(rv.length>3){ const rp=rv.slice(0,3); if(META.prefixes[f].includes(rp)) pset.add(rp); prefVariants(rp).forEach(x=>{ if(META.prefixes[f].includes(x)) pset.add(x); }); } else { META.prefixes[f].forEach(p=>{ if(p.startsWith(rv)) pset.add(p); }); } }
     const blocks=await Promise.all([...pset].map(p=>loadIdx(f,p))); const idmap=new Map();
     for(const b of blocks){ if(!b) continue; for(const st in b){ const lt=looseToken(st); const cands=lt===st?[st]:[st,lt]; const l2=lt.replace(/o$/,''); if(l2!==lt){ cands.push(l2); if(ALIAS[l2]) cands.push(ALIAS[l2]); } const sc=tokenMatchFuzzy(qt,cands); if(sc>0){ for(const id of decodeDeltas(b[st])){ if(ranges && !inRanges(id,ranges)) continue; if(sc>(idmap.get(id)||0)) idmap.set(id,sc); } } } }
     return idmap; }
@@ -162,8 +167,12 @@ function createSearcher(env, META, base){ base=base||'data/'; // district data d
       const tmaps=await Promise.all(qts.map(qt=>bucketScan(f,qt,ranges)));
       const fmap=new Map(); for(const [id] of tmaps[0]){ let sum=0, ok=true; for(const m of tmaps){ const sc=m.get(id); if(sc===undefined){ ok=false; break; } sum+=sc; } if(ok) fmap.set(id, sum/tmaps.length); }
       return fmap; }));
+    /* কোনো ঘরের (যেমন মাতার নাম) ইনডেক্স-বানান না মিললে পুরো সার্চ খালি হবে না — যে ঘরগুলো প্রার্থী দিয়েছে তাদের দিয়ে খুঁজে, চূড়ান্ত মিল scoreRec-এ বাংলা লেখা দিয়ে যাচাই হয় */
+    const live=fmaps.filter(m=>m.size>0);
+    let use=live.length?live:fmaps;
+    if(use.length>1){ let inter=null; for(const m of use){ if(inter===null){ inter=new Set(m.keys()); } else { for(const id of [...inter]) if(!m.has(id)) inter.delete(id); } } if(inter && inter.size===0){ use=[live.reduce((a,b)=>a.size<=b.size?a:b)]; } }
     let acc=null;
-    for(const fmap of fmaps){ if(acc===null){ acc=new Map(); for(const [id,fs] of fmap) acc.set(id,[fs,1]); } else { const nm=new Map(); for(const [id,pr] of acc){ if(fmap.has(id)) nm.set(id,[pr[0]+fmap.get(id), pr[1]+1]); } acc=nm; } if(acc.size===0) break; }
+    for(const fmap of use){ if(acc===null){ acc=new Map(); for(const [id,fs] of fmap) acc.set(id,[fs,1]); } else { const nm=new Map(); for(const [id,pr] of acc){ if(fmap.has(id)) nm.set(id,[pr[0]+fmap.get(id), pr[1]+1]); } acc=nm; } if(acc.size===0) break; }
     const out=new Map(); if(acc) for(const [id,pr] of acc) out.set(id, pr[0]/pr[1]);
     const uni=new Map(); if(fmaps.length>1) for(const fm of fmaps) for(const [id,sc] of fm){ if(!out.has(id) && sc>(uni.get(id)||0)) uni.set(id,sc); }
     return {full:out, uni}; }
@@ -171,7 +180,7 @@ function createSearcher(env, META, base){ base=base||'data/'; // district data d
     if(q.vno){ if(q.vno.length<6) return {error:'vno_short'}; const vm=await loadV(q.vno.slice(0,6)); let ids=[]; if(vm) for(const k in vm){ if(k.includes(q.vno)) ids=ids.concat(vm[k]); } const ranges=scopeRanges(q); if(ranges) ids=ids.filter(id=>inRanges(id,ranges)); if(ids.length>150){ const total=ids.length; ids.sort((a,b)=>a-b); const recs=await fetchRecs(ids.slice(0,150)); return {results: finish(recs,q).slice(0,30), capped:total}; } const recs=await fetchRecs(ids); return {results: finish(recs,q)}; }
     const hasText=q.name||q.father||q.mother;
     if(hasText){ const ranges=scopeRanges(q); const g=await genIds(q,ranges), prov=g.full; let ids=[...prov.keys()]; if(ranges) ids=ids.filter(id=>inRanges(id,ranges));
-      if(q.partial && ids.length<=150 && g.uni.size){ let pid=[...g.uni.keys()]; if(ranges) pid=pid.filter(id=>inRanges(id,ranges)); pid.sort((a,b)=>(g.uni.get(b)-g.uni.get(a))||(a-b)); ids=ids.concat(pid.slice(0,150)); } if(ids.length>150){ const total=ids.length; ids.sort((a,b)=> (prov.get(b)-prov.get(a)) || (a-b)); const recs=await fetchRecs(ids.slice(0,150)); return {results: finish(recs,q).slice(0,30), capped:total}; } const recs=await fetchRecs(ids); return {results: finish(recs,q)}; }
+      if(q.partial && ids.length<=TEXT_CAP && g.uni.size){ let pid=[...g.uni.keys()]; if(ranges) pid=pid.filter(id=>inRanges(id,ranges)); pid.sort((a,b)=>(g.uni.get(b)-g.uni.get(a))||(a-b)); ids=ids.concat(pid.slice(0,TEXT_CAP)); } if(ids.length>TEXT_CAP){ const total=ids.length; ids.sort((a,b)=> (prov.get(b)-prov.get(a)) || (a-b)); const recs=await fetchRecs(ids.slice(0,TEXT_CAP)); return {results: finish(recs,q).slice(0,TEXT_SHOW), capped:total}; } const recs=await fetchRecs(ids); return {results: finish(recs,q)}; }
     if(q.year){ const yd=await loadY(q.year); let ids=yd?decodeDeltas(yd):[]; const ranges=scopeRanges(q); if(ranges) ids=ids.filter(id=>inRanges(id,ranges)); if(ids.length>150){ const total=ids.length; ids.sort((a,b)=>a-b); const recs=await fetchRecs(ids.slice(0,150)); return {results: finish(recs,q).slice(0,30), capped:total}; } const recs=await fetchRecs(ids); return {results: finish(recs,q)}; }
     let ranges=scopeRanges(q);
     if(q.ward && !q.area){ const rs=Object.values(META.areas||{}).filter(a=>(!q.unionKey||a.union_key===q.unionKey) && (String(a.ward||'')===String(q.ward)||_w(a.ward)===_w(q.ward))).map(a=>[a.start,a.end]); if(rs.length) ranges=rs; }
