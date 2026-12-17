@@ -493,7 +493,7 @@ input::placeholder{opacity:1;color:#7d968b}
 </div></div>
 <script src="script_1_meta.js"></script>
 <script src="script_2_sample.js"></script>
-<script src="script_3_search-core.js?v=20261216c"></script>
+<script src="script_3_search-core.js?v=20261217b"></script>
 <script src="districts.js?v=20261212f"></script>
 
 <script>
@@ -1376,6 +1376,8 @@ function slipRec(btn){ const gi=Number(btn.dataset.i); const rec=recAt(gi); if(!
 .step select:disabled{opacity:.6!important;cursor:not-allowed!important;color:#64748b!important;background:#f1f5f9!important}
 .pc.capturing .pc-btns{display:none!important}
 .pc.capturing{transform:none!important}
+/* ডাউনলোড করা কার্ডের ছবিতে বর্ডার — html2canvas গ্রেডিয়েন্ট-বর্ডার (transparent border + border-box) আঁকতে পারে না, তাই ক্যাপচারের সময় সলিড বর্ডার */
+.pc.capturing{border:3px solid var(--ac,#0e7a5f)!important;background:linear-gradient(#fff,#fbfcff)!important;box-shadow:none!important;border-radius:16px!important;margin:0!important}
 .gpill{display:inline-block;margin-left:6px;vertical-align:middle;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;background:#ede9fe;color:#6d28d9;border:1px solid #c4b5fd}
 .pc.g-f .gpill{background:#fce7f3;color:#be185d;border-color:#f9a8d4}
 .pc-id{cursor:pointer;user-select:all}
