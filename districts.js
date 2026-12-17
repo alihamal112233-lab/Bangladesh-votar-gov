@@ -132,6 +132,7 @@ const DISTRICTS=[
     unionExample: "সাঘাটা"
   },
  {slug:'gaibandha-3-sadullapur', district:'গাইবান্ধা', bn:'গাইবান্ধা-৩ (সাদুল্লাপুর-পলাশবাড়ী)', division:'রংপুর', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-4/gaibandha-3-sadullapur/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-4/gaibandha-3-sadullapur/meta.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-4/gaibandha-3-sadullapur/sample.js', unionExample:'সাদুল্লাপুর'},
+ {slug:'kushtia-3-kushtia-sadar', district:'কুষ্টিয়া', bn:'কুষ্টিয়া-৩ (কুষ্টিয়া সদর)', division:'খুলনা', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-4/kushtia-3-kushtia-sadar/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-4/kushtia-3-kushtia-sadar/meta.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-4/kushtia-3-kushtia-sadar/sample.js', unionExample:'কুষ্টিয়া সদর'},
 
   {
     slug: "lalmonirhat-sadar",
