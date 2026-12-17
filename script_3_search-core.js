@@ -170,7 +170,10 @@ function createSearcher(env, META, base){ base=base||'data/'; // district data d
     /* কোনো ঘরের (যেমন মাতার নাম) ইনডেক্স-বানান না মিললে পুরো সার্চ খালি হবে না — যে ঘরগুলো প্রার্থী দিয়েছে তাদের দিয়ে খুঁজে, চূড়ান্ত মিল scoreRec-এ বাংলা লেখা দিয়ে যাচাই হয় */
     const live=fmaps.filter(m=>m.size>0);
     let use=live.length?live:fmaps;
-    if(use.length>1){ let inter=null; for(const m of use){ if(inter===null){ inter=new Set(m.keys()); } else { for(const id of [...inter]) if(!m.has(id)) inter.delete(id); } } if(inter && inter.size===0){ use=[live.reduce((a,b)=>a.size<=b.size?a:b)]; } }
+    if(use.length>1){ let inter=null; for(const m of use){ if(inter===null){ inter=new Set(m.keys()); } else { for(const id of [...inter]) if(!m.has(id)) inter.delete(id); } } if(inter && inter.size===0){
+      /* কোনো ঘরের বানান না মিললেও সব ঘর একসাথে ফেলে দেব না: যেসব ঘরের জোড়া মিলে আছে (যেমন নাম∩পিতা) সেগুলোর প্রার্থী নিই; চূড়ান্ত মিল scoreRec-এ যাচাই হয় */
+      const pair=new Map(); for(let i=0;i<use.length;i++) for(let j=i+1;j<use.length;j++){ for(const id of use[i].keys()){ if(use[j].has(id)){ const sc=(use[i].get(id)+use[j].get(id))/2; if(sc>(pair.get(id)||0)) pair.set(id,sc); } } }
+      use = pair.size ? [pair] : [use.reduce((a,b)=>a.size>=b.size?a:b)]; } }
     let acc=null;
     for(const fmap of use){ if(acc===null){ acc=new Map(); for(const [id,fs] of fmap) acc.set(id,[fs,1]); } else { const nm=new Map(); for(const [id,pr] of acc){ if(fmap.has(id)) nm.set(id,[pr[0]+fmap.get(id), pr[1]+1]); } acc=nm; } if(acc.size===0) break; }
     const out=new Map(); if(acc) for(const [id,pr] of acc) out.set(id, pr[0]/pr[1]);
