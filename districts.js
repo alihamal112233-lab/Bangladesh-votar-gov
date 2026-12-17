@@ -133,6 +133,9 @@ const DISTRICTS=[
   },
  {slug:'gaibandha-3-sadullapur', district:'গাইবান্ধা', bn:'গাইবান্ধা-৩ (সাদুল্লাপুর-পলাশবাড়ী)', division:'রংপুর', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-4/gaibandha-3-sadullapur/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-4/gaibandha-3-sadullapur/meta.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-4/gaibandha-3-sadullapur/sample.js', unionExample:'সাদুল্লাপুর'},
  {slug:'kushtia-3-kushtia-sadar', district:'কুষ্টিয়া', bn:'কুষ্টিয়া-৩ (কুষ্টিয়া সদর)', division:'খুলনা', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-4/kushtia-3-kushtia-sadar/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-4/kushtia-3-kushtia-sadar/meta.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-4/kushtia-3-kushtia-sadar/sample.js', unionExample:'কুষ্টিয়া সদর'},
+ {slug:'rajbari', district:'রাজবাড়ী', bn:'রাজবাড়ী', division:'ঢাকা', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-3/rajbari/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-3/rajbari/meta.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-3/rajbari/sample.js', unionExample:'আলীপুর'},
+ {slug:'shariatpur', district:'শরীয়তপুর', bn:'শরীয়তপুর', division:'ঢাকা', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-3/shariatpur/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-3/shariatpur/meta.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-3/shariatpur/sample.js', unionExample:'আঙ্গারিয়া'},
+ {slug:'gopalganj', district:'গোপালগঞ্জ', bn:'গোপালগঞ্জ', division:'ঢাকা', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-3/gopalganj/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-3/gopalganj/meta.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-3/gopalganj/sample.js', unionExample:'করপাড়া'},
 
   {
     slug: "lalmonirhat-sadar",
