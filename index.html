@@ -880,6 +880,7 @@ async function copyRec(btn){ const rec=recAt(btn.dataset.i); if(rec && !isUnlock
 /* ===== district selector: per-district meta/sample/searcher, last choice remembered ===== */
 window.__curSample=window.__sample;
 const __districtState={};
+const __districtStateP={}; // slug -> in-flight load promise (একই ডাটা দুইবার লোড হবে না)
 __districtState[curDistrict.slug]={meta:META, sample:window.__sample, searcher:searcher};
 const divisionSel=document.getElementById('divisionSelect');
 const districtSel=document.getElementById('districtSelect');
@@ -916,16 +917,37 @@ refreshDivisions(); curDivision=''; divisionSel.value=''; refreshDistricts(); di
 setUpaPlaceholder((META.upazilas||[]).length);
 let __districtSeq=0;
 function loadScriptFile(name){ return new Promise((resolve)=>{ const s=document.createElement('script'); s.src=name; s.onload=()=>resolve(true); s.onerror=()=>resolve(false); document.head.appendChild(s); }); }
+async function fetchEvalVar(url, varname){
+  // meta/sample ফাইল শুধু window.__meta / window.__sample সেট করে।
+  // fetch করে আলাদা window scope-এ eval করি — তাতে একসাথে অনেক ফাইল parallel লোড হলেও global-এ রেস হয় না।
+  try{
+    const res=await fetch(url,{cache:'force-cache'});
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const code=await res.text();
+    const w={};
+    new Function('window', code)(w);
+    const v=w[varname];
+    if(v===undefined) throw new Error('missing '+varname);
+    return v;
+  }catch(e){ return undefined; }
+}
 async function ensureDistrictState(slug){
-  let st=__districtState[slug];
-  if(st) return st;
+  if(__districtState[slug]) return __districtState[slug];
+  if(__districtStateP[slug]) return __districtStateP[slug];
   const d=DISTRICTS.find(x=>x.slug===slug); if(!d) return null;
-  const prevMeta=META;
-  const okMeta=await loadScriptFile(d.meta); const meta=window.__meta;
-  await loadScriptFile(d.sample); const sample=window.__sample;
-  if(!okMeta||!meta||meta===prevMeta) return null;
-  st={meta:meta, sample:sample, searcher:createSearcher(env, meta, d.base)};
-  __districtState[slug]=st; return st;
+  const p=(async()=>{
+    let [meta,sample]=await Promise.all([fetchEvalVar(d.meta,'__meta'), fetchEvalVar(d.sample,'__sample')]);
+    if(!meta){ // fallback: পুরোনো পদ্ধতি (script tag, sequential)
+      const prevMeta=META;
+      const okMeta=await loadScriptFile(d.meta); meta=window.__meta;
+      await loadScriptFile(d.sample); sample=window.__sample;
+      if(!okMeta||!meta||meta===prevMeta) return null;
+    }
+    const st={meta:meta, sample:sample, searcher:createSearcher(env, meta, d.base)};
+    __districtState[slug]=st; return st;
+  })();
+  __districtStateP[slug]=p;
+  try{ return await p; } finally { if(!__districtState[slug]) delete __districtStateP[slug]; }
 }
 async function switchDistrict(slug, save){
   const d=DISTRICTS.find(x=>x.slug===slug);
@@ -944,8 +966,8 @@ async function switchDistrict(slug, save){
   const dn=districtNameOf(d);
   const siblings=DISTRICTS.filter(x=>x.division===d.division && districtNameOf(x)===dn);
   if(siblings.length>1){
-    // ensure all sibling metas loaded
-    for(const s of siblings){ if(!__districtState[s.slug]) await ensureDistrictState(s.slug); }
+    // ensure all sibling metas loaded (parallel)
+    await Promise.all(siblings.map(s=>__districtState[s.slug]||ensureDistrictState(s.slug)));
     __upaSlugMap={};
     upaSel.innerHTML=''; const o0=document.createElement('option'); o0.value=''; upaSel.appendChild(o0);
     const seen=new Set(); let totalUpa=0;
@@ -978,11 +1000,8 @@ async function selectDistrictName(dn, save){
   // একাধিক ডাটাসেট থাকলে সবগুলোর meta লোড করে উপজেলা একসাথে দেখাবো
   const seq=++__districtSeq;
   $('status').textContent='তালিকা লোড হচ্ছে…';
-  const states=[];
-  for(const d of list){
-    const st = __districtState[d.slug] || await ensureDistrictState(d.slug);
-    if(st) states.push({d,st});
-  }
+  const loaded=await Promise.all(list.map(async d=>({d, st: __districtState[d.slug] || await ensureDistrictState(d.slug)})));
+  const states=loaded.filter(x=>x.st);
   if(seq!==__districtSeq) return;
   if(!states.length){ $('status').textContent='ডাটা লোড হয়নি। একটু পরে আবার চেষ্টা করুন।'; return; }
   // ডিফল্ট ডাটাসেট
