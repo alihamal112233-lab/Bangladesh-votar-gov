@@ -31,8 +31,8 @@ const DISTRICTS=[
  {slug:'coxsbazar-1-chakaria', district:'কক্সবাজার', bn:'কক্সবাজার-১ (চকরিয়া)', division:'চট্টগ্রাম', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-/coxsbazar-1-chakaria/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-/coxsbazar-1-chakaria/meta.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-/coxsbazar-1-chakaria/sample.js', unionExample:'চকরিয়া'},
  {slug:'coxsbazar-3-sadar', district:'কক্সবাজার', bn:'কক্সবাজার-৩ (সদর)', division:'চট্টগ্রাম', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-/coxsbazar-3-sadar/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-/coxsbazar-3-sadar/meta.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-/coxsbazar-3-sadar/sample.js', unionExample:'কক্সবাজার সদর'},
  {slug:'coxsbazar-4-teknaf', district:'কক্সবাজার', bn:'কক্সবাজার-৪ (টেকনাফ)', division:'চট্টগ্রাম', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-/coxsbazar-4-teknaf/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-/coxsbazar-4-teknaf/meta.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-/coxsbazar-4-teknaf/sample.js', unionExample:'টেকনাফ'},
- {slug:'cumilla-8-chauddagram', district:'কুমিল্লা', bn:'কুমিল্লা-৮ (চৌদ্দগ্রাম)', division:'চট্টগ্রাম', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-/cumilla-8-chauddagram/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-/cumilla-8-chauddagram/meta.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-/cumilla-8-chauddagram/sample.js', unionExample:'চৌদ্দগ্রাম'},
- {slug:'cumilla-8-boruda', district:'কুমিল্লা', bn:'কুমিল্লা-৮ (বরুড়া)', division:'চট্টগ্রাম', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-4/cumilla-8-boruda/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-4/cumilla-8-boruda/meta.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-4/cumilla-8-boruda/sample.js', unionExample:'ওয়ার্ড নং-১'},
+ {slug:'cumilla-8-chauddagram', district:'কুমিল্লা', bn:'চৌদ্দগ্রাম', division:'চট্টগ্রাম', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-/cumilla-8-chauddagram/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-/cumilla-8-chauddagram/meta.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-/cumilla-8-chauddagram/sample.js', unionExample:'চৌদ্দগ্রাম'},
+ {slug:'cumilla-8-boruda', district:'কুমিল্লা', bn:'বরুড়া', division:'চট্টগ্রাম', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-4/cumilla-8-boruda/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-4/cumilla-8-boruda/meta.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-4/cumilla-8-boruda/sample.js', unionExample:'ওয়ার্ড নং-১'},
  {slug:'patuakhali-2-bauphal', district:'পটুয়াখালী', bn:'পটুয়াখালী-২ (বাউফল)', division:'বরিশাল', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-/patuakhali-2-bauphal/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-/patuakhali-2-bauphal/meta.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-/patuakhali-2-bauphal/sample.js', unionExample:'বাউফল'},
  {slug:'chattogram-9-kotwali', district:'চট্টগ্রাম', bn:'চট্টগ্রাম-৯ (কোতোয়ালী)', division:'চট্টগ্রাম', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-4/chattogram-9-kotwali/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-4/chattogram-9-kotwali/meta.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-4/chattogram-9-kotwali/sample.js', unionExample:'বাকলীয়া'},
  {slug:'chattogram-10-khulshi', district:'চট্টগ্রাম', bn:'চট্টগ্রাম-১০ (খুলশী)', division:'চট্টগ্রাম', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-4/chattogram-10-khulshi/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-4/chattogram-10-khulshi/meta.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-4/chattogram-10-khulshi/sample.js', unionExample:'খুলশী'}
@@ -193,7 +193,7 @@ const DISTRICTS=[
   {
     slug: "cumilla-chandina",
     district: "কুমিল্লা",
-    bn: "কুমিল্লা (চান্দিনা)",
+    bn: "চান্দিনা",
     division: "চট্টগ্রাম",
     base: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/cumilla-chandina/data/",
     meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/cumilla-chandina/meta.js",
@@ -203,7 +203,7 @@ const DISTRICTS=[
   {
     slug: "cumilla-adarsha-sadar",
     district: "কুমিল্লা",
-    bn: "কুমিল্লা (আদর্শ সদর)",
+    bn: "আদর্শ সদর",
     division: "চট্টগ্রাম",
     base: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/cumilla-adarsha-sadar/data/",
     meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/cumilla-adarsha-sadar/meta.js",
@@ -214,7 +214,7 @@ const DISTRICTS=[
   {
     slug: "cumilla-burichang",
     district: "কুমিল্লা",
-    bn: "কুমিল্লা (বুড়িচং-ব্রাহ্মণপাড়া)",
+    bn: "বুড়িচং-ব্রাহ্মণপাড়া",
     division: "চট্টগ্রাম",
     base: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/cumilla-burichang/data/",
     meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/cumilla-burichang/meta.js",
@@ -225,7 +225,7 @@ const DISTRICTS=[
   {
     slug: "cumilla-debidwar",
     district: "কুমিল্লা",
-    bn: "কুমিল্লা-৪ (দেবিদ্বার)",
+    bn: "দেবিদ্বার",
     division: "চট্টগ্রাম",
     base: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/cumilla-debidwar/data/",
     meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/cumilla-debidwar/meta.js",
@@ -452,7 +452,7 @@ const DISTRICTS=[
  {slug:'chattogram-11-doublemooring', district:'চট্টগ্রাম', bn:'চট্টগ্রাম-১১ (ডবলমুরিং)', division:'চট্টগ্রাম', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-10/chattogram-11-doublemooring/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-10/chattogram-11-doublemooring/meta.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-10/chattogram-11-doublemooring/sample.js', unionExample:'ডবলমুরিং'},
  {slug:'chattogram-12-patiya', district:'চট্টগ্রাম', bn:'চট্টগ্রাম-১২ (পটিয়া)', division:'চট্টগ্রাম', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-10/chattogram-12-patiya/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-10/chattogram-12-patiya/meta.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-10/chattogram-12-patiya/sample.js', unionExample:'পটিয়া'},
  {slug:'chattogram-15-lohagara', district:'চট্টগ্রাম', bn:'চট্টগ্রাম-১৫ (লোহাগাড়া)', division:'চট্টগ্রাম', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-10/chattogram-15-lohagara/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-10/chattogram-15-lohagara/meta.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-10/chattogram-15-lohagara/sample.js', unionExample:'লোহাগাড়া'},
- {slug:'cumilla', district:'কুমিল্লা', bn:'কুমিল্লা (পূর্ণ জেলা)', division:'চট্টগ্রাম', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-11/cumilla/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-11/cumilla/meta.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-11/cumilla/sample.js', unionExample:'জগন্নাথপুর'},
+ {slug:'cumilla', district:'কুমিল্লা', bn:'কুমিল্লা', division:'চট্টগ্রাম', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-11/cumilla/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-11/cumilla/meta.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-11/cumilla/sample.js', unionExample:'জগন্নাথপুর'},
  {slug:'sylhet', district:'সিলেট', bn:'সিলেট', division:'সিলেট', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-12/sylhet/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-12/sylhet/meta.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-12/sylhet/sample.js', unionExample:'খাদিমনগর'},
  {slug:'habiganj', district:'হবিগঞ্জ', bn:'হবিগঞ্জ', division:'সিলেট', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-12/habiganj/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-12/habiganj/meta.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-12/habiganj/sample.js', unionExample:'গাজীপুর'},
  {slug:'jamalpur', district:'জামালপুর', bn:'জামালপুর', division:'ময়মনসিংহ', base:'https://lmlmhuof.github.io/Bangladesh-voter-database-13/jamalpur/data/', meta:'https://lmlmhuof.github.io/Bangladesh-voter-database-13/jamalpur/meta.js', sample:'https://lmlmhuof.github.io/Bangladesh-voter-database-13/jamalpur/sample.js', unionExample:'পোগলদিঘা'},
