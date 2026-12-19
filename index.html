@@ -494,7 +494,7 @@ input::placeholder{opacity:1;color:#7d968b}
 <script src="script_1_meta.js"></script>
 <script src="script_2_sample.js"></script>
 <script src="script_3_search-core.js?v=20261217b"></script>
-<script src="districts.js?v=20261219a"></script>
+<script src="districts.js?v=20261219b"></script>
 
 <script>
 /* DISTRICTS তালিকা এখন districts.js ফাইলে আছে */
@@ -513,7 +513,9 @@ function loadDataFile(name, obj, key){ if(__fileCache[name]) return __fileCache[
     s.onerror=()=>{ const st=document.getElementById('status'); if(st) st.textContent='⚠️ ডাটা ফাইল পাওয়া যায়নি: '+name+' — data ফোল্ডার ও ফাইলের নাম ঠিক আছে কিনা দেখুন।'; resolve(undefined); }; document.head.appendChild(s); }));
   __keyChain[ck]=p.catch(()=>{});
   __fileCache[name]=p; return p; }
-const env={ loadText: async (name,obj,key)=>{ const b64=await loadDataFile(name,obj,key); const bin=atob(b64); const bytes=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i); const ds=new DecompressionStream('deflate'); return await new Response(new Blob([bytes]).stream().pipeThrough(ds)).text(); }, loadObj: (name,obj,key)=>loadDataFile(name,obj,key) };
+/* Multi-repo support: a district may keep c/d/i/v/y files in different repos (detBase/idxBase). */
+function routeName(name){ let best=null; for(const d of DISTRICTS){ if(d.base&&name.startsWith(d.base)&&(!best||d.base.length>best.base.length)) best=d; } if(!best) return name; const rest=name.slice(best.base.length); let target=best.base; if(/^d\d+\.js$/.test(rest)) target=best.detBase||best.base; else if(/^[ivy]/.test(rest)) target=best.idxBase||best.base; return target+rest; }
+const env={ loadText: async (name,obj,key)=>{ name=routeName(name); const b64=await loadDataFile(name,obj,key); const bin=atob(b64); const bytes=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i); const ds=new DecompressionStream('deflate'); return await new Response(new Blob([bytes]).stream().pipeThrough(ds)).text(); }, loadObj: (name,obj,key)=>loadDataFile(routeName(name),obj,key) };
 let searcher=createSearcher(env, META, curDistrict.base);
 
 const bnNum=n=>String(n).replace(/[0-9]/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
