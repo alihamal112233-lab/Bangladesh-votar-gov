@@ -225,7 +225,7 @@ const DISTRICTS=[
   {
     slug: "cumilla-debidwar",
     district: "কুমিল্লা",
-    bn: "কুমিল্লা (দেবিদ্বার)",
+    bn: "কুমিল্লা-৪ (দেবিদ্বার)",
     division: "চট্টগ্রাম",
     base: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/cumilla-debidwar/data/",
     meta: "https://lmlmhuof.github.io/Bangladesh-voter-database-2/cumilla-debidwar/meta.js",
