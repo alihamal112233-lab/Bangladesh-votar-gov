@@ -1,3 +1,15 @@
+# নতুন অ্যাকাউন্ট সেটআপ (facebookfack700-crypto) — ২০২৬-১২-২০
+
+- সাইট রিপো: `facebookfack700-crypto/Bangladesh-votar-gov` (fork; পুরনো `alihamal112233-lab` আর ব্যবহার হবে না)
+- ডেটা: `facebookfack700-crypto/Bangladesh-voter-database-1` … `-16` — voter-search-945.pages.dev মিররের পূর্ণ কপি, **৬৪ জেলা, ~১৫ GB**, প্রতিটা রিপো ≤১ GB
+- কনফিগ: `api/districts.json` (single source of truth) → `tools/build-districts.js` → `districts.js`
+- চট্টগ্রাম ও ঢাকা একাধিক রিপোতে ভাগ (`detBase`/`idxBase` রাউটিংসহ)
+- পূর্ণ অডিট: **৬৪/৬৪ জেলা OK** (ফাইল-সংখ্যা, ডিকোড, রেকর্ড-সংখ্যা সব মিলেছে)
+- লাইভ ফাংশনাল টেস্ট: **৬৪/৬৪ পাস** (নাম সার্চ)
+- মিরর সোর্স: `https://voter-search-945.pages.dev` (Cloudflare Pages, bundle-এ ডেটা)
+
+---
+
 # Voter Search BD — ডেটা ও ডিপ্লয় স্ট্যাটাস
 
 > এই ফাইলটা পরের AI/ডেভেলপারের জন্য। শেষ আপডেট: ২০২৬-১২-১৯।
