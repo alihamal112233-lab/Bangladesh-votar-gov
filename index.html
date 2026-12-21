@@ -814,26 +814,41 @@ function openFamPop(title){ let o=document.getElementById('famPop');
   o.querySelector('.fp-title').textContent=title; const b=o.querySelector('.fp-body'); b.innerHTML=''; o.classList.add('on'); return b; }
 function famLine(cls,txt){ const d=document.createElement('div'); d.className=cls; d.textContent=txt; return d; }
 function famNorm(x){ return String(x||'').replace(/\s+/g,' ').trim(); }
+function relTag(rel,g){ const m=g==='Male', f=g==='Female';
+  const T={father:['👨','পিতা','b'],mother:['👩','মাতা','g'],sib:[m?'👦':f?'👧':'🧑',m?'ভাই':f?'বোন':'ভাই/বোন',m?'b':f?'g':''],kid:[m?'👦':f?'👧':'🧑',m?'ছেলে':f?'মেয়ে':'সন্তান',m?'b':f?'g':'']}[rel]||['🧑','',''];
+  return '<span class="fam-tag '+T[2]+'">'+T[0]+' '+T[1]+'</span>'; }
 function famTag(g){ return g==='Male'?'<span class="fam-tag b">👦 ছেলে</span>':g==='Female'?'<span class="fam-tag g">👧 মেয়ে</span>':'<span class="fam-tag">🧑 অন্যান্য</span>'; }
 function drawFam(body){ const F=window.__fam; if(!F) return; const y=body.scrollTop; body.innerHTML='';
   F.recs.forEach((m,k)=>{ const me=String(m.r[4])===String(F.me.r[4]); const w=document.createElement('div'); w.className='fam-item';
-    w.innerHTML=famTag(m.r[1])+(me?'<span class="fam-tag me">এই ভোটার</span>':'')+cardHTML(m,FAM_BASE+k); body.appendChild(w); });
+    w.innerHTML=(m.rel?relTag(m.rel,m.r[1]):famTag(m.r[1]))+(me?'<span class="fam-tag me">এই ভোটার</span>':'')+cardHTML(m,FAM_BASE+k); body.appendChild(w); });
   body.scrollTop=y;
   F.recs.forEach((m,k)=>{ Promise.resolve(searcher.loadDetail(m)).then(()=>fillCard(FAM_BASE+k,m)).catch(()=>{}); }); }
 window.__famRedraw=function(){ const o=document.getElementById('famPop'); if(!o||!o.classList.contains('on')||!window.__fam) return; drawFam(o.querySelector('.fp-body')); };
 async function familyRec(btn){ const rec=recAt(btn.dataset.i); if(!rec) return; const r=rec.r, a=rec.a||{};
-  const body=openFamPop('পরিবার: '+(r[5]||'—')+' / '+(r[6]||'—'));
-  if(!famNorm(r[5])||!famNorm(r[6])){ body.appendChild(famLine('fp-msg','পিতা/মাতার নাম না থাকায় পরিবার খোঁজা যায়নি।')); return; }
+  const body=openFamPop('পরিবার: '+(r[3]||'—'));
   body.appendChild(famLine('fp-msg','খোঁজা হচ্ছে…'));
+  const nm=famNorm(r[3]), fa=famNorm(r[5]), mo=famNorm(r[6]), my=Number(r[9])||0, mine=wardOf(rec), male=r[1]==='Male', female=r[1]==='Female';
+  const base={name:'',father:'',mother:'',unionKey:a.union_key||'',upa:'',ward:'',area:'',gender:'',dob:'',year:'',vno:''};
+  const run=q=>searcher.search(Object.assign({},base,q)).then(x=>(x&&x.results)||[]).catch(()=>[]);
+  const same=m=>String(m.r[4])===String(r[4]);
+  const near=(x,y)=>{ const wx=wardOf(x), wy=wardOf(y); return (wx&&wy&&wx===wy)?0:1; };            // একই ওয়ার্ড আগে
   try{
-    const q={name:'',father:r[5],mother:r[6],unionKey:a.union_key||'',upa:'',ward:a.ward||'',area:'',gender:'',dob:'',year:'',vno:''};
-    const res=await searcher.search(q);
-    let list=((res&&res.results)||[]).filter(m=>famNorm(m.r[5])===famNorm(r[5])&&famNorm(m.r[6])===famNorm(r[6])); // পিতা ও মাতা হুবহু মিলতে হবে
-    const mine=wardOf(rec); list=list.filter(m=>{ const w=wardOf(m); return !(w&&mine)||w===mine; });                    // একই ওয়ার্ড
-    if(!list.some(m=>String(m.r[4])===String(r[4]))) list.push(rec);
-    list=list.map(m=>Object.assign({},m,{u:m.a?m.a.union_key:'', m:{father:100,mother:100}, fq:2, partial:false})); // কপি — মূল তালিকার ট্যাগ বদলাবে না
-    list.sort((x,y)=>(Number(x.r[9])||9999)-(Number(y.r[9])||9999));
-    body.innerHTML=''; window.__fam={recs:list,me:rec}; drawFam(body);
+    const [pf,pm,sb,kd]=await Promise.all([
+      fa?run({name:r[5]}):[], mo?run({name:r[6]}):[],
+      (fa&&mo)?run({father:r[5],mother:r[6]}):[],
+      nm?(male?run({father:r[3]}):female?run({mother:r[3]}):Promise.all([run({father:r[3]}),run({mother:r[3]})]).then(v=>v[0].concat(v[1]))):[] ]);
+    const older=m=>{ const y=Number(m.r[9])||0; return !(my&&y)||y<=my-12; };      // পিতা/মাতা কমপক্ষে ১২ বছরের বড়
+    const younger=m=>{ const y=Number(m.r[9])||0; return !(my&&y)||y>=my+12; };    // সন্তান কমপক্ষে ১২ বছরের ছোট
+    const uniq=l=>{ const s=new Set(); return l.filter(m=>{ const k=String(m.r[4]); if(s.has(k)||k===String(r[4])) return false; s.add(k); return true; }); };
+    const out=[];
+    uniq(pf.filter(m=>famNorm(m.r[3])===fa&&m.r[1]==='Male'&&older(m))).sort((x,y)=>near(x,rec)-near(y,rec)).slice(0,3).forEach(m=>out.push({m,rel:'father'}));
+    uniq(pm.filter(m=>famNorm(m.r[3])===mo&&m.r[1]==='Female'&&older(m))).sort((x,y)=>near(x,rec)-near(y,rec)).slice(0,3).forEach(m=>out.push({m,rel:'mother'}));
+    uniq(sb.filter(m=>famNorm(m.r[5])===fa&&famNorm(m.r[6])===mo&&!same(m)&&(!mine||!wardOf(m)||wardOf(m)===mine))).sort((x,y)=>(Number(x.r[9])||9999)-(Number(y.r[9])||9999)).forEach(m=>out.push({m,rel:'sib'}));
+    uniq(kd.filter(m=>(male?famNorm(m.r[5])===nm:female?famNorm(m.r[6])===nm:(famNorm(m.r[5])===nm||famNorm(m.r[6])===nm))&&younger(m))).sort((x,y)=>(near(x,rec)-near(y,rec))||((Number(x.r[9])||9999)-(Number(y.r[9])||9999))).forEach(m=>out.push({m,rel:'kid'}));
+    body.innerHTML='';
+    if(!out.length){ body.appendChild(famLine('fp-msg','এই ব্যক্তির পরিবারের (পিতা-মাতা, ভাই-বোন, সন্তান) কোনো সদস্য পাওয়া যায়নি।')); return; }
+    const list=out.map(o=>Object.assign({},o.m,{rel:o.rel,u:o.m.a?o.m.a.union_key:'',m:{father:100,mother:100},fq:2,partial:false}));
+    window.__fam={recs:list,me:rec}; drawFam(body);
   }catch(err){ console.error(err); body.innerHTML=''; body.appendChild(famLine('fp-msg','❌ পরিবারের তথ্য আনা যায়নি।')); }
 }
 async function downloadRec(btn){ const gi=Number(btn.dataset.i); const rec=recAt(gi); if(!rec) return; if(!isUnlocked(rec)){ askUnlock(rec.r[4],rec.r[3]); return; }
@@ -845,11 +860,12 @@ async function downloadRec(btn){ const gi=Number(btn.dataset.i); const rec=recAt
   const snap=(sc)=>Promise.race([
     html2canvas(el,{scale:sc,backgroundColor:'#ffffff',useCORS:true,logging:false,imageTimeout:4000,removeContainer:true,
       ignoreElements:e=>!!(e.classList&&(e.classList.contains('mt')||e.classList.contains('pc-btns')))}),
-    new Promise((_,rj)=>setTimeout(()=>rj(new Error('timeout')),20000))]);
+    new Promise((_,rj)=>setTimeout(()=>rj(new Error('timeout')),25000))]);
   try{
     el.classList.add('capturing');
     await new Promise(rs=>requestAnimationFrame(()=>requestAnimationFrame(rs)));
-    let cv; try{ cv=await snap(2); }catch(e1){ cv=await snap(1.2); } // আটকে গেলে হালকা মানে আবার চেষ্টা
+    let cv; for(const sc of [4,2.6,1.5]){ try{ cv=await snap(sc); break; }catch(e1){ console.warn('capture',sc,e1); } } // HD আগে; আটকে গেলে ধাপে ধাপে হালকা মানে আবার চেষ্টা
+    if(!cv) throw new Error('capture');
     el.classList.remove('capturing');
     const blob=await new Promise(res=>cv.toBlob(res,'image/png'));
     if(!blob) throw new Error('blob');
@@ -1777,6 +1793,19 @@ header h1 em{color:#ffd76a!important}
 #vsMenu .vsm-adm{color:#fff!important;border:0!important;background:linear-gradient(180deg,#34d399,#059669)!important;box-shadow:0 4px 0 #046c4e,inset 0 1px 0 rgba(255,255,255,.45)!important}
 #vsMenu .vsm-adm i{background:rgba(255,255,255,.25)!important;color:#fff}#vsMenu .vsm-adm small{color:rgba(255,255,255,.92)!important}#vsMenu .vsm-adm::after{color:#fff!important}
 .vss-box{max-width:440px}
+/* v11: মেনুর ফাঁকা জায়গা বাদ + রঙিন বাটন */
+#vsMenu{min-height:0!important;height:auto!important}
+#vsMenu .vsm-bal{background:linear-gradient(180deg,#38bdf8,#0369a1)!important;border:0!important;box-shadow:0 4px 0 #0c4a6e,inset 0 1px 0 rgba(255,255,255,.45)!important}
+#vsMenu .vsm-bal small,#vsMenu .vsm-bal b{color:#fff!important}
+#vsMenu .vsm-bal::after{background:rgba(255,255,255,.95)!important;color:#0369a1!important;font-weight:800}
+#vsMenu .vsm-it{color:#fff!important;border:0!important}
+#vsMenu .vsm-it small,#vsMenu .vsm-it::after{color:rgba(255,255,255,.9)!important}
+#vsMenu .vsm-it i{background:rgba(255,255,255,.28)!important}
+#vsMenu .vsm-it[data-act=wallet]{background:linear-gradient(180deg,#818cf8,#4338ca)!important;box-shadow:0 4px 0 #312e81,inset 0 1px 0 rgba(255,255,255,.4)!important}
+#vsMenu .vsm-it[data-act=history]{background:linear-gradient(180deg,#fb923c,#ea580c)!important;box-shadow:0 4px 0 #9a3412,inset 0 1px 0 rgba(255,255,255,.4)!important}
+#vsMenu .vsm-it[data-act=help]{background:linear-gradient(180deg,#c084fc,#7e22ce)!important;box-shadow:0 4px 0 #581c87,inset 0 1px 0 rgba(255,255,255,.4)!important}
+#vsMenu .vsm-it:active,#vsMenu .vsm-bal:active{transform:translateY(3px);filter:brightness(.95)}
+
 /* v10 */
 .pc-ribbon::before{content:none!important}
 #results .pc-ribbon,#famPop .pc-ribbon{font-size:10.5px!important;padding:2px 9px!important;z-index:2}
@@ -1800,7 +1829,7 @@ header h1 em{color:#ffd76a!important}
 <div id="vsSheet" role="dialog" aria-modal="true" aria-labelledby="vssTitle"><div class="vss-box"><div class="vss-head"><b id="vssTitle"></b><button id="vssX" type="button" aria-label="বন্ধ করুন">✕</button></div><div class="vss-body" id="vssBody"></div></div></div>
 
 <script src="config.js"></script>
-<script src="wallet.js?v=20261223"></script>
+<script src="wallet.js?v=20261224"></script>
 <!-- ===== /VS মেনু ===== -->
 
 </body>
