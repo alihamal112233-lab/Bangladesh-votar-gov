@@ -170,6 +170,7 @@
     '.up-cn{font-size:11px;color:#64748b;line-height:1.5;margin:6px 2px 0}';
   css2 += '.up-lk{display:block;width:100%;margin-top:8px;border:0;border-radius:12px;padding:10px;font:700 12.5px inherit;font-family:inherit;color:#fff;cursor:pointer;background:linear-gradient(180deg,#38bdf8,#2563eb);box-shadow:0 4px 0 #1e40af}.up-lk:active{transform:translateY(3px);box-shadow:0 1px 0 #1e40af}';
   css2 += '.up-m{gap:9px;padding-bottom:4px}.up-mc{padding:6px 6px 6px!important;border-radius:12px!important;box-shadow:0 3px 0 var(--sh),0 6px 10px var(--glow),inset 0 1px 0 rgba(255,255,255,.5)!important}.up-mc.on{box-shadow:0 3px 0 var(--sh),0 0 0 2px #fff,0 0 0 4px var(--sh),inset 0 1px 0 rgba(255,255,255,.5)!important}.up-mc .ic{width:28px!important;height:28px!important;margin:0 auto 3px!important;border-width:1.5px!important}.up-mc b{font-size:12px!important}.up-mc span{font-size:11px!important;margin-top:0!important}.up-cp{margin-top:4px!important;padding:3px!important;font-size:10px!important;border-radius:7px!important;box-shadow:0 2px 0 rgba(0,0,0,.28)!important}.up-mc.on:after{width:15px!important;height:15px!important;line-height:15px!important;font-size:10px!important;top:4px!important;right:5px!important}';
+  css2 += '.up-m{display:flex!important;flex-direction:column;gap:10px!important;padding:2px 2px 6px!important}.up-mc{display:flex!important;align-items:center;gap:10px;text-align:left!important;padding:7px 10px!important;min-height:0;overflow:visible!important}.up-mc .ic{margin:0!important;flex:none}.up-mc .tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}.up-mc .tx b{font-size:13px!important}.up-mc .tx span{font-size:12.5px!important;letter-spacing:.3px}.up-mc .up-cp{margin:0!important;width:auto!important;flex:none;padding:6px 12px!important;font-size:11px!important}.up-mc.on:after{top:-7px!important;right:auto!important;left:-6px!important}';
   var st2 = document.createElement('style'); st2.textContent = css2; document.head.appendChild(st2);
 
   /* ---------- মেনু ও শিট ---------- */
@@ -251,7 +252,7 @@
   function paneAdd(p) {
     var sel = 'bkash', amt = 50, N = { bkash: 'বিকাশ', nagad: 'নগদ' }, LOC = '0' + PAY.replace(/\D/g, '').slice(3);
     function card(m) {
-      return '<div class="up-mc ' + m + '" data-m="' + m + '"><div class="ic">' + N[m].charAt(0) + '</div><b>' + N[m] + '</b><span>' + LOC.slice(0, 5) + '-' + LOC.slice(5) + '</span><button type="button" class="up-cp">📋 নম্বর কপি</button></div>';
+      return '<div class="up-mc ' + m + '" data-m="' + m + '"><div class="ic">' + N[m].charAt(0) + '</div><div class="tx"><b>' + N[m] + '</b><span>' + LOC.slice(0, 5) + '-' + LOC.slice(5) + '</span></div><button type="button" class="up-cp">📋 কপি</button></div>';
     }
     p.innerHTML = '<div class="up-h" id="upRqH" hidden>আপনার রিকোয়েস্ট</div><div class="up-rq" id="upReq"></div>' +
       '<div class="up-st"><em>১</em>বিকাশ / নগদ বেছে Send Money করুন</div><div class="up-m">' + card('bkash') + card('nagad') + '</div>' +
