@@ -32,6 +32,23 @@
   function newIdentity() { lsSet(DK, ''); lsSet(SK, ''); lsSet(RK, ''); lsSet(CK, ''); try { localStorage.removeItem(DK); localStorage.removeItem(SK); } catch (e) {} location.reload(); }
 
   /* ---------- সার্ভার ---------- */
+  function linkCode(code) { // অন্য ফোনের Coupon Code বসিয়ে একই ব্যালেন্স পাওয়া
+    if (!API) return Promise.reject(new Error('সার্ভার সেট করা হয়নি'));
+    var a = new Uint8Array(32); crypto.getRandomValues(a); var ns = b64u(a);
+    return fetch(API + '/api/link', { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: code, secret: ns }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .catch(function () { throw new Error('ইন্টারনেট/সার্ভারে সংযোগ হচ্ছে না'); })
+      .then(function (j) {
+        if (!(j && j.ok)) throw new Error((j && j.error) || 'কোডটি পাওয়া যায়নি');
+        lsSet(DK, code); lsSet(SK, ns); lsSet(RK, '1'); lsSet(CK, ''); location.reload();
+      });
+  }
+  function askLink() {
+    var v = (prompt('Coupon Code লিখুন (VS-XXXX-XXXX-XXXX)') || '').trim().toUpperCase();
+    if (!v) return;
+    if (!/^VS-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}$/.test(v)) { alert('Coupon Code সঠিক নয়'); return; }
+    linkCode(v).catch(function (e) { alert(e.message); });
+  }
   function raw(method, path, body) {
     if (!API) return Promise.reject(Object.assign(new Error('সার্ভার সেট করা হয়নি (config.js এ VS_API দিন)'), { code: 'NOAPI' }));
     var ctl = window.AbortController ? new AbortController() : null, tm = ctl && setTimeout(function () { ctl.abort(); }, 15000);
@@ -151,6 +168,8 @@
     '.up-cc small{display:block;font-size:10px;font-weight:800;color:#7e22ce;letter-spacing:.8px;text-transform:uppercase}.up-cc code{display:block;font:800 13px ui-monospace,monospace;color:#3b0764;word-break:break-all;margin-top:1px}' +
     '.up-cc button{border:0;border-radius:10px;padding:8px 13px;font:700 12px inherit;font-family:inherit;color:#fff;cursor:pointer;background:linear-gradient(180deg,#a855f7,#7e22ce);box-shadow:0 3px 0 #581c87}.up-cc button:active{transform:translateY(2px);box-shadow:0 1px 0 #581c87}' +
     '.up-cn{font-size:11px;color:#64748b;line-height:1.5;margin:6px 2px 0}';
+  css2 += '.up-lk{display:block;width:100%;margin-top:8px;border:0;border-radius:12px;padding:10px;font:700 12.5px inherit;font-family:inherit;color:#fff;cursor:pointer;background:linear-gradient(180deg,#38bdf8,#2563eb);box-shadow:0 4px 0 #1e40af}.up-lk:active{transform:translateY(3px);box-shadow:0 1px 0 #1e40af}';
+  css2 += '.up-m{gap:9px;padding-bottom:4px}.up-mc{padding:6px 6px 6px!important;border-radius:12px!important;box-shadow:0 3px 0 var(--sh),0 6px 10px var(--glow),inset 0 1px 0 rgba(255,255,255,.5)!important}.up-mc.on{box-shadow:0 3px 0 var(--sh),0 0 0 2px #fff,0 0 0 4px var(--sh),inset 0 1px 0 rgba(255,255,255,.5)!important}.up-mc .ic{width:28px!important;height:28px!important;margin:0 auto 3px!important;border-width:1.5px!important}.up-mc b{font-size:12px!important}.up-mc span{font-size:11px!important;margin-top:0!important}.up-cp{margin-top:4px!important;padding:3px!important;font-size:10px!important;border-radius:7px!important;box-shadow:0 2px 0 rgba(0,0,0,.28)!important}.up-mc.on:after{width:15px!important;height:15px!important;line-height:15px!important;font-size:10px!important;top:4px!important;right:5px!important}';
   var st2 = document.createElement('style'); st2.textContent = css2; document.head.appendChild(st2);
 
   /* ---------- মেনু ও শিট ---------- */
@@ -183,13 +202,14 @@
   }
   function viewWallet(b) {
     $('vssTitle').textContent = '⭐ Upgrade';
-    b.innerHTML = '<a class="up-admin" href="' + waLink('আসসালামু আলাইকুম, একটা সাহায্য দরকার।\nCoupon Code: ' + devId()) + '" target="_blank" rel="noopener"><i>💬</i><span><b>এডমিন যোগাযোগ</b><small>WhatsApp-এ সরাসরি মেসেজ করুন</small></span><em>›</em></a>' +
-      '<div class="up-hero up-slim"><div class="up-hl"><small>আপনার ব্যালেন্স</small><b id="upBal"></b></div><div class="up-plan" id="upPlan"><i></i><div><b></b><small></small></div></div></div>' +
+    b.innerHTML = '<div class="up-hero up-slim"><div class="up-hl"><small>আপনার ব্যালেন্স</small><b id="upBal"></b></div><div class="up-plan" id="upPlan"><i></i><div><b></b><small></small></div></div></div>' +
       '<div id="upAl"></div><div id="upPane"></div><div class="up-sec" id="upKey"></div>' +
       '<div class="up-cc"><span class="e">🎟️</span><div class="m"><small>Coupon Code</small><code id="upId"></code></div><button type="button" id="upIdC">কপি</button></div>' +
-      '<p class="up-cn">এটি শুধু আপনার অ্যাকাউন্ট চেনার কোড — এতে কোনো টাকা বা পাসওয়ার্ড নেই। সমস্যা হলে এডমিনকে এই কোডটি জানান।</p>';
+      '<p class="up-cn">এই কোড অন্য ফোনে বসালে একই ব্যালেন্স পাবেন। অচেনা কাউকে কোডটি দেবেন না — কোড থাকলেই ব্যালেন্স খরচ করা যায়।</p>' +
+      '<button type="button" class="up-lk" id="upLk">📲 অন্য ফোনের Coupon Code বসান</button>';
     $('upId').textContent = devId();
     $('upIdC').onclick = function () { copy(devId(), '📋 Coupon Code কপি হয়েছে'); };
+    $('upLk').onclick = askLink;
     paneAdd($('upPane')); paneKey($('upKey'));
     function paint() {
       refreshBal();
@@ -198,8 +218,10 @@
       var al = $('upAl'); al.innerHTML = '';
       if (S.banned) { var a = el('div', 'up-alert bad', '🚫 আপনার অ্যাকাউন্ট সীমাবদ্ধ করা হয়েছে। এডমিনের সাথে যোগাযোগ করুন।'); al.appendChild(a); }
       else if (S.authDead) {
-        var d = el('div', 'up-alert bad', '⚠️ এই ডিভাইসের সংযোগ বন্ধ করা আছে। নতুন Coupon Code নিয়ে এডমিনকে জানান — ব্যালেন্স সরিয়ে দেওয়া হবে।');
-        var nb = el('button', '', 'নতুন Coupon Code নিন'); nb.type = 'button'; nb.onclick = function () { if (confirm('নতুন কোড নিলে বর্তমান কোড আর কাজ করবে না। নিশ্চিত?')) newIdentity(); }; d.appendChild(nb); al.appendChild(d);
+        var d = el('div', 'up-alert bad', '⚠️ এই ডিভাইসের সংযোগ বন্ধ (লক-আউট) করা আছে। এডমিনকে জানান — এডমিন “লক-আউট খুলুন” দিলে এখানে “আবার চেষ্টা” চাপলেই আগের ব্যালেন্স ফিরে আসবে।');
+        var rb = el('button', '', '🔄 আবার চেষ্টা'); rb.type = 'button'; rb.onclick = function () { lsSet(RK, ''); S.authDead = false; sync(); }; d.appendChild(rb);
+        var cb = el('button', '', '🎟️ Coupon Code বসান'); cb.type = 'button'; cb.style.marginLeft = '6px'; cb.onclick = askLink; d.appendChild(cb);
+        var nb = el('button', '', 'নতুন Coupon Code নিন'); nb.style.marginLeft = '6px'; nb.type = 'button'; nb.onclick = function () { if (confirm('নতুন কোড নিলে বর্তমান কোড আর কাজ করবে না। নিশ্চিত?')) newIdentity(); }; d.appendChild(nb); al.appendChild(d);
       } else if (S.err && !S.loaded) al.appendChild(el('div', 'up-alert warn', '⚠️ ' + S.err));
       var lg = 0; try { lg = (JSON.parse(lsGet(WK) || '{}').balance | 0); } catch (e) {}
       if (lg > 0 && !lsGet(LD)) {
@@ -233,8 +255,8 @@
     }
     p.innerHTML = '<div class="up-h" id="upRqH" hidden>আপনার রিকোয়েস্ট</div><div class="up-rq" id="upReq"></div>' +
       '<div class="up-st"><em>১</em>বিকাশ / নগদ বেছে Send Money করুন</div><div class="up-m">' + card('bkash') + card('nagad') + '</div>' +
-      '<div class="up-st"><em>২</em>কত টাকা পাঠিয়েছেন?</div><div class="up-ch" id="upCh">' + [20, 50, 100, 200, 500].map(function (v) { return '<button type="button" data-v="' + v + '">৳' + bn(v) + '</button>'; }).join('') + '</div>' +
-      '<input class="up-in" id="upA" type="number" min="1" inputmode="numeric" placeholder="অথবা অন্য পরিমাণ লিখুন"><p class="up-tip" id="upH"></p>' +
+      '<div class="up-st"><em>২</em>কত টাকা পাঠিয়েছেন? <small style="font-weight:600;color:#64748b">(সর্বনিম্ন ৳৫০)</small></div><div class="up-ch" id="upCh">' + [50, 100, 200, 500].map(function (v) { return '<button type="button" data-v="' + v + '">৳' + bn(v) + '</button>'; }).join('') + '</div>' +
+      '<input class="up-in" id="upA" type="number" min="50" inputmode="numeric" placeholder="অথবা অন্য পরিমাণ (সর্বনিম্ন ৫০)"><p class="up-tip" id="upH"></p>' +
       '<div class="up-st"><em>৩</em>TrxID দিয়ে জমা দিন</div>' +
       '<div class="up-r"><input class="up-in" id="upT" placeholder="TrxID (যেমন: 9AB12CD3EF)" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" id="upP">পেস্ট</button></div>' +
       '<div class="up-msg" id="upM" role="status"></div><div id="upD"></div>' +
@@ -263,7 +285,7 @@
     $('upS').onclick = function () {
       var trx = $('upT').value.trim(), m = $('upM'), b = $('upS');
       m.className = 'up-msg err';
-      if (!(amt > 0)) { m.textContent = 'টাকার পরিমাণ দিন'; return; }
+      if (!(amt >= 50)) { m.textContent = 'সর্বনিম্ন রিচার্জ ৳৫০ — এর কম হবে না'; return; }
       if (!/^[A-Z0-9]{6,20}$/.test(trx)) { m.textContent = 'সঠিক TrxID দিন (৬-২০ অক্ষর/সংখ্যা)'; return; }
       b.disabled = true; m.className = 'up-msg'; m.textContent = 'জমা হচ্ছে…';
       call('POST', '/api/pay', { method: sel, amount: amt, trx: trx }).then(function () {
