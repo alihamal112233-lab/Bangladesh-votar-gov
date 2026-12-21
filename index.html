@@ -697,7 +697,7 @@ function askUnlock(no,name,direct){
     o.addEventListener('click',ev=>{ if(ev.target===o) closeUnl(); });
     document.body.appendChild(o); }
   if(isUnlockedNo(no)){ afterUnlock(no); return; }
-  const W=window.VSWallet, bal=W?W.balance():0, enough=bal>=UNLOCK_PRICE;
+  const W=window.VSWallet, bal=W?W.balance():0, prem=!!(W&&W.isActive&&W.isActive()), enough=!!(W&&W.canSpend?W.canSpend(UNLOCK_PRICE):bal>=UNLOCK_PRICE);
   if(direct&&enough){ doUnlock(no); return; }
   o.innerHTML='';
   const box=document.createElement('div'); box.className='unl-box';
@@ -707,14 +707,14 @@ function askUnlock(no,name,direct){
   box.appendChild(mk('div','unl-nm',name||''));
   const d=mk('div','unl-d'); d.innerHTML='ভোটার নম্বর, জন্ম তারিখ ও ঠিকানা দেখতে এবং কপি/শেয়ার/ডাউনলোড/Voter Slip করতে মাত্র <b></b> দিয়ে আনলক করুন।';
   d.querySelector('b').textContent=bnMoney(UNLOCK_PRICE); box.appendChild(d);
-  box.appendChild(mk('div','unl-bal'+(enough?'':' low'),enough?('আপনার ব্যালেন্স: '+bnMoney(bal)):('ব্যালেন্স কম — আছে '+bnMoney(bal)+', লাগবে '+bnMoney(UNLOCK_PRICE))));
+  box.appendChild(mk('div','unl-bal'+(enough?'':' low'),enough?(prem?'👑 Premium সক্রিয় — আনলক ফ্রি':'আপনার ব্যালেন্স: '+bnMoney(bal)):('ব্যালেন্স কম — আছে '+bnMoney(bal)+', লাগবে '+bnMoney(UNLOCK_PRICE))));
   if(enough){
-    const go=mk('button','unl-btn unl-go','🔓 আনলক করুন — '+bnMoney(UNLOCK_PRICE)); go.type='button';
+    const go=mk('button','unl-btn unl-go','🔓 আনলক করুন — '+(prem?'ফ্রি':bnMoney(UNLOCK_PRICE))); go.type='button';
     go.onclick=()=>{ go.disabled=true; doUnlock(no); };
     box.appendChild(go);
   }else{
     const how=mk('div','un-how');
-    how.innerHTML='<b>কী করবেন?</b><ol><li>নিচের নম্বর কপি করে Send Money করুন।</li><li><b>Upgrade</b> চেপে TrxID পাঠান।</li><li>এডমিনের দেওয়া কোড <b>রিচার্জ কোড</b> ট্যাবে বসান।</li><li>এরপর আবার <b>Unlock Card</b> চাপুন।</li></ol>';
+    how.innerHTML='<b>কী করবেন?</b><ol><li>নিচের নম্বরে Send Money করুন।</li><li><b>Upgrade</b> চেপে টাকা ও TrxID জমা দিন।</li><li>এডমিন অনুমোদন দিলে <b>অটো ব্যালেন্স যোগ</b> হবে।</li><li>এরপর আবার <b>Unlock Card</b> চাপুন।</li></ol>';
     box.appendChild(how);
     [['bkash','বিকাশ'],['nagad','নগদ']].forEach(([m,n])=>{
       const row=mk('div','un-num '+m), ic=mk('i','un-ic',n.charAt(0)), img=mk('img'), t=mk('span'), c=mk('button','','📋 কপি');
@@ -735,10 +735,13 @@ function askUnlock(no,name,direct){
 function doUnlock(no){
   if(isUnlockedNo(no)){ closeUnl(); afterUnlock(no); return; }
   const W=window.VSWallet;
-  if(!W||!W.spend(UNLOCK_PRICE,'কার্ড আনলক — '+no)){ closeUnl(); toast('❌ ব্যালেন্স কম'); return; }
-  unlSet().add(String(no)); unlSave(); closeUnl();
-  toast('🔓 কার্ড আনলক হয়েছে (−'+bnMoney(UNLOCK_PRICE)+')');
-  afterUnlock(no);
+  if(!W){ closeUnl(); toast('❌ ওয়ালেট চালু হয়নি'); return; }
+  W.spend(UNLOCK_PRICE,'কার্ড আনলক — '+no).then(res=>{
+    if(!res||!res.ok){ closeUnl(); toast((res&&res.msg)||'❌ ব্যালেন্স কম'); return; }
+    unlSet().add(String(no)); unlSave(); closeUnl();
+    toast(res.free?'🔓 কার্ড আনলক হয়েছে (Premium — ফ্রি)':'🔓 কার্ড আনলক হয়েছে (−'+bnMoney(UNLOCK_PRICE)+')');
+    afterUnlock(no);
+  });
 }
 function afterUnlock(no){
   document.querySelectorAll('#results .pc, #famPop .pc').forEach(el=>{ const gi=Number(String(el.id||'').replace('res-','')); const rec=recAt(gi); if(rec&&String(rec.r[4])===String(no)) refreshCard(gi); });
@@ -1741,198 +1744,8 @@ header h1 em{color:#ffd76a!important}
 </div>
 <div id="vsSheet" role="dialog" aria-modal="true" aria-labelledby="vssTitle"><div class="vss-box"><div class="vss-head"><b id="vssTitle"></b><button id="vssX" type="button" aria-label="বন্ধ করুন">✕</button></div><div class="vss-body" id="vssBody"></div></div></div>
 
-<script>
-(function(){
-  var PUB={"kty":"EC","crv":"P-256","x":"f_uDjdqXCiXAenyAuMV3wra_kEAjVJIr1kz2pu6WIAY","y":"8aWRLAw8MDdxJ3ggWPKkFok2gDGQH1HnsGQjo9J2acs"};
-  var WK='vs_wallet_v1', DK='vs_device_id', AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  var mem={};
-  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return mem[k]||null; } }
-  function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){ mem[k]=v; } }
-  function $(id){ return document.getElementById(id); }
-  function bn(n){ return String(n).replace(/[0-9]/g,function(d){ return '০১২৩৪৫৬৭৮৯'[d]; }); }
-  function money(n){ return '৳ '+bn(n); }
-  function say(t){ if(typeof window.toast==='function') window.toast(t); }
-
-  function devId(){
-    var v=lsGet(DK);
-    if(v&&/^VS-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}$/.test(v)) return v;
-    var a=new Uint8Array(12); crypto.getRandomValues(a); var s='';
-    for(var i=0;i<12;i++) s+=AL[a[i]%32];
-    v='VS-'+s.slice(0,4)+'-'+s.slice(4,8)+'-'+s.slice(8,12); lsSet(DK,v); return v;
-  }
-  function loadW(){
-    var w; try{ w=JSON.parse(lsGet(WK)||'{}'); }catch(e){ w={}; }
-    return {balance:Math.max(0,parseInt(w.balance,10)||0), used:Array.isArray(w.used)?w.used:[], history:Array.isArray(w.history)?w.history:[]};
-  }
-  function saveW(w){ w.used=w.used.slice(-500); w.history=w.history.slice(0,100); lsSet(WK,JSON.stringify(w)); refreshBal(); }
-  function refreshBal(){ var el=$('vsmBal'); if(el) el.textContent=money(loadW().balance); var b=$('vwBal'); if(b) b.textContent=money(loadW().balance); }
-
-  function dec(s){ s=s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4) s+='='; var bin=atob(s), u=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i); return u; }
-  async function redeem(raw){
-    var code=String(raw||'').replace(/\s+/g,'');
-    var m=/^VSC1\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/.exec(code);
-    if(!m) throw new Error('কোডটি সঠিক নয়। পুরো কোড কপি করে বসান।');
-    if(!(window.crypto&&crypto.subtle)) throw new Error('এই ব্রাউজারে যাচাই করা যাচ্ছে না (https সংযোগ দরকার)।');
-    var ok=false;
-    try{
-      var key=await crypto.subtle.importKey('jwk',PUB,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
-      ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,dec(m[2]),new TextEncoder().encode(m[1]));
-    }catch(e){ ok=false; }
-    if(!ok) throw new Error('কোডটি সঠিক নয় বা নষ্ট হয়ে গেছে।');
-    var p; try{ p=JSON.parse(new TextDecoder().decode(dec(m[1]))); }catch(e){ throw new Error('কোডটি সঠিক নয়।'); }
-    if(p.d!==devId()) throw new Error('এই কোড অন্য ডিভাইসের জন্য তৈরি।');
-    var amt=parseInt(p.a,10);
-    if(!(amt>0&&amt<=1000000)||!p.n) throw new Error('কোডটি সঠিক নয়।');
-    var w=loadW();
-    if(w.used.indexOf(p.n)>-1) throw new Error('এই কোড আগেই ব্যবহার করা হয়েছে।');
-    w.balance+=amt; w.used.push(p.n); w.history.unshift({t:Date.now(),a:amt,n:p.n,k:'credit'});
-    saveW(w); return amt;
-  }
-  function copy(text,okMsg){
-    function fb(){ var ta=document.createElement('textarea'); ta.value=text; ta.style.cssText='position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); say(okMsg); }catch(e){} ta.remove(); }
-    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){ say(okMsg); },fb); else fb();
-  }
-
-  /* মেনু খোলা/বন্ধ */
-  var btn=$('vsMenuBtn'), menu=$('vsMenu'), sheet=$('vsSheet');
-  function menuOpen(o){ menu.classList.toggle('on',o); btn.classList.toggle('on',o); btn.setAttribute('aria-expanded',o); menu.setAttribute('aria-hidden',!o); if(o) refreshBal(); }
-  btn.addEventListener('click',function(e){ e.stopPropagation(); menuOpen(!menu.classList.contains('on')); });
-  document.addEventListener('click',function(e){ if(!menu.contains(e.target)&&e.target!==btn) menuOpen(false); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ menuOpen(false); sheet.classList.remove('on'); } });
-
-  /* শিট (পপআপ) */
-  function openSheet(view){
-    var b=$('vssBody'); b.innerHTML='';
-    if(view==='pay') viewWallet(b,'add'); else if(view==='wallet') viewWallet(b); else if(view==='admin') viewAdmin(b); else if(view==='history') viewHistory(b); else viewHelp(b);
-    sheet.classList.add('on');
-  }
-  $('vssX').addEventListener('click',function(){ sheet.classList.remove('on'); });
-  sheet.addEventListener('click',function(e){ if(e.target===sheet) sheet.classList.remove('on'); });
-
-  var NO='+8801873511967', WA='8801873511967';
-  function waLink(t,n){ return 'https://wa.me/'+(n||WA)+(t?'?text='+encodeURIComponent(t):''); }
-  function viewWallet(b,tab){
-    $('vssTitle').textContent='⭐ Upgrade';
-    b.innerHTML='<div class="w-bar"><span>ব্যালেন্স</span><b id="vwBal"></b></div><div class="wt"><button type="button" data-t="add">⭐ Upgrade</button><button type="button" data-t="code">রিচার্জ কোড</button></div><div id="wtPane"></div>';
-    var pane=$('wtPane'), tabs=b.querySelectorAll('.wt button');
-    function show(t){ tabs.forEach(function(x){ x.classList.toggle('on',x.dataset.t===t); }); pane.innerHTML=''; if(t==='code') paneCode(pane); else paneAdd(pane); refreshBal(); }
-    tabs.forEach(function(x){ x.onclick=function(){ show(x.dataset.t); }; });
-    show(tab||'add');
-  }
-  function paneAdd(p){
-    var sel='bkash', amt=50, N={bkash:'বিকাশ',nagad:'নগদ'}, LOC='0'+NO.slice(4);
-    function card(m){ return '<div class="w-num '+m+'" data-m="'+m+'"><button type="button" class="w-pick"><i class="w-ic">'+N[m].charAt(0)+'<img src="'+VSLOGO[m]+'" alt="'+N[m]+' লোগো" onerror="this.remove()"></i><b>'+N[m]+'</b><span>'+LOC.slice(0,5)+'-'+LOC.slice(5)+'</span></button><button type="button" class="w-cp">📋 কপি</button></div>'; }
-    p.innerHTML='<div class="w-step">১. মাধ্যম বেছে নম্বর কপি করুন</div>'+card('bkash')+card('nagad')
-      +'<div class="w-step">২. কত টাকা পাঠাবেন</div><div class="w-amt">'+[20,50,100,200,500].map(function(v){ return '<button type="button" data-v="'+v+'">৳'+bn(v)+'</button>'; }).join('')+'</div>'
-      +'<input class="pay-in" id="pyA" type="number" min="1" inputmode="numeric" placeholder="অথবা অন্য পরিমাণ লিখুন">'
-      +'<p class="w-tip" id="pyH"></p>'
-      +'<div class="w-step">৩. TrxID দিয়ে রিকোয়েস্ট পাঠান</div>'
-      +'<div class="w-row"><input class="pay-in" id="pyT" placeholder="TrxID লিখুন" autocomplete="off" autocapitalize="characters"><button type="button" class="w-paste" id="pyP">পেস্ট</button></div>'
-      +'<div class="vw-id sm"><span>🆔</span><code id="pyD"></code><button type="button" id="pyDC">কপি</button></div>'
-      +'<div class="vw-msg" id="pyMsg" role="status"></div>'
-      +'<button class="pay-send" type="button" id="pyS">📤 WhatsApp-এ রিকোয়েস্ট পাঠান</button>'
-      +'<div class="w-ct"><a class="wa" href="'+waLink('')+'" target="_blank" rel="noopener">💬 WhatsApp</a><a class="tg" href="https://t.me/forhadkhandakar" target="_blank" rel="noopener">✈️ Telegram</a><a class="cl" href="tel:+966551528982">📞 কল</a></div>';
-    $('pyD').textContent=devId();
-    function draw(){
-      p.querySelectorAll('.w-num').forEach(function(x){ x.classList.toggle('on',x.dataset.m===sel); });
-      p.querySelectorAll('.w-amt button').forEach(function(x){ x.classList.toggle('on',+x.dataset.v===amt); });
-      $('pyH').textContent=N[sel]+' অ্যাপ থেকে '+(amt>0?money(amt)+' ':'')+'Send Money করুন';
-    }
-    p.querySelectorAll('.w-num').forEach(function(c){
-      c.querySelector('.w-pick').onclick=function(){ sel=c.dataset.m; draw(); };
-      c.querySelector('.w-cp').onclick=function(){ sel=c.dataset.m; draw(); copy(LOC,'📋 '+N[sel]+' নম্বর কপি হয়েছে'); };
-    });
-    p.querySelectorAll('.w-amt button').forEach(function(x){ x.onclick=function(){ amt=+x.dataset.v; $('pyA').value=''; draw(); }; });
-    $('pyA').oninput=function(){ amt=parseInt(this.value,10)||0; draw(); };
-    $('pyP').onclick=function(){
-      var m=$('pyMsg');
-      function no(){ m.className='vw-msg err'; m.textContent='বক্সে চেপে ধরে Paste করুন'; }
-      if(!(navigator.clipboard&&navigator.clipboard.readText)) return no();
-      navigator.clipboard.readText().then(function(t){ $('pyT').value=t.trim(); m.textContent=''; },no);
-    };
-    $('pyDC').onclick=function(){ copy(devId(),'📋 Device ID কপি হয়েছে'); };
-    $('pyS').onclick=function(){
-      var trx=$('pyT').value.trim().toUpperCase(), m=$('pyMsg');
-      if(!(amt>0)){ m.className='vw-msg err'; m.textContent='টাকার পরিমাণ দিন'; return; }
-      if(trx.length<6){ m.className='vw-msg err'; m.textContent='সঠিক TrxID দিন'; return; }
-      var txt='💳 পেমেন্ট রিকোয়েস্ট\nমাধ্যম: '+N[sel]+'\nপরিমাণ: ৳'+amt+'\nTrxID: '+trx+'\nDevice ID: '+devId();
-      copy(txt,'📋 মেসেজ কপি হয়েছে'); m.className='vw-msg ok'; m.textContent='WhatsApp খুলছে — মেসেজটি পাঠিয়ে দিন';
-      window.open(waLink(txt),'_blank');
-    };
-    draw();
-  }
-  function paneCode(p){
-    p.innerHTML='<div class="vw-lbl" style="margin-top:2px">রিচার্জ কোড</div><textarea id="vwCode" rows="3" placeholder="এডমিনের দেওয়া কোড এখানে পেস্ট করুন (VSC1.…)" autocomplete="off" spellcheck="false"></textarea>'
-      +'<button class="vw-go" type="button" id="vwGo">✅ কোড দিয়ে টাকা যোগ করুন</button><div class="vw-msg" id="vwMsg" role="status"></div>';
-    $('vwGo').onclick=async function(){
-      var go=$('vwGo'), msg=$('vwMsg'); msg.className='vw-msg'; msg.textContent='যাচাই হচ্ছে…'; go.disabled=true;
-      try{ var amt=await redeem($('vwCode').value); msg.className='vw-msg ok'; msg.textContent='✅ '+money(amt)+' যোগ হয়েছে'; $('vwCode').value=''; refreshBal(); }
-      catch(e){ msg.className='vw-msg err'; msg.textContent=e.message||'কিছু একটা ভুল হয়েছে'; }
-      go.disabled=false;
-    };
-  }
-  function viewAdmin(b){
-    $('vssTitle').textContent='🛡️ Admin';
-    var L=[['💬','WhatsApp',NO,waLink('আসসালামু আলাইকুম, একটা সাহায্য দরকার।\nDevice ID: '+devId())],['✈️','Telegram','@forhadkhandakar','https://t.me/forhadkhandakar'],['📞','Call / WhatsApp','+966 55 152 8982','tel:+966551528982']];
-    b.innerHTML='<p class="vw-note" style="margin:0 0 6px">রিচার্জ বা যেকোনো সমস্যায় সরাসরি যোগাযোগ করুন।</p>';
-    L.forEach(function(x){ var a=document.createElement('a'); a.className='ad-b'; a.href=x[3]; a.target='_blank'; a.rel='noopener';
-      a.innerHTML='<i></i><span><b></b><small></small></span>'; a.querySelector('i').textContent=x[0]; a.querySelector('b').textContent=x[1]; a.querySelector('small').textContent=x[2]; b.appendChild(a); });
-  }
-  function viewHistory(b){
-    $('vssTitle').textContent='🧾 লেনদেনের ইতিহাস';
-    var h=loadW().history;
-    if(!h.length){ b.innerHTML='<div class="vh-empty">এখনো কোনো লেনদেন নেই</div>'; return; }
-    h.forEach(function(x){
-      var d=document.createElement('div'); d.className='vh-item';
-      var l=document.createElement('div'), t=document.createElement('span'), s=document.createElement('small'), a=document.createElement('b');
-      t.textContent=(x.k==='spend'?(x.n||'খরচ'):'রিচার্জ');
-      s.textContent=new Date(x.t).toLocaleString('bn-BD',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
-      a.textContent=(x.k==='spend'?'− ':'+ ')+money(x.a);
-      if(x.k==='spend') a.style.color='#b3261e';
-      l.appendChild(t); l.appendChild(s); d.appendChild(l); d.appendChild(a); b.appendChild(d);
-    });
-  }
-  function viewHelp(b){
-    $('vssTitle').textContent='❓ Help';
-    var S=[
-      ['🔍','কীভাবে ভোটার খুঁজবেন','<ol><li>বিভাগ → জেলা → উপজেলা → ইউনিয়ন বেছে নিন।</li><li>নাম, পিতা/মাতার নাম, জন্ম তারিখ বা ভোটার নম্বর লিখুন (বাংলা বা Banglish দুটোই চলে)।</li><li><b>খুঁজুন</b> চাপলে ফলাফল কার্ড আকারে আসবে।</li></ol>'],
-      ['🔒','কার্ড লক ও আনলক','<ul><li>ডিফল্টে ভোটার নম্বর, জন্ম তারিখ ও ঠিকানা ঝাপসা (ব্লার) থাকে।</li><li><b>🔓 Unlock Card</b> চাপলে ওয়ালেট থেকে <b>৳৫</b> কাটে এবং ওই কার্ডের সব তথ্য খুলে যায়।</li><li>একবার আনলক করলে ওই কার্ড আবার কিনতে হয় না।</li><li>আনলক ছাড়া ID কপি, সব কপি, শেয়ার ও ডাউনলোড বন্ধ থাকে।</li></ul>'],
-      ['💳','টাকা যোগ করার ধাপ','<ol><li>মেনু → <b>Upgrade</b> খুলুন।</li><li>বিকাশ বা নগদ বাটনে চাপলে নম্বর কপি হয় — ওই নম্বরে Send Money করুন।</li><li>TrxID লিখে <b>পেমেন্ট রিকোয়েস্ট পাঠান</b> চাপুন — মেসেজ WhatsApp-এ এডমিনের কাছে যাবে।</li><li>এডমিন যাচাই করে একটি <b>রিচার্জ কোড</b> দেবে।</li><li><b>রিচার্জ কোড</b> ট্যাবে কোড বসিয়ে টাকা যোগ করুন।</li></ol>'],
-      ['👨‍👩‍👧','পরিবার দেখা','<ul><li>কার্ডের <b>পরিবার</b> বাটনে একই পিতা-মাতার সবাইকে দেখা যায়।</li><li>এখানেও ID ও জন্ম তারিখ ব্লার থাকে; প্রতিজনের পাশের <b>Unlock</b> চেপে আলাদাভাবে খুলতে পারবেন।</li></ul>'],
-      ['🎫','Voter Slip','<ul><li>আনলক করা কার্ডে <b>🎫 Voter Slip</b> বাটন আসে।</li><li>ছবি, প্রার্থীর নাম, মার্কা ও ভোটকেন্দ্র বসিয়ে HD ছবি, A4 PDF বা ZIP নামাতে পারবেন।</li><li>All Cards ও ZIP-এ শুধু আনলক করা কার্ড থাকে।</li></ul>'],
-      ['⚠️','গুরুত্বপূর্ণ কথা','<ul><li>ব্যালেন্স ও Device ID এই ব্রাউজারেই সেভ থাকে — ব্রাউজারের ডাটা মুছলে হারিয়ে যাবে।</li><li>রিচার্জ কোড শুধু আপনার Device ID-তে একবারই কাজ করে।</li><li>Device ID কাউকে দেখাতে সমস্যা নেই, তবে রিচার্জ কোড অন্য কাউকে দেবেন না।</li></ul>'],
-      ['📞','যোগাযোগ','<ul><li>💬 WhatsApp: <a href="https://wa.me/8801873511967" target="_blank" rel="noopener">+880 1873-511967</a></li><li>✈️ Telegram: <a href="https://t.me/forhadkhandakar" target="_blank" rel="noopener">@forhadkhandakar</a></li><li>📱 ফোন: <a href="tel:+966551528982">+966 55 152 8982</a></li></ul>']
-    ];
-    b.innerHTML='<div class="hp-top"><b>ব্যবহার নির্দেশিকা</b><small>প্রতিটি অংশ চাপলে বিস্তারিত দেখা যাবে</small></div>';
-    S.forEach(function(x,i){ var d=document.createElement('details'); d.className='hp'; if(i===0) d.open=true;
-      d.innerHTML='<summary><span>'+x[0]+'</span><span>'+x[1]+'</span></summary><div class="hb">'+x[2]+'</div>'; b.appendChild(d); });
-  }
-
-  menu.addEventListener('click',function(e){
-    var it=e.target.closest('[data-act]'); if(!it) return;
-    var act=it.dataset.act; menuOpen(false);
-    if(act==='pay'||act==='wallet'||act==='history'||act==='help'||act==='admin') openSheet(act);
-    else if(act==='id') copy(devId(),'📋 Device ID কপি হয়েছে');
-    else if(act==='share'){
-      var url=location.href.split('#')[0];
-      if(navigator.share) navigator.share({title:document.title,url:url}).catch(function(){}); else copy(url,'🔗 লিংক কপি হয়েছে');
-    }
-  });
-
-  /* ভবিষ্যৎ ফিচারের জন্য: ব্যালেন্স খরচ করার API */
-  window.VSWallet={
-    deviceId:devId,
-    open:function(){ openSheet('pay'); },
-    balance:function(){ return loadW().balance; },
-    spend:function(amount,reason){
-      amount=parseInt(amount,10); var w=loadW();
-      if(!(amount>0)||w.balance<amount) return false;
-      w.balance-=amount; w.history.unshift({t:Date.now(),a:amount,n:String(reason||''),k:'spend'}); saveW(w); return true;
-    }
-  };
-  devId(); refreshBal();
-})();
-</script>
+<script src="config.js"></script>
+<script src="wallet.js?v=20261221"></script>
 <!-- ===== /VS মেনু ===== -->
 
 </body>
