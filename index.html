@@ -837,18 +837,25 @@ async function familyRec(btn){ const rec=recAt(btn.dataset.i); if(!rec) return; 
   }catch(err){ console.error(err); body.innerHTML=''; body.appendChild(famLine('fp-msg','❌ পরিবারের তথ্য আনা যায়নি।')); }
 }
 async function downloadRec(btn){ const gi=Number(btn.dataset.i); const rec=recAt(gi); if(!rec) return; if(!isUnlocked(rec)){ askUnlock(rec.r[4],rec.r[3]); return; }
+  if(btn.dataset.busy==='1') return;
   if(!rec._det){ try{ await searcher.loadDetail(rec); }catch(e){} fillCard(gi,rec); }
   const el=document.getElementById('res-'+gi); const r=rec.r;
   if(!el || typeof html2canvas==='undefined'){ toast('❌ কার্ড ডাউনলোড করা যায়নি, ইন্টারনেট চেক করুন'); return; }
-  const old=btn.textContent; btn.textContent='⏳...';
+  btn.dataset.busy='1'; const old=btn.textContent; btn.textContent='⏳...';
+  const snap=(sc)=>Promise.race([
+    html2canvas(el,{scale:sc,backgroundColor:'#ffffff',useCORS:true,logging:false,imageTimeout:4000,removeContainer:true,
+      ignoreElements:e=>!!(e.classList&&(e.classList.contains('mt')||e.classList.contains('pc-btns')))}),
+    new Promise((_,rj)=>setTimeout(()=>rj(new Error('timeout')),20000))]);
   try{
     el.classList.add('capturing');
-    const cv=await html2canvas(el,{scale:3,backgroundColor:'#ffffff',useCORS:true,logging:false,ignoreElements:e=>!!(e.classList&&e.classList.contains('mt'))}); // মিলের ট্যাগ ছবিতে যাবে না
+    await new Promise(rs=>requestAnimationFrame(()=>requestAnimationFrame(rs)));
+    let cv; try{ cv=await snap(2); }catch(e1){ cv=await snap(1.2); } // আটকে গেলে হালকা মানে আবার চেষ্টা
     el.classList.remove('capturing');
     const blob=await new Promise(res=>cv.toBlob(res,'image/png'));
+    if(!blob) throw new Error('blob');
     slSave(blob,'voter-'+r[4]+'.png'); toast('⬇️ কার্ড ডাউনলোড হয়েছে');
-  }catch(err){ el.classList.remove('capturing'); console.error(err); toast('❌ কার্ড ডাউনলোড ব্যর্থ'); }
-  btn.textContent=old;
+  }catch(err){ el.classList.remove('capturing'); console.error(err); toast('❌ কার্ড ডাউনলোড ব্যর্থ — আবার চাপুন'); }
+  btn.textContent=old; btn.dataset.busy='';
 }
 async function shareRec(btn){ const gi=Number(btn.dataset.i); const rec=recAt(gi); if(!rec) return; if(!isUnlocked(rec)){ askUnlock(rec.r[4],rec.r[3]); return; }
   if(!rec._det){ try{ await searcher.loadDetail(rec); }catch(e){} fillCard(gi,rec); }
@@ -1770,19 +1777,30 @@ header h1 em{color:#ffd76a!important}
 #vsMenu .vsm-adm{color:#fff!important;border:0!important;background:linear-gradient(180deg,#34d399,#059669)!important;box-shadow:0 4px 0 #046c4e,inset 0 1px 0 rgba(255,255,255,.45)!important}
 #vsMenu .vsm-adm i{background:rgba(255,255,255,.25)!important;color:#fff}#vsMenu .vsm-adm small{color:rgba(255,255,255,.92)!important}#vsMenu .vsm-adm::after{color:#fff!important}
 .vss-box{max-width:440px}
+/* v10 */
+.pc-ribbon::before{content:none!important}
+#results .pc-ribbon,#famPop .pc-ribbon{font-size:10.5px!important;padding:2px 9px!important;z-index:2}
+#results .pc-top,#famPop .pc-top{padding-right:46px!important}
+#results .pc.capturing,#famPop .pc.capturing{border:3px solid var(--ac,#0e7a5f)!important;background:linear-gradient(#fff,#fbfcff)!important;box-shadow:none!important;border-radius:16px!important;margin:0!important;animation:none!important}
+.pc.capturing::before{display:none!important}
+.pc.capturing *{animation:none!important;transition:none!important;text-shadow:none!important}
+.pc.capturing .pb{box-shadow:none!important}
+#vsMenu .vsm-bal{display:flex!important;align-items:center;gap:10px;padding:6px 12px!important;border-radius:12px!important;margin-bottom:0!important;box-shadow:0 3px 0 #0b5563!important}
+#vsMenu .vsm-bal small{font-size:11px!important;opacity:.9}#vsMenu .vsm-bal b{font-size:16px!important;line-height:1.2}
+#vsMenu .vsm-bal::after{padding:4px 9px!important;font-size:11px!important}
 </style>
 <button id="vsMenuBtn" type="button" aria-label="মেনু" aria-haspopup="true" aria-expanded="false"><span></span><span></span><span></span></button>
 <div id="vsMenu" role="menu" aria-hidden="true">
-  <button class="vsm-it vsm-adm" type="button" role="menuitem" data-act="admin"><i>💬</i><span>এডমিন যোগাযোগ<small>WhatsApp • কল</small></span></button>
   <button class="vsm-bal" type="button" data-act="wallet"><small>My Balance</small><b id="vsmBal">৳ ০</b></button>
   <button class="vsm-it vsm-pay" type="button" role="menuitem" data-act="wallet"><i>💳</i><span>⭐ Upgrade<small>ব্যালেন্স ও রিচার্জ</small></span></button>
+  <button class="vsm-it vsm-adm" type="button" role="menuitem" data-act="admin"><i>💬</i><span>Admin<small>WhatsApp • কল</small></span></button>
   <button class="vsm-it" type="button" role="menuitem" data-act="history"><i>🧾</i><span>History<small>লেনদেনের হিসাব</small></span></button>
   <button class="vsm-it" type="button" role="menuitem" data-act="help"><i>❓</i><span>Help<small>ব্যবহার করার নিয়ম</small></span></button>
 </div>
 <div id="vsSheet" role="dialog" aria-modal="true" aria-labelledby="vssTitle"><div class="vss-box"><div class="vss-head"><b id="vssTitle"></b><button id="vssX" type="button" aria-label="বন্ধ করুন">✕</button></div><div class="vss-body" id="vssBody"></div></div></div>
 
 <script src="config.js"></script>
-<script src="wallet.js?v=20261222"></script>
+<script src="wallet.js?v=20261223"></script>
 <!-- ===== /VS মেনু ===== -->
 
 </body>
