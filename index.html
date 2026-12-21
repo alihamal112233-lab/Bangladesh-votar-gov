@@ -685,7 +685,7 @@ function addrText(rec){ const r=rec.r,a=rec.a||{};
 const FAM_BASE=100000;
 function recAt(i){ i=Number(i); return i>=FAM_BASE ? ((window.__fam&&window.__fam.recs)||[])[i-FAM_BASE] : lastResults[i]; }
 const UNLOCK_PRICE=5, UNLOCK_KEY='vs_unlocked_v1';
-const LK_ID='১২৩৪৫৬৭৮৯০১২৩', LK_DOB='০১/০১/১৯৯০', LK_AGE='(৩০ বছর)', LK_ADDR='গ্রাম-নমুনা, ডাকঘর-নমুনা, উপজেলা-নমুনা, জেলা-নমুনা';
+const LK_ID='১২৩৪৫৬৭৮৯০১২৩', LK_DOB='০১/০১/১৯৯০', LK_AGE='(৩০ বছর)', LK_SL='০০০', LK_ADDR='গ্রাম-নমুনা, ডাকঘর-নমুনা, উপজেলা-নমুনা, জেলা-নমুনা';
 let _unl=null;
 function unlSet(){ if(_unl) return _unl; try{ const a=JSON.parse(localStorage.getItem(UNLOCK_KEY)||'[]'); _unl=new Set(Array.isArray(a)?a.map(String):[]); }catch(e){ _unl=new Set(); } return _unl; }
 function unlSave(){ try{ localStorage.setItem(UNLOCK_KEY,JSON.stringify(Array.from(unlSet()).slice(-20000))); }catch(e){} }
@@ -757,7 +757,7 @@ function unlockGi(gi){ const rec=recAt(gi); if(rec) askUnlock(rec.r[4],rec.r[3],
 function unlockRec(btn){ unlockGi(btn.dataset.i); }
 function fieldList(rec){ const r=rec.r,a=rec.a||{}; const upa=(META.upazilas.find(u=>u.en===a.upa)||{}).bn||'';
   return [ // [লেবেল, মান, সংবেদনশীল?, data-f]
-    ['ক্রমিক (id)',r[2],0],['এলাকা কোড',r[0],0],['লিঙ্গ',genderBn(r[1]),0],['ওয়ার্ড',wardOf(rec),0],
+    ['ক্রমিক (id)',r[2],1],['এলাকা কোড',r[0],0],['লিঙ্গ',genderBn(r[1]),0],['ওয়ার্ড',wardOf(rec),0],
     ['ডাকঘর',poName(a),0],['পোস্টকোড',postcodeOf(a),0],['নাম',r[3],0],['ভোটার নম্বর',r[4],1],
     ['পিতার নাম',r[5],0],['মাতার নাম',r[6],0],['পেশা',r[7],0,'pesha2'],['জন্ম তারিখ',r[8],1],
     ['ঠিকানা',rec.r[11]||addrText(rec),1,'addr2'],['জেলা',curDistrict.district||curDistrict.bn,0],['উপজেলা',upa,0],
@@ -775,7 +775,7 @@ function cardHTML(rec,gi){ const r=rec.r,a=rec.a||{}; const ul=isUnlocked(rec); 
   const gc=r[1]==='Male'?'g-m':r[1]==='Female'?'g-f':'g-h';
   const gico=r[1]==='Female'?'👩':r[1]==='Male'?'👨':'🧑';
   return '<article class="pc '+gc+'" id="res-'+gi+'">'
-  +'<span class="pc-ribbon">'+bnNum(r[2])+'</span>'
+  +(ul?'<span class="pc-ribbon"><span class="sn">'+bnNum(r[2])+'</span></span>':'<span class="pc-ribbon" aria-hidden="true"><span class="sn lk">'+LK_SL+'</span></span>')
   +'<div class="pc-top"><div class="pc-nm"><h3>'+r[3]+' <span class="gpill">'+genderBn(r[1])+'</span></h3></div>'
   +(ul?'<span class="pc-id" role="button" tabindex="0" title="ক্লিক করে কপি করুন" data-id="'+r[4]+'" onclick="copyId(this)">ID: '+bnNum(r[4])+' 📋</span></div>'
       :'<span class="pc-id lkd" role="button" tabindex="0" title="আনলক করুন" onclick="unlockGi('+gi+')">ID: <span class="lk">'+LK_ID+'</span> 🔒</span></div>')
@@ -1736,18 +1736,53 @@ header h1 em{color:#ffd76a!important}
 @media (prefers-reduced-motion:reduce){#results .pc{animation:none}}
 
 </style>
+<style id="vs-v9-css">
+/* ===== v9: ক্রমিক ব্লার, কার্ড ডিজাইন, 3D বাটন, বড় মেনু ===== */
+.pc-ribbon .sn{display:inline-block}
+.pc-ribbon::before{content:"ক্রমিক ";font-size:8.5px;font-weight:700;opacity:.85;letter-spacing:.2px}
+#results .pc-ribbon,#famPop .pc-ribbon{background:linear-gradient(135deg,#b45309,#f59e0b)!important;color:#fff!important;border-radius:0 0 0 12px!important;box-shadow:0 2px 6px rgba(180,83,9,.3);font-weight:800!important}
+.pc-ribbon .sn.lk{filter:blur(4px);-webkit-filter:blur(4px)}
+#results .pc::before,#famPop .pc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#10b981,#0ea5e9)}
+#results .pc.g-f::before,#famPop .pc.g-f::before{background:linear-gradient(180deg,#ec4899,#be123c)}
+#results .pc.g-m::before,#famPop .pc.g-m::before{background:linear-gradient(180deg,#3b82f6,#6366f1)}
+#results .pc{background:linear-gradient(180deg,#fff,#f7fbff)!important;border:1px solid #e3ebf7!important;box-shadow:0 6px 16px rgba(30,64,175,.09)!important}
+#results .pc-nm h3{letter-spacing:.1px}
+#results .pc-id{border-radius:999px!important;box-shadow:inset 0 0 0 1px rgba(217,119,6,.25)}
+#results .pc-par>span{background:rgba(241,245,249,.7);border-radius:9px;padding:2px 6px}
+#results .pt{box-shadow:0 2px 0 rgba(15,23,42,.08)!important}
+#results .pc-addr{box-shadow:inset 0 0 0 1px rgba(217,119,6,.18)}
+#results .pc-btns .pb,#famPop .pc-btns .pb{border:0!important;box-shadow:0 3px 0 rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.35)!important;transition:transform .08s,box-shadow .08s;text-shadow:0 1px 1px rgba(0,0,0,.18)}
+#results .pc-btns .pb:active,#famPop .pc-btns .pb:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.25)!important}
+#results .pc-btns .pb.b-u,#famPop .pc-btns .pb.b-u{box-shadow:0 3px 0 #9a3412,0 0 0 2px rgba(245,158,11,.3),inset 0 1px 0 rgba(255,255,255,.4)!important}
+/* আনলক পপআপের বিকাশ/নগদ সারি */
+.un-num{border-radius:14px!important;border:0!important;color:#fff!important;padding:7px 10px!important;box-shadow:0 4px 0 var(--sh,#555),inset 0 1px 0 rgba(255,255,255,.45)}
+.un-num.bkash{background:linear-gradient(180deg,#f43f8d,#c80f5c)!important;--sh:#8a0a3f}.un-num.nagad{background:linear-gradient(180deg,#fdab4a,#e8590c)!important;--sh:#9c3a06}
+.un-num small,.un-num b{color:#fff!important}.un-num button{border:0;border-radius:9px;background:#fff;color:var(--sh);font-weight:700;box-shadow:0 2px 0 rgba(0,0,0,.28)}
+.unl-btn{box-shadow:0 4px 0 rgba(0,0,0,.28);transition:transform .08s,box-shadow .08s}.unl-btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+/* মেনু: বড় প্যানেল, ছোট লেখা, বাটন-স্টাইল */
+#vsMenu{width:min(310px,calc(100% - 24px))!important;min-height:min(64vh,470px);max-height:none!important;padding:12px!important;border-radius:22px!important;display:flex;flex-direction:column;gap:9px;overflow-y:auto}
+#vsMenu .vsm-it,#vsMenu .vsm-bal{margin:0!important}
+#vsMenu .vsm-it{font-size:12.5px!important;font-weight:700!important;padding:11px 12px!important;border-radius:15px!important;gap:11px!important}
+#vsMenu .vsm-it small{font-size:10.5px!important}
+#vsMenu .vsm-it i{width:34px!important;height:34px!important;font-size:16px!important;border-radius:11px!important}
+#vsMenu .vsm-bal{padding:12px 14px!important;border-radius:16px!important}
+#vsMenu .vsm-bal small{font-size:11px!important}#vsMenu .vsm-bal b{font-size:21px!important}
+#vsMenu .vsm-adm{color:#fff!important;border:0!important;background:linear-gradient(180deg,#34d399,#059669)!important;box-shadow:0 4px 0 #046c4e,inset 0 1px 0 rgba(255,255,255,.45)!important}
+#vsMenu .vsm-adm i{background:rgba(255,255,255,.25)!important;color:#fff}#vsMenu .vsm-adm small{color:rgba(255,255,255,.92)!important}#vsMenu .vsm-adm::after{color:#fff!important}
+.vss-box{max-width:440px}
+</style>
 <button id="vsMenuBtn" type="button" aria-label="মেনু" aria-haspopup="true" aria-expanded="false"><span></span><span></span><span></span></button>
 <div id="vsMenu" role="menu" aria-hidden="true">
+  <button class="vsm-it vsm-adm" type="button" role="menuitem" data-act="admin"><i>💬</i><span>এডমিন যোগাযোগ<small>WhatsApp • কল</small></span></button>
   <button class="vsm-bal" type="button" data-act="wallet"><small>My Balance</small><b id="vsmBal">৳ ০</b></button>
   <button class="vsm-it vsm-pay" type="button" role="menuitem" data-act="wallet"><i>💳</i><span>⭐ Upgrade<small>ব্যালেন্স ও রিচার্জ</small></span></button>
   <button class="vsm-it" type="button" role="menuitem" data-act="history"><i>🧾</i><span>History<small>লেনদেনের হিসাব</small></span></button>
   <button class="vsm-it" type="button" role="menuitem" data-act="help"><i>❓</i><span>Help<small>ব্যবহার করার নিয়ম</small></span></button>
-  <button class="vsm-it" type="button" role="menuitem" data-act="admin"><i>🛡️</i><span>Admin<small>যোগাযোগ করুন</small></span></button>
 </div>
 <div id="vsSheet" role="dialog" aria-modal="true" aria-labelledby="vssTitle"><div class="vss-box"><div class="vss-head"><b id="vssTitle"></b><button id="vssX" type="button" aria-label="বন্ধ করুন">✕</button></div><div class="vss-body" id="vssBody"></div></div></div>
 
 <script src="config.js"></script>
-<script src="wallet.js?v=20261221"></script>
+<script src="wallet.js?v=20261222"></script>
 <!-- ===== /VS মেনু ===== -->
 
 </body>
