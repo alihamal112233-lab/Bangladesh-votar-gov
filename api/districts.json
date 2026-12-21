@@ -1,0 +1,664 @@
+{
+ "name": "Bangladesh Voter Search",
+ "version": 1,
+ "updatedAt": "2026-12-20",
+ "site": {
+  "repoUrl": "https://github.com/facebookfack700-crypto/Bangladesh-votar-gov",
+  "pagesUrl": "https://facebookfack700-crypto.github.io/Bangladesh-votar-gov/",
+  "dataAccount": "facebookfack700-crypto"
+ },
+ "divisions": [
+  "চট্টগ্রাম",
+  "ঢাকা",
+  "রংপুর",
+  "খুলনা",
+  "রাজশাহী",
+  "ময়মনসিংহ",
+  "বরিশাল",
+  "সিলেট"
+ ],
+ "districts": [
+  {
+   "slug": "coxsbazar",
+   "district": "কক্সবাজার",
+   "bn": "কক্সবাজার",
+   "division": "চট্টগ্রাম",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-11/coxsbazar/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-11/coxsbazar/meta-coxsbazar.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-11/coxsbazar/sample-coxsbazar.js",
+   "unionExample": "রাজা পালং"
+  },
+  {
+   "slug": "kishoreganj",
+   "district": "কিশোরগঞ্জ",
+   "bn": "কিশোরগঞ্জ",
+   "division": "ঢাকা",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-5/kishoreganj/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-5/kishoreganj/meta-kishoreganj.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-5/kishoreganj/sample-kishoreganj.js",
+   "unionExample": "গোবিন্দপুর"
+  },
+  {
+   "slug": "kurigram",
+   "district": "কুড়িগ্রাম",
+   "bn": "কুড়িগ্রাম",
+   "division": "রংপুর",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-10/kurigram/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-10/kurigram/meta-kurigram.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-10/kurigram/sample-kurigram.js",
+   "unionExample": "ভোগডাংগা"
+  },
+  {
+   "slug": "cumilla",
+   "district": "কুমিল্লা",
+   "bn": "কুমিল্লা",
+   "division": "চট্টগ্রাম",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-3/cumilla/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-3/cumilla/meta-cumilla.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-3/cumilla/sample-cumilla.js",
+   "unionExample": "জগন্নাথপুর"
+  },
+  {
+   "slug": "kushtia",
+   "district": "কুষ্টিয়া",
+   "bn": "কুষ্টিয়া",
+   "division": "খুলনা",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-11/kushtia/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-11/kushtia/meta-kushtia.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-11/kushtia/sample-kushtia.js",
+   "unionExample": "হোগলবাড়ীয়া"
+  },
+  {
+   "slug": "khagrachhari",
+   "district": "খাগড়াছড়ি",
+   "bn": "খাগড়াছড়ি",
+   "division": "চট্টগ্রাম",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-16/khagrachhari/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-16/khagrachhari/meta-khagrachhari.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-16/khagrachhari/sample-khagrachhari.js",
+   "unionExample": "মেরুং"
+  },
+  {
+   "slug": "khulna",
+   "district": "খুলনা",
+   "bn": "খুলনা",
+   "division": "খুলনা",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-9/khulna/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-9/khulna/meta-khulna.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-9/khulna/sample-khulna.js",
+   "unionExample": "জলমা"
+  },
+  {
+   "slug": "gaibandha",
+   "district": "গাইবান্ধা",
+   "bn": "গাইবান্ধা",
+   "division": "রংপুর",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-9/gaibandha/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-9/gaibandha/meta-gaibandha.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-9/gaibandha/sample-gaibandha.js",
+   "unionExample": "বল্লামঝড়"
+  },
+  {
+   "slug": "gazipur",
+   "district": "গাজীপুর",
+   "bn": "গাজীপুর",
+   "division": "ঢাকা",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-5/gazipur/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-5/gazipur/meta-gazipur.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-5/gazipur/sample-gazipur.js",
+   "unionExample": "মৌচাক"
+  },
+  {
+   "slug": "gopalganj",
+   "district": "গোপালগঞ্জ",
+   "bn": "গোপালগঞ্জ",
+   "division": "ঢাকা",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-15/gopalganj/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-15/gopalganj/meta-gopalganj.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-15/gopalganj/sample-gopalganj.js",
+   "unionExample": "মহেশপুর"
+  },
+  {
+   "slug": "chattogram",
+   "district": "চট্টগ্রাম",
+   "bn": "চট্টগ্রাম",
+   "division": "চট্টগ্রাম",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-1/chattogram/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-1/chattogram/meta-chattogram.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-1/chattogram/sample-chattogram.js",
+   "unionExample": "ওয়ার্ড নং-০৭"
+  },
+  {
+   "slug": "chandpur",
+   "district": "চাঁদপুর",
+   "bn": "চাঁদপুর",
+   "division": "চট্টগ্রাম",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-9/chandpur/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-9/chandpur/meta-chandpur.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-9/chandpur/sample-chandpur.js",
+   "unionExample": "কড়ইয়া"
+  },
+  {
+   "slug": "chapainawabganj",
+   "district": "চাঁপাইনবাবগঞ্জ",
+   "bn": "চাঁপাইনবাবগঞ্জ",
+   "division": "রাজশাহী",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-14/chapainawabganj/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-14/chapainawabganj/meta-chapainawabganj.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-14/chapainawabganj/sample-chapainawabganj.js",
+   "unionExample": "শাহবাজপুর"
+  },
+  {
+   "slug": "chuadanga",
+   "district": "চুয়াডাঙ্গা",
+   "bn": "চুয়াডাঙ্গা",
+   "division": "খুলনা",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-15/chuadanga/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-15/chuadanga/meta-chuadanga.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-15/chuadanga/sample-chuadanga.js",
+   "unionExample": "কার্পাসডাঙ্গা"
+  },
+  {
+   "slug": "joypurhat",
+   "district": "জয়পুরহাট",
+   "bn": "জয়পুরহাট",
+   "division": "রাজশাহী",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-15/joypurhat/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-15/joypurhat/meta-joypurhat.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-15/joypurhat/sample-joypurhat.js",
+   "unionExample": "ভাদসা"
+  },
+  {
+   "slug": "jamalpur",
+   "district": "জামালপুর",
+   "bn": "জামালপুর",
+   "division": "ময়মনসিংহ",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-10/jamalpur/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-10/jamalpur/meta-jamalpur.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-10/jamalpur/sample-jamalpur.js",
+   "unionExample": "পোগলদিঘা"
+  },
+  {
+   "slug": "jhalokati",
+   "district": "ঝালকাঠি",
+   "bn": "ঝালকাঠি",
+   "division": "বরিশাল",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-7/jhalokati/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-7/jhalokati/meta-jhalokati.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-7/jhalokati/sample-jhalokati.js",
+   "unionExample": "রাজাপুর"
+  },
+  {
+   "slug": "jhenaidah",
+   "district": "ঝিনাইদহ",
+   "bn": "ঝিনাইদহ",
+   "division": "খুলনা",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-13/jhenaidah/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-13/jhenaidah/meta-jhenaidah.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-13/jhenaidah/sample-jhenaidah.js",
+   "unionExample": "কাজীরবেড়"
+  },
+  {
+   "slug": "tangail",
+   "district": "টাঙ্গাইল",
+   "bn": "টাঙ্গাইল",
+   "division": "ঢাকা",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-2/tangail/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-2/tangail/meta-tangail.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-2/tangail/sample-tangail.js",
+   "unionExample": "গোড়াই"
+  },
+  {
+   "slug": "thakurgaon",
+   "district": "ঠাকুরগাঁও",
+   "bn": "ঠাকুরগাঁও",
+   "division": "রংপুর",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-8/thakurgaon/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-8/thakurgaon/meta-thakurgaon.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-8/thakurgaon/sample-thakurgaon.js",
+   "unionExample": "জগন্নাথপুর"
+  },
+  {
+   "slug": "dhaka",
+   "district": "ঢাকা",
+   "bn": "ঢাকা",
+   "division": "ঢাকা",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-2/dhaka/data/",
+   "detBase": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-4/dhaka/data/",
+   "idxBase": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-4/dhaka/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-2/dhaka/meta-dhaka.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-2/dhaka/sample-dhaka.js",
+   "unionExample": "ধামসোনা"
+  },
+  {
+   "slug": "dinajpur",
+   "district": "দিনাজপুর",
+   "bn": "দিনাজপুর",
+   "division": "রংপুর",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-6/dinajpur/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-6/dinajpur/meta-dinajpur.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-6/dinajpur/sample-dinajpur.js",
+   "unionExample": "আউলিয়া পুর"
+  },
+  {
+   "slug": "naogaon",
+   "district": "নওগাঁ",
+   "bn": "নওগাঁ",
+   "division": "রাজশাহী",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-8/naogaon/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-8/naogaon/meta-naogaon.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-8/naogaon/sample-naogaon.js",
+   "unionExample": "মহাদেবপুর"
+  },
+  {
+   "slug": "narail",
+   "district": "নড়াইল",
+   "bn": "নড়াইল",
+   "division": "খুলনা",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-16/narail/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-16/narail/meta-narail.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-16/narail/sample-narail.js",
+   "unionExample": "লাহুড়িয়া"
+  },
+  {
+   "slug": "narsingdi",
+   "district": "নরসিংদী",
+   "bn": "নরসিংদী",
+   "division": "ঢাকা",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-15/narsingdi/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-15/narsingdi/meta-narsingdi.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-15/narsingdi/sample-narsingdi.js",
+   "unionExample": "পুটিয়া"
+  },
+  {
+   "slug": "natore",
+   "district": "নাটোর",
+   "bn": "নাটোর",
+   "division": "রাজশাহী",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-13/natore/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-13/natore/meta-natore.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-13/natore/sample-natore.js",
+   "unionExample": "নগর"
+  },
+  {
+   "slug": "narayanganj",
+   "district": "নারায়ণগঞ্জ",
+   "bn": "নারায়ণগঞ্জ",
+   "division": "ঢাকা",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-11/narayanganj/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-11/narayanganj/meta-narayanganj.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-11/narayanganj/sample-narayanganj.js",
+   "unionExample": "ওয়ার্ড নং-০১ (তারাব পৌরসভা)"
+  },
+  {
+   "slug": "nilphamari",
+   "district": "নীলফামারী",
+   "bn": "নীলফামারী",
+   "division": "রংপুর",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-13/nilphamari/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-13/nilphamari/meta-nilphamari.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-13/nilphamari/sample-nilphamari.js",
+   "unionExample": "ডিমলা"
+  },
+  {
+   "slug": "netrokona",
+   "district": "নেত্রকোনা",
+   "bn": "নেত্রকোনা",
+   "division": "ময়মনসিংহ",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-12/netrokona/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-12/netrokona/meta-netrokona.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-12/netrokona/sample-netrokona.js",
+   "unionExample": "কলমাকান্দা"
+  },
+  {
+   "slug": "noakhali",
+   "district": "নোয়াখালী",
+   "bn": "নোয়াখালী",
+   "division": "চট্টগ্রাম",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-6/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-6/meta.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-6/sample.js",
+   "unionExample": "জাহাজমারা"
+  },
+  {
+   "slug": "panchagarh",
+   "district": "পঞ্চগড়",
+   "bn": "পঞ্চগড়",
+   "division": "রংপুর",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-15/panchagarh/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-15/panchagarh/meta-panchagarh.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-15/panchagarh/sample-panchagarh.js",
+   "unionExample": "চিলাহাটী"
+  },
+  {
+   "slug": "patuakhali",
+   "district": "পটুয়াখালী",
+   "bn": "পটুয়াখালী",
+   "division": "বরিশাল",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-9/patuakhali/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-9/patuakhali/meta-patuakhali.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-9/patuakhali/sample-patuakhali.js",
+   "unionExample": "গোলখালী"
+  },
+  {
+   "slug": "pabna",
+   "district": "পাবনা",
+   "bn": "পাবনা",
+   "division": "রাজশাহী",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-8/pabna/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-8/pabna/meta-pabna.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-8/pabna/sample-pabna.js",
+   "unionExample": "দোগাছি"
+  },
+  {
+   "slug": "pirojpur",
+   "district": "পিরোজপুর",
+   "bn": "পিরোজপুর",
+   "division": "বরিশাল",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-15/pirojpur/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-15/pirojpur/meta-pirojpur.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-15/pirojpur/sample-pirojpur.js",
+   "unionExample": "বলদিয়া"
+  },
+  {
+   "slug": "faridpur",
+   "district": "ফরিদপুর",
+   "bn": "ফরিদপুর",
+   "division": "ঢাকা",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-12/faridpur/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-12/faridpur/meta-faridpur.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-12/faridpur/sample-faridpur.js",
+   "unionExample": "কানাইপুর"
+  },
+  {
+   "slug": "feni",
+   "district": "ফেনী",
+   "bn": "ফেনী",
+   "division": "চট্টগ্রাম",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-14/feni/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-14/feni/meta-feni.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-14/feni/sample-feni.js",
+   "unionExample": "পাচঁগাছিয়া"
+  },
+  {
+   "slug": "bogura",
+   "district": "বগুড়া",
+   "bn": "বগুড়া",
+   "division": "রাজশাহী",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-4/bogura/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-4/bogura/meta-bogura.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-4/bogura/sample-bogura.js",
+   "unionExample": "গাড়ীদহ"
+  },
+  {
+   "slug": "barguna",
+   "district": "বরগুনা",
+   "bn": "বরগুনা",
+   "division": "বরিশাল",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-15/barguna/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-15/barguna/meta-barguna.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-15/barguna/sample-barguna.js",
+   "unionExample": "হলদিয়া"
+  },
+  {
+   "slug": "barishal",
+   "district": "বরিশাল",
+   "bn": "বরিশাল",
+   "division": "বরিশাল",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-7/barishal/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-7/barishal/meta-barishal.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-7/barishal/sample-barishal.js",
+   "unionExample": "সফিপুর"
+  },
+  {
+   "slug": "bagerhat",
+   "district": "বাগেরহাট",
+   "bn": "বাগেরহাট",
+   "division": "খুলনা",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-14/bagerhat/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-14/bagerhat/meta-bagerhat.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-14/bagerhat/sample-bagerhat.js",
+   "unionExample": "রায়েন্দা"
+  },
+  {
+   "slug": "bandarban",
+   "district": "বান্দরবান",
+   "bn": "বান্দরবান",
+   "division": "চট্টগ্রাম",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-10/bandarban/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-10/bandarban/meta-bandarban.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-10/bandarban/sample-bandarban.js",
+   "unionExample": "ফাঁসিয়াখালী"
+  },
+  {
+   "slug": "brahmanbaria",
+   "district": "ব্রাহ্মণবাড়িয়া",
+   "bn": "ব্রাহ্মণবাড়িয়া",
+   "division": "চট্টগ্রাম",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-7/brahmanbaria/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-7/brahmanbaria/meta-brahmanbaria.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-7/brahmanbaria/sample-brahmanbaria.js",
+   "unionExample": "সরাইল"
+  },
+  {
+   "slug": "bhola",
+   "district": "ভোলা",
+   "bn": "ভোলা",
+   "division": "বরিশাল",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-12/bhola/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-12/bhola/meta-bhola.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-12/bhola/sample-bhola.js",
+   "unionExample": "ইলিশা"
+  },
+  {
+   "slug": "mymensingh",
+   "district": "ময়মনসিংহ",
+   "bn": "ময়মনসিংহ",
+   "division": "ময়মনসিংহ",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-3/mymensingh/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-3/mymensingh/meta-mymensingh.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-3/mymensingh/sample-mymensingh.js",
+   "unionExample": "হবির বাড়ী"
+  },
+  {
+   "slug": "magura",
+   "district": "মাগুরা",
+   "bn": "মাগুরা",
+   "division": "খুলনা",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-4/magura/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-4/magura/meta-magura.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-4/magura/sample-magura.js",
+   "unionExample": "তালখড়ি"
+  },
+  {
+   "slug": "madaripur",
+   "district": "মাদারীপুর",
+   "bn": "মাদারীপুর",
+   "division": "ঢাকা",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-14/madaripur/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-14/madaripur/meta-madaripur.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-14/madaripur/sample-madaripur.js",
+   "unionExample": "মাদবরের চর"
+  },
+  {
+   "slug": "manikganj",
+   "district": "মানিকগঞ্জ",
+   "bn": "মানিকগঞ্জ",
+   "division": "ঢাকা",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-14/manikganj/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-14/manikganj/meta-manikganj.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-14/manikganj/sample-manikganj.js",
+   "unionExample": "ধল্যা"
+  },
+  {
+   "slug": "munshiganj",
+   "district": "মুন্সীগঞ্জ",
+   "bn": "মুন্সীগঞ্জ",
+   "division": "ঢাকা",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-13/munshiganj/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-13/munshiganj/meta-munshiganj.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-13/munshiganj/sample-munshiganj.js",
+   "unionExample": "পঞ্চসার"
+  },
+  {
+   "slug": "meherpur",
+   "district": "মেহেরপুর",
+   "bn": "মেহেরপুর",
+   "division": "খুলনা",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-16/meherpur/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-16/meherpur/meta-meherpur.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-16/meherpur/sample-meherpur.js",
+   "unionExample": "মটমুড়া"
+  },
+  {
+   "slug": "moulvibazar",
+   "district": "মৌলভীবাজার",
+   "bn": "মৌলভীবাজার",
+   "division": "সিলেট",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-13/moulvibazar/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-13/moulvibazar/meta-moulvibazar.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-13/moulvibazar/sample-moulvibazar.js",
+   "unionExample": "শ্রীমংগল"
+  },
+  {
+   "slug": "jashore",
+   "district": "যশোর",
+   "bn": "যশোর",
+   "division": "খুলনা",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-10/jashore/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-10/jashore/meta-jashore.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-10/jashore/sample-jashore.js",
+   "unionExample": "নোয়াপাড়া"
+  },
+  {
+   "slug": "rangpur",
+   "district": "রংপুর",
+   "bn": "রংপুর",
+   "division": "রংপুর",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-7/rangpur/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-7/rangpur/meta-rangpur.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-7/rangpur/sample-rangpur.js",
+   "unionExample": "দুর্গাপুর"
+  },
+  {
+   "slug": "rangamati",
+   "district": "রাঙ্গামাটি",
+   "bn": "রাঙ্গামাটি",
+   "division": "চট্টগ্রাম",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-16/rangamati/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-16/rangamati/meta-rangamati.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-16/rangamati/sample-rangamati.js",
+   "unionExample": "ঘাগড়া"
+  },
+  {
+   "slug": "rajbari",
+   "district": "রাজবাড়ী",
+   "bn": "রাজবাড়ী",
+   "division": "ঢাকা",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-11/rajbari/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-11/rajbari/meta-rajbari.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-11/rajbari/sample-rajbari.js",
+   "unionExample": "নবাবপুর"
+  },
+  {
+   "slug": "rajshahi",
+   "district": "রাজশাহী",
+   "bn": "রাজশাহী",
+   "division": "রাজশাহী",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-8/rajshahi/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-8/rajshahi/meta-rajshahi.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-8/rajshahi/sample-rajshahi.js",
+   "unionExample": "মাটিকাটা"
+  },
+  {
+   "slug": "lakshmipur",
+   "district": "লক্ষ্মীপুর",
+   "bn": "লক্ষ্মীপুর",
+   "division": "চট্টগ্রাম",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-12/lakshmipur/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-12/lakshmipur/meta-lakshmipur.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-12/lakshmipur/sample-lakshmipur.js",
+   "unionExample": "ভবানীগঞ্জ"
+  },
+  {
+   "slug": "lalmonirhat",
+   "district": "লালমনিরহাট",
+   "bn": "লালমনিরহাট",
+   "division": "রংপুর",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-15/lalmonirhat/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-15/lalmonirhat/meta-lalmonirhat.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-15/lalmonirhat/sample-lalmonirhat.js",
+   "unionExample": "তুষভান্ডার"
+  },
+  {
+   "slug": "shariatpur",
+   "district": "শরীয়তপুর",
+   "bn": "শরীয়তপুর",
+   "division": "ঢাকা",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-14/shariatpur/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-14/shariatpur/meta-shariatpur.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-14/shariatpur/sample-shariatpur.js",
+   "unionExample": "সখিপুর"
+  },
+  {
+   "slug": "sherpur",
+   "district": "শেরপুর",
+   "bn": "শেরপুর",
+   "division": "ময়মনসিংহ",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-1/sherpur/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-1/sherpur/meta-sherpur.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-1/sherpur/sample-sherpur.js",
+   "unionExample": "পাকুড়িয়া"
+  },
+  {
+   "slug": "satkhira",
+   "district": "সাতক্ষীরা",
+   "bn": "সাতক্ষীরা",
+   "division": "খুলনা",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-12/satkhira/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-12/satkhira/meta-satkhira.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-12/satkhira/sample-satkhira.js",
+   "unionExample": "আগরদাড়ী"
+  },
+  {
+   "slug": "sirajganj",
+   "district": "সিরাজগঞ্জ",
+   "bn": "সিরাজগঞ্জ",
+   "division": "রাজশাহী",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-6/sirajganj/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-6/sirajganj/meta-sirajganj.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-6/sirajganj/sample-sirajganj.js",
+   "unionExample": "দৌলতপুর"
+  },
+  {
+   "slug": "sylhet",
+   "district": "সিলেট",
+   "bn": "সিলেট",
+   "division": "সিলেট",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-5/sylhet/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-5/sylhet/meta-sylhet.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-5/sylhet/sample-sylhet.js",
+   "unionExample": "খাদিমনগর"
+  },
+  {
+   "slug": "sunamganj",
+   "district": "সুনামগঞ্জ",
+   "bn": "সুনামগঞ্জ",
+   "division": "সিলেট",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-10/sunamganj/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-10/sunamganj/meta-sunamganj.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-10/sunamganj/sample-sunamganj.js",
+   "unionExample": "বাদাঘাট"
+  },
+  {
+   "slug": "habiganj",
+   "district": "হবিগঞ্জ",
+   "bn": "হবিগঞ্জ",
+   "division": "সিলেট",
+   "base": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-11/habiganj/data/",
+   "meta": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-11/habiganj/meta-habiganj.js",
+   "sample": "https://facebookfack700-crypto.github.io/Bangladesh-voter-database-11/habiganj/sample-habiganj.js",
+   "unionExample": "গাজীপুর"
+  }
+ ]
+}
