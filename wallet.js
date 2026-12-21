@@ -1,10 +1,10 @@
 /* Voter Search Pro — ওয়ালেট / Upgrade (সার্ভার-সিঙ্ক)
-   ব্যালেন্স, মেয়াদ ও পেমেন্ট রিকোয়েস্ট এখন সার্ভারে থাকে; ব্রাউজারে শুধু Device ID ও গোপন টোকেন। */
+   ব্যালেন্স, মেয়াদ ও পেমেন্ট রিকোয়েস্ট এখন সার্ভারে থাকে; ব্রাউজারে শুধু Coupon Code ও গোপন টোকেন। */
 (function () {
   'use strict';
   var API = String(window.VS_API || '').replace(/\/+$/, '');
   var DK = 'vs_device_id', SK = 'vs_device_secret', RK = 'vs_registered_v2', CK = 'vs_cache_v2', SEEN = 'vs_seen_pay', WK = 'vs_wallet_v1', LD = 'vs_legacy_dismiss';
-  var AL = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', NO = '+8801873511967', WA = '8801873511967';
+  var AL = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', PAY = String(window.VS_PAY_NO || '+8801873511967'), ADM = String(window.VS_ADMIN_NO || '+966551528982'), ADM_TXT = String(window.VS_ADMIN_TXT || ADM), WA = ADM.replace(/\D/g, '');
   var LOGO = (typeof VSLOGO !== 'undefined' && VSLOGO) || {};
   var mem = {};
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return mem[k] || null; } }
@@ -129,6 +129,30 @@
     '.up-key{width:100%;margin-top:8px;padding:14px;border:2px dashed #a5b4fc;border-radius:14px;background:#f5f7ff;font:700 15px ui-monospace,monospace;letter-spacing:.8px;text-align:center;text-transform:uppercase;color:#312e81;box-sizing:border-box}.up-key:focus{outline:0;border-color:#6366f1}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
+  var css2 = '.up-admin{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;padding:9px 12px;border-radius:14px;margin-bottom:10px;background:linear-gradient(180deg,#34d399,#059669);box-shadow:0 4px 0 #046c4e,0 8px 14px rgba(5,150,105,.28),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .08s,box-shadow .08s}' +
+    '.up-admin:active{transform:translateY(3px);box-shadow:0 1px 0 #046c4e}.up-admin i{font-style:normal;font-size:19px;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.25);flex:none}' +
+    '.up-admin span{flex:1;min-width:0}.up-admin b{display:block;font-size:13.5px}.up-admin small{display:block;font-size:11px;opacity:.92;margin-top:1px}.up-admin em{font-style:normal;font-size:22px;opacity:.85}' +
+    '.up-hero.up-slim{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;border-radius:14px;box-shadow:0 5px 12px rgba(99,102,241,.25)}.up-hero.up-slim:after{display:none}' +
+    '.up-slim .up-hl{flex:none;position:relative;z-index:1}.up-slim .up-hl small{font-size:10.5px}.up-slim .up-hl b{font-size:21px;margin-top:0}' +
+    '.up-slim .up-plan{margin-top:0;padding:5px 9px;border-radius:11px;flex:1;min-width:0;gap:7px}.up-slim .up-plan i{font-size:16px}.up-slim .up-plan b{font-size:11.5px}.up-slim .up-plan small{font-size:10px;line-height:1.35;margin-top:0}' +
+    '.up-sec{margin-top:16px;padding-top:2px;border-top:1px dashed #cbd5e1}' +
+    '.up-msg:empty{display:none}.up-st{margin:14px 0 7px;font-size:13px}.up-tip{font-size:11.5px}' +
+    '.up-m{gap:12px;padding-bottom:6px}.up-mc{border:0;border-radius:16px;padding:11px 8px 9px;color:#fff;transition:transform .1s,box-shadow .1s,filter .15s,opacity .15s}' +
+    '.up-mc.bkash{background:linear-gradient(180deg,#f43f8d,#c80f5c);--sh:#8a0a3f;--glow:rgba(226,19,110,.4)}.up-mc.nagad{background:linear-gradient(180deg,#fdab4a,#e8590c);--sh:#9c3a06;--glow:rgba(237,110,20,.4)}' +
+    '.up-mc{box-shadow:0 5px 0 var(--sh),0 10px 16px var(--glow),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(0,0,0,.08)}' +
+    '.up-mc:active{transform:translateY(3px);box-shadow:0 2px 0 var(--sh),0 4px 8px var(--glow),inset 0 1px 0 rgba(255,255,255,.4)}' +
+    '.up-mc:not(.on){opacity:.8;filter:saturate(.8)}.up-mc.on{box-shadow:0 5px 0 var(--sh),0 0 0 3px #fff,0 0 0 5px var(--sh),0 12px 18px var(--glow),inset 0 1px 0 rgba(255,255,255,.5);background-clip:padding-box}' +
+    '.up-mc.on:after{background:#fff;color:var(--sh);font-weight:800;top:6px;right:7px}' +
+    '.up-mc .ic{width:42px;height:42px;border:2px solid rgba(255,255,255,.9);box-shadow:0 2px 6px rgba(0,0,0,.2);color:#333}' +
+    '.up-mc b{color:#fff;font-size:13.5px;text-shadow:0 1px 2px rgba(0,0,0,.25)}.up-mc span{color:rgba(255,255,255,.96);font-weight:700;font-size:12px}' +
+    '.up-cp{background:#fff;color:var(--sh);border-radius:9px;padding:6px;font-size:11px;box-shadow:0 3px 0 rgba(0,0,0,.28);transition:transform .08s,box-shadow .08s}.up-cp:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.28)}' +
+    '.up-go{box-shadow:0 5px 0 #047857,0 10px 18px rgba(16,185,129,.3);transition:transform .08s,box-shadow .08s}.up-go:active{transform:translateY(3px);box-shadow:0 2px 0 #047857}.up-go.ind{box-shadow:0 5px 0 #3730a3,0 10px 18px rgba(99,102,241,.3)}.up-go.ind:active{box-shadow:0 2px 0 #3730a3}' +
+    '.up-cc{display:flex;align-items:center;gap:10px;margin-top:16px;padding:9px 11px;border-radius:14px;background:linear-gradient(135deg,#fdf4ff,#eef2ff);border:1.5px dashed #c084fc}.up-cc .e{font-size:20px}.up-cc .m{flex:1;min-width:0}' +
+    '.up-cc small{display:block;font-size:10px;font-weight:800;color:#7e22ce;letter-spacing:.8px;text-transform:uppercase}.up-cc code{display:block;font:800 13px ui-monospace,monospace;color:#3b0764;word-break:break-all;margin-top:1px}' +
+    '.up-cc button{border:0;border-radius:10px;padding:8px 13px;font:700 12px inherit;font-family:inherit;color:#fff;cursor:pointer;background:linear-gradient(180deg,#a855f7,#7e22ce);box-shadow:0 3px 0 #581c87}.up-cc button:active{transform:translateY(2px);box-shadow:0 1px 0 #581c87}' +
+    '.up-cn{font-size:11px;color:#64748b;line-height:1.5;margin:6px 2px 0}';
+  var st2 = document.createElement('style'); st2.textContent = css2; document.head.appendChild(st2);
+
   /* ---------- মেনু ও শিট ---------- */
   var btn = $('vsMenuBtn'), menu = $('vsMenu'), sheet = $('vsSheet');
   function menuOpen(o) { menu.classList.toggle('on', o); btn.classList.toggle('on', o); btn.setAttribute('aria-expanded', o); menu.setAttribute('aria-hidden', !o); if (o) { refreshBal(); sync(); } }
@@ -153,22 +177,20 @@
 
   /* ---------- Upgrade পেজ ---------- */
   function planLine() {
-    if (!active()) return { on: false, i: '🌱', t: 'সাধারণ অ্যাকাউন্ট', s: 'প্রতি কার্ড আনলক ' + money(5) + ' • টাকা যোগ করুন অথবা API Key বসিয়ে Premium নিন' };
+    if (!active()) return { on: false, i: '🌱', t: 'সাধারণ অ্যাকাউন্ট', s: 'কার্ড আনলক ' + money(5) + ' • API Key দিলে Premium' };
     var ms = S.planUntil - (Date.now() + S.skew), d = Math.ceil(ms / 864e5), h = Math.ceil(ms / 36e5);
     return { on: true, i: '👑', t: 'Premium সক্রিয়', s: (d >= 2 ? bn(d) + ' দিন বাকি' : bn(h) + ' ঘণ্টা বাকি') + ' • ' + new Date(S.planUntil).toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' }) + ' পর্যন্ত • কার্ড আনলক ফ্রি' };
   }
   function viewWallet(b) {
     $('vssTitle').textContent = '⭐ Upgrade';
-    b.innerHTML = '<div class="up-hero"><div class="up-hl"><small>আপনার ব্যালেন্স</small><b id="upBal"></b></div><div class="up-plan" id="upPlan"><i></i><div><b></b><small></small></div></div></div>' +
-      '<div id="upAl"></div>' +
-      '<div class="up-seg"><button type="button" data-t="add">💳 টাকা যোগ করুন</button><button type="button" data-t="key">🔑 API Key</button></div><div id="upPane"></div>' +
-      '<div class="up-id"><span>🆔</span><code id="upId"></code><button type="button" id="upIdC">কপি</button></div>' +
-      '<div class="up-ct"><a class="wa" href="' + waLink('') + '" target="_blank" rel="noopener">💬 WhatsApp</a><a class="tg" href="https://t.me/forhadkhandakar" target="_blank" rel="noopener">✈️ Telegram</a><a class="cl" href="tel:+966551528982">📞 কল</a></div>';
+    b.innerHTML = '<a class="up-admin" href="' + waLink('আসসালামু আলাইকুম, একটা সাহায্য দরকার।\nCoupon Code: ' + devId()) + '" target="_blank" rel="noopener"><i>💬</i><span><b>এডমিন যোগাযোগ</b><small>WhatsApp-এ সরাসরি মেসেজ করুন</small></span><em>›</em></a>' +
+      '<div class="up-hero up-slim"><div class="up-hl"><small>আপনার ব্যালেন্স</small><b id="upBal"></b></div><div class="up-plan" id="upPlan"><i></i><div><b></b><small></small></div></div></div>' +
+      '<div id="upAl"></div><div id="upPane"></div><div class="up-sec" id="upKey"></div>' +
+      '<div class="up-cc"><span class="e">🎟️</span><div class="m"><small>Coupon Code</small><code id="upId"></code></div><button type="button" id="upIdC">কপি</button></div>' +
+      '<p class="up-cn">এটি শুধু আপনার অ্যাকাউন্ট চেনার কোড — এতে কোনো টাকা বা পাসওয়ার্ড নেই। সমস্যা হলে এডমিনকে এই কোডটি জানান।</p>';
     $('upId').textContent = devId();
-    $('upIdC').onclick = function () { copy(devId(), '📋 Device ID কপি হয়েছে'); };
-    var pane = $('upPane'), tabs = b.querySelectorAll('.up-seg button'), cur = 'add';
-    function show(t) { cur = t; tabs.forEach(function (x) { x.classList.toggle('on', x.dataset.t === t); }); pane.innerHTML = ''; (t === 'key' ? paneKey : paneAdd)(pane); paint(); }
-    tabs.forEach(function (x) { x.onclick = function () { show(x.dataset.t); }; });
+    $('upIdC').onclick = function () { copy(devId(), '📋 Coupon Code কপি হয়েছে'); };
+    paneAdd($('upPane')); paneKey($('upKey'));
     function paint() {
       refreshBal();
       var pl = planLine(), box = $('upPlan'); if (!box) return;
@@ -176,17 +198,17 @@
       var al = $('upAl'); al.innerHTML = '';
       if (S.banned) { var a = el('div', 'up-alert bad', '🚫 আপনার অ্যাকাউন্ট সীমাবদ্ধ করা হয়েছে। এডমিনের সাথে যোগাযোগ করুন।'); al.appendChild(a); }
       else if (S.authDead) {
-        var d = el('div', 'up-alert bad', '⚠️ এই ডিভাইসের সংযোগ বন্ধ করা আছে। নতুন ID নিয়ে এডমিনকে জানান — ব্যালেন্স সরিয়ে দেওয়া হবে।');
-        var nb = el('button', '', 'নতুন Device ID নিন'); nb.type = 'button'; nb.onclick = function () { if (confirm('নতুন ID নিলে বর্তমান ID আর কাজ করবে না। নিশ্চিত?')) newIdentity(); }; d.appendChild(nb); al.appendChild(d);
+        var d = el('div', 'up-alert bad', '⚠️ এই ডিভাইসের সংযোগ বন্ধ করা আছে। নতুন Coupon Code নিয়ে এডমিনকে জানান — ব্যালেন্স সরিয়ে দেওয়া হবে।');
+        var nb = el('button', '', 'নতুন Coupon Code নিন'); nb.type = 'button'; nb.onclick = function () { if (confirm('নতুন কোড নিলে বর্তমান কোড আর কাজ করবে না। নিশ্চিত?')) newIdentity(); }; d.appendChild(nb); al.appendChild(d);
       } else if (S.err && !S.loaded) al.appendChild(el('div', 'up-alert warn', '⚠️ ' + S.err));
       var lg = 0; try { lg = (JSON.parse(lsGet(WK) || '{}').balance | 0); } catch (e) {}
       if (lg > 0 && !lsGet(LD)) {
         var l = el('div', 'up-alert warn', '📦 আগের ওয়ালেটে ' + money(lg) + ' ছিল। ব্যালেন্স এখন সার্ভারে থাকে — এডমিনকে জানালে যাচাই করে যোগ করে দেবে।');
-        var w = el('button', '', '💬 এডমিনকে জানান'); w.type = 'button'; w.onclick = function () { window.open(waLink('পুরনো ওয়ালেট ব্যালেন্স: ৳' + lg + '\nDevice ID: ' + devId()), '_blank'); };
+        var w = el('button', '', '💬 এডমিনকে জানান'); w.type = 'button'; w.onclick = function () { window.open(waLink('পুরনো ওয়ালেট ব্যালেন্স: ৳' + lg + '\nCoupon Code: ' + devId()), '_blank'); };
         var x = el('button', '', 'বাদ দিন'); x.type = 'button'; x.style.marginLeft = '6px'; x.style.background = '#94a3b8'; x.onclick = function () { lsSet(LD, '1'); paint(); };
         l.appendChild(w); l.appendChild(x); al.appendChild(l);
       }
-      if (cur === 'add') drawReq();
+      drawReq();
     }
     redraw = paint;
     function drawReq() {
@@ -200,17 +222,17 @@
       var h = $('upRqH'); if (h) h.hidden = !S.payments.length;
       var dn = $('upD'); if (dn && dn.firstChild && !S.payments.some(function (p) { return p.status === 'pending'; })) dn.innerHTML = '';
     }
-    show('add');
+    paint();
     var iv = setInterval(function () { if (!sheet.classList.contains('on') || redraw !== paint) { clearInterval(iv); return; } if (S.payments.some(function (p) { return p.status === 'pending'; })) sync(); }, 5000);
   }
 
   function paneAdd(p) {
-    var sel = 'bkash', amt = 50, N = { bkash: 'বিকাশ', nagad: 'নগদ' }, LOC = '0' + NO.slice(4);
+    var sel = 'bkash', amt = 50, N = { bkash: 'বিকাশ', nagad: 'নগদ' }, LOC = '0' + PAY.replace(/\D/g, '').slice(3);
     function card(m) {
-      return '<div class="up-mc" data-m="' + m + '"><div class="ic">' + N[m].charAt(0) + '</div><b>' + N[m] + '</b><span>' + LOC.slice(0, 5) + '-' + LOC.slice(5) + '</span><button type="button" class="up-cp">📋 নম্বর কপি</button></div>';
+      return '<div class="up-mc ' + m + '" data-m="' + m + '"><div class="ic">' + N[m].charAt(0) + '</div><b>' + N[m] + '</b><span>' + LOC.slice(0, 5) + '-' + LOC.slice(5) + '</span><button type="button" class="up-cp">📋 নম্বর কপি</button></div>';
     }
     p.innerHTML = '<div class="up-h" id="upRqH" hidden>আপনার রিকোয়েস্ট</div><div class="up-rq" id="upReq"></div>' +
-      '<div class="up-st"><em>১</em>মাধ্যম বেছে নম্বরে Send Money করুন</div><div class="up-m">' + card('bkash') + card('nagad') + '</div>' +
+      '<div class="up-st"><em>১</em>বিকাশ / নগদ বেছে Send Money করুন</div><div class="up-m">' + card('bkash') + card('nagad') + '</div>' +
       '<div class="up-st"><em>২</em>কত টাকা পাঠিয়েছেন?</div><div class="up-ch" id="upCh">' + [20, 50, 100, 200, 500].map(function (v) { return '<button type="button" data-v="' + v + '">৳' + bn(v) + '</button>'; }).join('') + '</div>' +
       '<input class="up-in" id="upA" type="number" min="1" inputmode="numeric" placeholder="অথবা অন্য পরিমাণ লিখুন"><p class="up-tip" id="upH"></p>' +
       '<div class="up-st"><em>৩</em>TrxID দিয়ে জমা দিন</div>' +
@@ -254,8 +276,8 @@
   }
 
   function paneKey(p) {
-    p.innerHTML = '<div class="up-feat"><div><i>👑</i><span>API Key বসালে নির্দিষ্ট মেয়াদের জন্য <b>Premium</b> চালু হবে — মেয়াদ থাকা পর্যন্ত কার্ড আনলক ফ্রি।</span></div><div><i>⏳</i><span>মেয়াদ কত দিন বাকি তা এই পেজের উপরেই দেখাবে।</span></div></div>' +
-      '<div class="up-st"><em>🔑</em>এডমিনের দেওয়া API Key বসান</div>' +
+    p.innerHTML = '<div class="up-st"><em>🔑</em>API Key দিয়ে Premium নিন</div>' +
+      '<p class="up-tip" style="margin:0 0 4px">Premium মেয়াদ থাকলে কার্ড আনলক ফ্রি। মেয়াদ কত দিন বাকি তা উপরেই দেখাবে।</p>' +
       '<input class="up-key" id="upK" placeholder="VSK-XXXXX-XXXXX-XXXXX-XXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">' +
       '<div class="up-msg" id="upKM" role="status"></div><div id="upKD"></div>' +
       '<button class="up-go ind" type="button" id="upKG">🔓 API Key সক্রিয় করুন</button>' +
@@ -276,7 +298,7 @@
 
   function viewAdmin(b) {
     $('vssTitle').textContent = '🛡️ Admin';
-    var L = [['💬', 'WhatsApp', NO, waLink('আসসালামু আলাইকুম, একটা সাহায্য দরকার।\nDevice ID: ' + devId())], ['✈️', 'Telegram', '@forhadkhandakar', 'https://t.me/forhadkhandakar'], ['📞', 'Call / WhatsApp', '+966 55 152 8982', 'tel:+966551528982']];
+    var L = [['💬', 'WhatsApp', ADM_TXT, waLink('আসসালামু আলাইকুম, একটা সাহায্য দরকার।\nCoupon Code: ' + devId())], ['📞', 'কল', ADM_TXT, 'tel:' + ADM], ['✈️', 'Telegram', '@forhadkhandakar', 'https://t.me/forhadkhandakar']];
     b.innerHTML = '<p class="vw-note" style="margin:0 0 6px">টাকা যোগ বা যেকোনো সমস্যায় সরাসরি যোগাযোগ করুন।</p>';
     L.forEach(function (x) { var a = document.createElement('a'); a.className = 'ad-b'; a.href = x[3]; a.target = '_blank'; a.rel = 'noopener'; a.innerHTML = '<i></i><span><b></b><small></small></span>'; a.querySelector('i').textContent = x[0]; a.querySelector('b').textContent = x[1]; a.querySelector('small').textContent = x[2]; b.appendChild(a); });
   }
@@ -304,8 +326,8 @@
       ['🔑', 'API Key (Premium)', '<ul><li>এডমিনের দেওয়া <b>API Key</b> Upgrade পেজের <b>API Key</b> ট্যাবে বসান।</li><li>মেয়াদ চালু হবে এবং কত দিন বাকি তা Upgrade পেজে দেখাবে।</li><li>Key শুধু একবার ও একটি ডিভাইসে কাজ করে।</li></ul>'],
       ['👨‍👩‍👧', 'পরিবার দেখা', '<ul><li>কার্ডের <b>পরিবার</b> বাটনে একই পিতা-মাতার সবাইকে দেখা যায়।</li><li>এখানেও প্রতিজনের পাশের <b>Unlock</b> চেপে আলাদাভাবে খুলতে পারবেন।</li></ul>'],
       ['🎫', 'Voter Slip', '<ul><li>আনলক করা কার্ডে <b>🎫 Voter Slip</b> বাটন আসে।</li><li>ছবি, প্রার্থীর নাম, মার্কা ও ভোটকেন্দ্র বসিয়ে HD ছবি, A4 PDF বা ZIP নামাতে পারবেন।</li></ul>'],
-      ['⚠️', 'গুরুত্বপূর্ণ কথা', '<ul><li>ব্যালেন্স ও মেয়াদ <b>সার্ভারে</b> সুরক্ষিত থাকে; ব্রাউজারে শুধু আপনার Device ID থাকে।</li><li>ব্রাউজারের ডাটা মুছলে Device ID হারাতে পারেন — তাই ID কপি করে রাখুন এবং এডমিনকে জানান।</li><li>API Key বা পেমেন্টের তথ্য অন্য কাউকে দেবেন না।</li></ul>'],
-      ['📞', 'যোগাযোগ', '<ul><li>💬 WhatsApp: <a href="https://wa.me/8801873511967" target="_blank" rel="noopener">+880 1873-511967</a></li><li>✈️ Telegram: <a href="https://t.me/forhadkhandakar" target="_blank" rel="noopener">@forhadkhandakar</a></li><li>📱 ফোন: <a href="tel:+966551528982">+966 55 152 8982</a></li></ul>']
+      ['⚠️', 'গুরুত্বপূর্ণ কথা', '<ul><li>ব্যালেন্স ও মেয়াদ <b>সার্ভারে</b> সুরক্ষিত থাকে; ব্রাউজারে শুধু আপনার Coupon Code থাকে।</li><li>ব্রাউজারের ডাটা মুছলে Coupon Code হারাতে পারেন — তাই কোডটি কপি করে রাখুন এবং এডমিনকে জানান।</li><li>API Key বা পেমেন্টের তথ্য অন্য কাউকে দেবেন না।</li></ul>'],
+      ['📞', 'যোগাযোগ', '<ul><li>💬 WhatsApp: <a href="https://wa.me/' + WA + '" target="_blank" rel="noopener">' + ADM_TXT + '</a></li><li>✈️ Telegram: <a href="https://t.me/forhadkhandakar" target="_blank" rel="noopener">@forhadkhandakar</a></li><li>📱 ফোন: <a href="tel:' + ADM + '">' + ADM_TXT + '</a></li></ul>']
     ];
     b.innerHTML = '<div class="hp-top"><b>ব্যবহার নির্দেশিকা</b><small>প্রতিটি অংশ চাপলে বিস্তারিত দেখা যাবে</small></div>';
     S2.forEach(function (x, i) { var d = document.createElement('details'); d.className = 'hp'; if (i === 0) d.open = true; d.innerHTML = '<summary><span>' + x[0] + '</span><span>' + x[1] + '</span></summary><div class="hb">' + x[2] + '</div>'; b.appendChild(d); });
@@ -315,7 +337,7 @@
     var it = e.target.closest('[data-act]'); if (!it) return;
     var act = it.dataset.act; menuOpen(false);
     if (act === 'pay' || act === 'wallet' || act === 'history' || act === 'help' || act === 'admin') openSheet(act);
-    else if (act === 'id') copy(devId(), '📋 Device ID কপি হয়েছে');
+    else if (act === 'id') copy(devId(), '📋 Coupon Code কপি হয়েছে');
     else if (act === 'share') { var url = location.href.split('#')[0]; if (navigator.share) navigator.share({ title: document.title, url: url }).catch(function () {}); else copy(url, '🔗 লিংক কপি হয়েছে'); }
   });
 
