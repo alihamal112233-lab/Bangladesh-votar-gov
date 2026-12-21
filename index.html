@@ -523,21 +523,21 @@ const $=id=>document.getElementById(id);
 let gender='';
 const unionSel=$('f_union'), wardSel=$('f_ward'), areaSel=$('f_area'), upaSel=$('upaSelect');
 function buildUpaOptions(){ upaSel.innerHTML=''; const o=document.createElement('option'); o.value=''; o.textContent='উপজেলা নির্বাচন করুন'+((META.upazilas&&META.upazilas.length)?' ('+bnNum(META.upazilas.length)+'টি)':''); upaSel.appendChild(o);
-  META.upazilas.forEach(u=>{ const p=document.createElement('option'); p.value=u.en; p.textContent=u.bn; upaSel.appendChild(p); }); }
+  META.upazilas.forEach(u=>{ const p=document.createElement('option'); p.value=u.en; p.textContent='🏞️ '+u.bn; upaSel.appendChild(p); }); }
 buildUpaOptions();
 function buildUnionOptions(){ const upa=(typeof selectedUpaEn==='function'?selectedUpaEn():upaSel.value); const cur=unionSel.value;
   unionSel.innerHTML='<option value="">ইউনিয়ন বেছে নিন (যেমন: '+curDistrict.unionExample+')</option>';
   const bnCount={}; META.unions.forEach(u=>bnCount[u.bn]=(bnCount[u.bn]||0)+1);
   META.unions.filter(u=>!upa||u.upa===upa).forEach(u=>{ const o=document.createElement('option'); o.value=u.key;
-    o.textContent=u.bn+(bnCount[u.bn]>1?' — '+u.upa_short:''); unionSel.appendChild(o); });
+    o.textContent='🏘️ '+u.bn+(bnCount[u.bn]>1?' — '+u.upa_short:''); unionSel.appendChild(o); });
   if([...unionSel.options].some(o=>o.value===cur)) unionSel.value=cur;
 }
 function refreshWardArea(){ const u=unionSel.value;
   wardSel.innerHTML='<option value="">সব ওয়ার্ড</option>'; areaSel.innerHTML='<option value="">সব এলাকা</option>';
   const wards=new Set(), areas=[];
   Object.entries(META.areas).forEach(([code,a])=>{ if(!u||a.union_key===u){ const w=wardNorm(a.ward); if(w)wards.add(w); areas.push([code,a]); } });
-  [...wards].sort((a,b)=>a-b).forEach(w=>{ const o=document.createElement('option'); o.value=w; o.textContent='ওয়ার্ড '+bnNum(w); wardSel.appendChild(o); });
-  areas.sort((a,b)=>a[0].localeCompare(b[0])).forEach(([code,a])=>{ const o=document.createElement('option'); o.value=code; o.textContent=a.name; areaSel.appendChild(o); });
+  [...wards].sort((a,b)=>a-b).forEach(w=>{ const o=document.createElement('option'); o.value=w; o.textContent='🔢 ওয়ার্ড '+bnNum(w); wardSel.appendChild(o); });
+  areas.sort((a,b)=>a[0].localeCompare(b[0])).forEach(([code,a])=>{ const o=document.createElement('option'); o.value=code; o.textContent='📌 '+a.name; areaSel.appendChild(o); });
 }
 buildUnionOptions();
 refreshWardArea();
@@ -891,7 +891,7 @@ const datasetStep=document.getElementById('datasetStep');
 function districtNameOf(d){ return d.district || d.bn; }
 function refreshDivisions(){
   divisionSel.innerHTML='<option value="">বিভাগ নির্বাচন করুন</option>';
-  DIVISIONS.forEach(div=>{ const o=document.createElement('option'); o.value=div; o.textContent=div+' বিভাগ'; divisionSel.appendChild(o); });
+  DIVISIONS.forEach(div=>{ const o=document.createElement('option'); o.value=div; o.textContent='🌍 '+div+' বিভাগ'; divisionSel.appendChild(o); });
 }
 function refreshDistricts(){
   districtSel.innerHTML='<option value="">জেলা নির্বাচন করুন</option>';
@@ -901,7 +901,7 @@ function refreshDistricts(){
   DISTRICTS.filter(d=>!curDivision || d.division===curDivision).forEach(d=>{
     const dn=districtNameOf(d); if(!names.includes(dn)) names.push(dn);
   });
-  names.forEach(n=>{ const o=document.createElement('option'); o.value=n; o.textContent=n; districtSel.appendChild(o); });
+  names.forEach(n=>{ const o=document.createElement('option'); o.value=n; o.textContent='🏛️ '+n; districtSel.appendChild(o); });
 }
 function refreshDatasets(slug){
   if(datasetStep) datasetStep.style.display='none';
@@ -982,7 +982,7 @@ async function switchDistrict(slug, save){
         seen.add(key); if(bnKey) seen.add('bn:'+bnKey);
         __upaSlugMap[key]={slug:sd.slug, upaEn:u.en};
         const o=document.createElement('option'); o.value=key;
-        o.textContent = u.bn;
+        o.textContent = '🏞️ '+u.bn;
         upaSel.appendChild(o); totalUpa++;
       });
     });
@@ -1024,7 +1024,7 @@ async function selectDistrictName(dn, save){
       seen.add(key); if(bnKey) seen.add('bn:'+bnKey);
       __upaSlugMap[key]={slug:d.slug, upaEn:u.en};
       const o=document.createElement('option'); o.value=key;
-      o.textContent = u.bn;
+      o.textContent = '🏞️ '+u.bn;
       o.dataset.slug=d.slug; o.dataset.upa=u.en; o.dataset.bn=u.bn;
       upaSel.appendChild(o); totalUpa++;
     });
@@ -1690,6 +1690,46 @@ function slipRec(btn){ const gi=Number(btn.dataset.i); const rec=recAt(gi); if(!
 #famPop .pc-more{margin:2px 0 4px}#famPop .pc-more summary{padding:3px 8px;font-size:10px}
 #famPop .pc-btns{gap:3px!important}
 #famPop .pc-btns .pb{font-size:8.5px!important;padding:3px 2px!important;border-radius:7px}
+/* ===== v9: premium theme ===== */
+:root{--p-em:#047857;--p-em2:#0d9488;--p-gold:#d4a62a;--p-ink:#0b1f17;--p-line:#e3ece6}
+body{background:radial-gradient(1200px 500px at 0% -10%,#dff3e9 0,transparent 55%),radial-gradient(900px 420px at 100% 0%,#e7eefc 0,transparent 50%),#f4f7f2!important;color:var(--p-ink)}
+header{background:radial-gradient(600px 200px at 85% 0%,rgba(212,166,42,.22),transparent 60%),linear-gradient(135deg,#052e26 0%,#065f46 55%,#0d9488 100%)!important;border-radius:0 0 30px 30px!important;box-shadow:0 12px 34px rgba(5,46,38,.28)!important;padding-bottom:52px!important}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,transparent,var(--p-gold),transparent);opacity:.85}
+header h1 em{color:#ffd76a!important}
+.hbrand{background:rgba(255,255,255,.14)!important;border-color:rgba(255,215,106,.45)!important;backdrop-filter:blur(8px)}
+.stats span{background:rgba(255,255,255,.10)!important;border-color:rgba(255,255,255,.22)!important;backdrop-filter:blur(8px)}
+.search-card.sp{background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(255,255,255,.9))!important;backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.7)!important;border-radius:24px!important;box-shadow:0 20px 50px rgba(5,70,54,.16),0 2px 8px rgba(5,70,54,.06)!important}
+.sp::before{height:4px!important;background:linear-gradient(90deg,var(--p-gold),var(--p-em2),var(--p-em))!important}
+.sp-head h2{background:linear-gradient(90deg,#065f46,#0d9488 60%,#b45309)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.step{border:1px solid var(--p-line)!important;border-radius:16px!important;box-shadow:0 4px 14px rgba(4,120,87,.06)!important;background:#fff}
+.step-h{letter-spacing:.2px;text-shadow:0 1px 2px rgba(0,0,0,.18)}
+.step.s1 .step-h{background:linear-gradient(90deg,#064e3b,#047857)!important}
+.step.s2 .step-h{background:linear-gradient(90deg,#0d9488,#14b8a6)!important}
+.step.s3 .step-h{background:linear-gradient(90deg,#b45309,#d4a62a)!important}
+.step.s4 .step-h{background:linear-gradient(90deg,#6d28d9,#a855f7)!important}
+.step select{color:var(--p-ink)!important;font-weight:600!important}
+.inw input{border:2px solid #e2ece6!important;background:#fbfdfb!important}
+.inw input:focus{border-color:var(--p-em2)!important;box-shadow:0 0 0 4px rgba(13,148,136,.15)!important;background:#fff!important}
+.fl{color:var(--p-ink)!important}
+.more-toggle{border:2px dashed #b9d8cb!important;background:#f0f8f4!important;color:#065f46!important}
+.sp .actions .btn.search{background:linear-gradient(135deg,#059669,#0d9488)!important;box-shadow:0 6px 0 #065f46,0 12px 22px rgba(5,150,105,.35)!important}
+.sp .actions .btn.clear{background:#f6faf8!important;border-color:#dbe8e2!important}
+#status:not(:empty){background:linear-gradient(90deg,#e9f7f0,#f0faf6)!important;border:1px solid #cfe9dd!important;color:#065f46!important}
+#results .pc{border:1px solid #e8f0ec!important;border-radius:16px!important;box-shadow:0 6px 18px rgba(4,90,64,.08)!important;background:linear-gradient(180deg,#fff,#fcfdfc)!important;animation:pcIn .25s ease both}
+#results .pc::before{width:4px!important;background:linear-gradient(180deg,var(--p-gold),var(--p-em2))!important;border-radius:4px}
+.pc-ribbon{background:linear-gradient(135deg,#b45309,#d4a62a)!important}
+.pc-id{background:#effaf4!important;border-color:#cdeee0!important;color:#047857!important}
+.pt{border-radius:10px!important}
+.pb{border-radius:999px!important;font-weight:700!important}
+.pager button{border-color:#dbe8e2!important;color:#065f46!important}
+.pager button:hover:not(:disabled){background:#eff8f3!important}
+.loginCard{border-radius:20px!important;border:1px solid #e8f0ec;box-shadow:0 24px 60px rgba(0,0,0,.3)!important}
+.pkg{border-color:#bfe3d2!important;border-radius:12px!important;background:#fbfefc}
+.pkg.sel{background:#e7f8ef!important;box-shadow:0 0 0 2px #059669 inset!important}
+.em{font-size:1.12em;line-height:1}
+@keyframes pcIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#results .pc{animation:none}}
+
 </style>
 <button id="vsMenuBtn" type="button" aria-label="মেনু" aria-haspopup="true" aria-expanded="false"><span></span><span></span><span></span></button>
 <div id="vsMenu" role="menu" aria-hidden="true">
