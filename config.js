@@ -1,5 +1,5 @@
 /* Cloudflare Worker-এর ঠিকানা বসান (শেষে / দেবেন না) */
-window.VS_API = "https://voter-search-api.jsfahad700.workers.dev";
+window.VS_API = "https://voter-search-api.dark96.workers.dev";
 
 /* বিকাশ / নগদে টাকা পাঠানোর নম্বর — শুধু পেমেন্ট কার্ডে দেখাবে */
 window.VS_PAY_NO = "+8801873511967";
