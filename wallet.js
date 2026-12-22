@@ -175,19 +175,30 @@
 
   /* ---------- মেনু ও শিট ---------- */
   var btn = $('vsMenuBtn'), menu = $('vsMenu'), sheet = $('vsSheet');
-  function menuOpen(o) { menu.classList.toggle('on', o); btn.classList.toggle('on', o); btn.setAttribute('aria-expanded', o); menu.setAttribute('aria-hidden', !o); if (o) { refreshBal(); sync(); } }
+  function menuOpen(o) { menu.classList.toggle('on', o); btn.classList.toggle('on', o); btn.setAttribute('aria-expanded', o); menu.setAttribute('aria-hidden', !o); if (o) { refreshBal(); sync(); } later(); }
   btn.addEventListener('click', function (e) { e.stopPropagation(); menuOpen(!menu.classList.contains('on')); });
   document.addEventListener('click', function (e) { if (!menu.contains(e.target) && e.target !== btn) menuOpen(false); });
-  function closeSheet() { sheet.classList.remove('on'); redraw = null; }
+  var hs = false; // ফোনের Back বাটনে মেনু/পেজ বন্ধ হওয়ার জন্য
+  function syncHist() {
+    var any = menu.classList.contains('on') || sheet.classList.contains('on');
+    if (any && !hs) { try { history.pushState({ vsx: 1 }, ''); hs = true; } catch (e) {} }
+    else if (!any && hs) { hs = false; try { history.back(); } catch (e) {} }
+  }
+  function later() { Promise.resolve().then(syncHist); }
+  window.addEventListener('popstate', function () { if (hs) { hs = false; menu.classList.remove('on'); btn.classList.remove('on'); sheet.classList.remove('on'); redraw = null; } });
+  function closeSheet() { sheet.classList.remove('on'); redraw = null; later(); }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { menuOpen(false); closeSheet(); } });
   function openSheet(view) {
     var b = $('vssBody'); b.innerHTML = ''; redraw = null;
     if (view === 'pay' || view === 'wallet') viewWallet(b); else if (view === 'admin') viewAdmin(b); else if (view === 'history') viewHistory(b); else viewHelp(b);
     sheet.setAttribute('data-v', (view === 'pay' || view === 'wallet') ? 'wallet' : (view === 'admin' || view === 'history') ? view : 'help');
     var bx = sheet.querySelector('.vss-box'); bx.style.animation = 'none'; void bx.offsetWidth; bx.style.animation = '';
-    sheet.classList.add('on'); sync();
+    var ft = document.createElement('button'); ft.type = 'button'; ft.className = 'vss-foot'; ft.textContent = '✕ বন্ধ করুন'; ft.onclick = closeSheet; b.appendChild(ft);
+    sheet.classList.add('on'); sync(); later();
   }
   $('vssX').addEventListener('click', closeSheet);
+  $('vssBack').addEventListener('click', function (e) { e.stopPropagation(); closeSheet(); menuOpen(true); });
+  $('vsmClose').addEventListener('click', function (e) { e.stopPropagation(); menuOpen(false); });
   sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(); });
 
   function copy(text, okMsg) {
