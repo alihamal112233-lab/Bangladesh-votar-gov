@@ -841,10 +841,17 @@ async function familyRec(btn){ const rec=recAt(btn.dataset.i); if(!rec) return; 
     const younger=m=>{ const y=Number(m.r[9])||0; return !(my&&y)||y>=my+12; };    // সন্তান কমপক্ষে ১২ বছরের ছোট
     const uniq=l=>{ const s=new Set(); return l.filter(m=>{ const k=String(m.r[4]); if(s.has(k)||k===String(r[4])) return false; s.add(k); return true; }); };
     const out=[];
-    uniq(pf.filter(m=>famNorm(m.r[3])===fa&&m.r[1]==='Male'&&older(m))).sort((x,y)=>near(x,rec)-near(y,rec)).slice(0,3).forEach(m=>out.push({m,rel:'father'}));
-    uniq(pm.filter(m=>famNorm(m.r[3])===mo&&m.r[1]==='Female'&&older(m))).sort((x,y)=>near(x,rec)-near(y,rec)).slice(0,3).forEach(m=>out.push({m,rel:'mother'}));
+    const myArea=r[0], gap=m=>{ const y=Number(m.r[9])||0; return (my&&y)?my-y:28; };         // বয়সের ব্যবধান (বছর)
+    const rank=(m,ref)=>{ const w=wardOf(m); const t=(m.r[0]===myArea||(ref&&m.r[0]===ref.r[0]))?0:(w&&mine&&w===mine)?1:2; return t*100+Math.abs(gap(m)-28); }; // একই এলাকা > একই ওয়ার্ড > বাকি; বয়স ~২৮ বছরের ব্যবধান আগে
+    const plausible=m=>{ const g=gap(m); return g>=15&&g<=60; };
+    const best=l=>l.slice().sort((x,y)=>x._k-y._k)[0];
+    let fatherRec=null;
+    { const c=uniq(pf.filter(m=>famNorm(m.r[3])===fa&&m.r[1]==='Male'&&older(m)&&plausible(m))).map(m=>Object.assign(m,{_k:rank(m,null)})); if(c.length){ fatherRec=best(c); out.push({m:fatherRec,rel:'father'}); } }
+    { const c=uniq(pm.filter(m=>famNorm(m.r[3])===mo&&m.r[1]==='Female'&&older(m)&&plausible(m))).map(m=>Object.assign(m,{_k:rank(m,fatherRec)})); if(c.length) out.push({m:best(c),rel:'mother'}); }
     uniq(sb.filter(m=>famNorm(m.r[5])===fa&&famNorm(m.r[6])===mo&&!same(m)&&(!mine||!wardOf(m)||wardOf(m)===mine))).sort((x,y)=>(Number(x.r[9])||9999)-(Number(y.r[9])||9999)).forEach(m=>out.push({m,rel:'sib'}));
-    uniq(kd.filter(m=>(male?famNorm(m.r[5])===nm:female?famNorm(m.r[6])===nm:(famNorm(m.r[5])===nm||famNorm(m.r[6])===nm))&&younger(m))).sort((x,y)=>(near(x,rec)-near(y,rec))||((Number(x.r[9])||9999)-(Number(y.r[9])||9999))).forEach(m=>out.push({m,rel:'kid'}));
+    let kids=uniq(kd.filter(m=>(male?famNorm(m.r[5])===nm:female?famNorm(m.r[6])===nm:(famNorm(m.r[5])===nm||famNorm(m.r[6])===nm))&&younger(m)));
+    const nearKids=kids.filter(m=>m.r[0]===myArea||(wardOf(m)&&mine&&wardOf(m)===mine)); if(nearKids.length) kids=nearKids; // কাছের এলাকার সন্তান থাকলে শুধু তারাই
+    kids.sort((x,y)=>(near(x,rec)-near(y,rec))||((Number(x.r[9])||9999)-(Number(y.r[9])||9999))).forEach(m=>out.push({m,rel:'kid'}));
     body.innerHTML='';
     if(!out.length){ body.appendChild(famLine('fp-msg','এই ব্যক্তির পরিবারের (পিতা-মাতা, ভাই-বোন, সন্তান) কোনো সদস্য পাওয়া যায়নি।')); return; }
     const list=out.map(o=>Object.assign({},o.m,{rel:o.rel,u:o.m.a?o.m.a.union_key:'',m:{father:100,mother:100},fq:2,partial:false}));
@@ -1793,6 +1800,31 @@ header h1 em{color:#ffd76a!important}
 #vsMenu .vsm-adm{color:#fff!important;border:0!important;background:linear-gradient(180deg,#34d399,#059669)!important;box-shadow:0 4px 0 #046c4e,inset 0 1px 0 rgba(255,255,255,.45)!important}
 #vsMenu .vsm-adm i{background:rgba(255,255,255,.25)!important;color:#fff}#vsMenu .vsm-adm small{color:rgba(255,255,255,.92)!important}#vsMenu .vsm-adm::after{color:#fff!important}
 .vss-box{max-width:440px}
+/* v12: মেনু আরও বড় ও ফাঁকা, কম 3D; পেজ মেনুর সাথে মিলিয়ে খোলে */
+#vsMenu{width:min(360px,calc(100% - 24px))!important;padding:16px!important;gap:14px!important;border-radius:26px!important}
+#vsMenu .vsm-it{padding:14px 15px!important;gap:13px!important;border-radius:18px!important;font-size:13.5px!important}
+#vsMenu .vsm-it small{font-size:11px!important;margin-top:2px}
+#vsMenu .vsm-it i{width:40px!important;height:40px!important;font-size:18px!important;border-radius:13px!important}
+#vsMenu .vsm-bal{padding:11px 14px!important;border-radius:16px!important}
+#vsMenu .vsm-bal b{font-size:17px!important}
+#vsMenu .vsm-bal{background:linear-gradient(180deg,#38bdf8,#0284c7)!important;box-shadow:0 2px 0 #0369a1,0 6px 12px rgba(2,132,199,.22)!important}
+#vsMenu .vsm-it[data-act=wallet]{background:linear-gradient(180deg,#7c83f5,#5b5bd6)!important;box-shadow:0 2px 0 #4338ca,0 6px 12px rgba(91,91,214,.22)!important}
+#vsMenu .vsm-adm{background:linear-gradient(180deg,#2fc58b,#12a06b)!important;box-shadow:0 2px 0 #0b7a50,0 6px 12px rgba(18,160,107,.22)!important}
+#vsMenu .vsm-it[data-act=history]{background:linear-gradient(180deg,#fb9a4d,#f07018)!important;box-shadow:0 2px 0 #c2540b,0 6px 12px rgba(240,112,24,.22)!important}
+#vsMenu .vsm-it[data-act=help]{background:linear-gradient(180deg,#b57af0,#8f43d6)!important;box-shadow:0 2px 0 #6d28a8,0 6px 12px rgba(143,67,214,.22)!important}
+#vsMenu .vsm-it:active,#vsMenu .vsm-bal:active{transform:translateY(2px);box-shadow:0 0 0 transparent!important}
+/* পেজ (Upgrade/Admin/History/Help): মেনুর একই জায়গা, একই চওড়া, একই কোণ, একই রঙের হেডার */
+#vsSheet{align-items:flex-start!important;justify-content:flex-start!important;padding:calc(max(12px,env(safe-area-inset-top)) + 56px) 12px 12px max(12px,env(safe-area-inset-left))!important;background:rgba(15,23,42,.35)!important}
+#vsSheet .vss-box{width:min(380px,100%)!important;max-width:380px!important;max-height:calc(100vh - 84px)!important;border-radius:26px!important;transform-origin:top left;animation:vssOpen .2s ease both!important;box-shadow:0 18px 44px rgba(15,23,42,.28)!important;border:1px solid #e2e8f0;padding:0}
+@keyframes vssOpen{from{opacity:0;transform:scale(.94) translateY(-6px)}to{opacity:1;transform:none}}
+#vsSheet .vss-head{padding:13px 16px!important;color:#fff!important;border-bottom:0!important;border-radius:26px 26px 0 0}
+#vsSheet .vss-head b{font-size:15px!important;color:#fff!important}
+#vsSheet .vss-head button{background:rgba(255,255,255,.25)!important;color:#fff!important;border:0!important;box-shadow:none!important;height:32px!important;width:32px!important;padding:0!important;border-radius:11px!important}
+#vsSheet[data-v=wallet] .vss-head{background:linear-gradient(180deg,#7c83f5,#5b5bd6)!important}
+#vsSheet[data-v=admin] .vss-head{background:linear-gradient(180deg,#2fc58b,#12a06b)!important}
+#vsSheet[data-v=history] .vss-head{background:linear-gradient(180deg,#fb9a4d,#f07018)!important}
+#vsSheet[data-v=help] .vss-head{background:linear-gradient(180deg,#b57af0,#8f43d6)!important}
+
 /* v11: মেনুর ফাঁকা জায়গা বাদ + রঙিন বাটন */
 #vsMenu{min-height:0!important;height:auto!important}
 #vsMenu .vsm-bal{background:linear-gradient(180deg,#38bdf8,#0369a1)!important;border:0!important;box-shadow:0 4px 0 #0c4a6e,inset 0 1px 0 rgba(255,255,255,.45)!important}
