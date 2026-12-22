@@ -1800,6 +1800,7 @@ header h1 em{color:#ffd76a!important}
 #vsMenu .vsm-adm{color:#fff!important;border:0!important;background:linear-gradient(180deg,#34d399,#059669)!important;box-shadow:0 4px 0 #046c4e,inset 0 1px 0 rgba(255,255,255,.45)!important}
 #vsMenu .vsm-adm i{background:rgba(255,255,255,.25)!important;color:#fff}#vsMenu .vsm-adm small{color:rgba(255,255,255,.92)!important}#vsMenu .vsm-adm::after{color:#fff!important}
 .vss-box{max-width:440px}
+
 /* v12: মেনু আরও বড় ও ফাঁকা, কম 3D; পেজ মেনুর সাথে মিলিয়ে খোলে */
 #vsMenu{width:min(360px,calc(100% - 24px))!important;padding:16px!important;gap:14px!important;border-radius:26px!important}
 #vsMenu .vsm-it{padding:14px 15px!important;gap:13px!important;border-radius:18px!important;font-size:13.5px!important}
@@ -1849,19 +1850,36 @@ header h1 em{color:#ffd76a!important}
 #vsMenu .vsm-bal{display:flex!important;align-items:center;gap:10px;padding:6px 12px!important;border-radius:12px!important;margin-bottom:0!important;box-shadow:0 3px 0 #0b5563!important}
 #vsMenu .vsm-bal small{font-size:11px!important;opacity:.9}#vsMenu .vsm-bal b{font-size:16px!important;line-height:1.2}
 #vsMenu .vsm-bal::after{padding:4px 9px!important;font-size:11px!important}
+/* v13: ছোট করা মেনু + বের হওয়ার ব্যবস্থা */
+#vsMenu{width:min(300px,calc(100% - 56px))!important;padding:12px!important;gap:11px!important;border-radius:22px!important}
+#vsMenu .vsm-it{padding:10px 12px!important;gap:11px!important;border-radius:16px!important;font-size:13px!important}
+#vsMenu .vsm-it i{width:36px!important;height:36px!important;font-size:17px!important;border-radius:12px!important}
+#vsMenu .vsm-bal{padding:9px 12px!important;border-radius:14px!important}
+#vsMenu .vsm-top{display:flex;align-items:center;justify-content:space-between;padding:0 2px 2px;color:#334155}
+#vsMenu .vsm-top b{font-size:13px;font-weight:800;letter-spacing:.3px}
+#vsMenu .vsm-top button{width:32px!important;height:32px;border-radius:11px;background:#fee2e2;color:#b91c1c;font-size:15px;font-weight:800;box-shadow:0 2px 0 #fca5a5;display:grid;place-items:center;padding:0}
+#vsMenu .vsm-top button:active{transform:translateY(2px);box-shadow:none}
+#vsSheet .vss-box{width:min(340px,calc(100% - 4px))!important;max-width:340px!important}
+#vsSheet .vss-head{display:flex!important;align-items:center;gap:8px;padding:10px 12px!important}
+#vsSheet .vss-head b{flex:1;text-align:center;font-size:14.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vsSheet .vss-head #vssBack{width:auto!important;padding:0 11px!important;font-size:12.5px;font-weight:700;font-family:inherit;white-space:nowrap}
+#vsSheet .vss-head #vssX{background:#fff!important;color:#dc2626!important;font-weight:800;box-shadow:0 2px 0 rgba(0,0,0,.2)!important}
+.vss-foot{display:block;width:100%;margin-top:18px;padding:12px;border:0;border-radius:14px;background:#f1f5f9;color:#475569;font:700 13.5px inherit;font-family:inherit;box-shadow:0 2px 0 #cbd5e1;cursor:pointer}
+.vss-foot:active{transform:translateY(2px);box-shadow:none}
 </style>
 <button id="vsMenuBtn" type="button" aria-label="মেনু" aria-haspopup="true" aria-expanded="false"><span></span><span></span><span></span></button>
 <div id="vsMenu" role="menu" aria-hidden="true">
+  <div class="vsm-top"><b>মেনু</b><button type="button" id="vsmClose" aria-label="মেনু বন্ধ করুন">✕</button></div>
   <button class="vsm-bal" type="button" data-act="wallet"><small>My Balance</small><b id="vsmBal">৳ ০</b></button>
   <button class="vsm-it vsm-pay" type="button" role="menuitem" data-act="wallet"><i>💳</i><span>⭐ Upgrade<small>ব্যালেন্স ও রিচার্জ</small></span></button>
   <button class="vsm-it vsm-adm" type="button" role="menuitem" data-act="admin"><i>💬</i><span>Admin<small>WhatsApp • কল</small></span></button>
   <button class="vsm-it" type="button" role="menuitem" data-act="history"><i>🧾</i><span>History<small>লেনদেনের হিসাব</small></span></button>
   <button class="vsm-it" type="button" role="menuitem" data-act="help"><i>❓</i><span>Help<small>ব্যবহার করার নিয়ম</small></span></button>
 </div>
-<div id="vsSheet" role="dialog" aria-modal="true" aria-labelledby="vssTitle"><div class="vss-box"><div class="vss-head"><b id="vssTitle"></b><button id="vssX" type="button" aria-label="বন্ধ করুন">✕</button></div><div class="vss-body" id="vssBody"></div></div></div>
+<div id="vsSheet" role="dialog" aria-modal="true" aria-labelledby="vssTitle"><div class="vss-box"><div class="vss-head"><button id="vssBack" type="button" aria-label="মেনুতে ফিরুন">← মেনু</button><b id="vssTitle"></b><button id="vssX" type="button" aria-label="বন্ধ করুন">✕</button></div><div class="vss-body" id="vssBody"></div></div></div>
 
 <script src="config.js"></script>
-<script src="wallet.js?v=20261224"></script>
+<script src="wallet.js?v=20261225"></script>
 <!-- ===== /VS মেনু ===== -->
 
 </body>
