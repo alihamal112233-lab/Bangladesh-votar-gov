@@ -183,6 +183,8 @@
   function openSheet(view) {
     var b = $('vssBody'); b.innerHTML = ''; redraw = null;
     if (view === 'pay' || view === 'wallet') viewWallet(b); else if (view === 'admin') viewAdmin(b); else if (view === 'history') viewHistory(b); else viewHelp(b);
+    sheet.setAttribute('data-v', (view === 'pay' || view === 'wallet') ? 'wallet' : (view === 'admin' || view === 'history') ? view : 'help');
+    var bx = sheet.querySelector('.vss-box'); bx.style.animation = 'none'; void bx.offsetWidth; bx.style.animation = '';
     sheet.classList.add('on'); sync();
   }
   $('vssX').addEventListener('click', closeSheet);
