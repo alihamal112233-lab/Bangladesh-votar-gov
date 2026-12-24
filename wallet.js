@@ -32,23 +32,6 @@
   function newIdentity() { lsSet(DK, ''); lsSet(SK, ''); lsSet(RK, ''); lsSet(CK, ''); try { localStorage.removeItem(DK); localStorage.removeItem(SK); } catch (e) {} location.reload(); }
 
   /* ---------- সার্ভার ---------- */
-  function linkCode(code) { // অন্য ফোনের Coupon Code বসিয়ে একই ব্যালেন্স পাওয়া
-    if (!API) return Promise.reject(new Error('সার্ভার সেট করা হয়নি'));
-    var a = new Uint8Array(32); crypto.getRandomValues(a); var ns = b64u(a);
-    return fetch(API + '/api/link', { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: code, secret: ns }) })
-      .then(function (r) { return r.json().catch(function () { return {}; }); })
-      .catch(function () { throw new Error('ইন্টারনেট/সার্ভারে সংযোগ হচ্ছে না'); })
-      .then(function (j) {
-        if (!(j && j.ok)) throw new Error((j && j.error) || 'কোডটি পাওয়া যায়নি');
-        lsSet(DK, code); lsSet(SK, ns); lsSet(RK, '1'); lsSet(CK, ''); location.reload();
-      });
-  }
-  function askLink() {
-    var v = (prompt('Coupon Code লিখুন (VS-XXXX-XXXX-XXXX)') || '').trim().toUpperCase();
-    if (!v) return;
-    if (!/^VS-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}$/.test(v)) { alert('Coupon Code সঠিক নয়'); return; }
-    linkCode(v).catch(function (e) { alert(e.message); });
-  }
   function raw(method, path, body) {
     if (!API) return Promise.reject(Object.assign(new Error('সার্ভার সেট করা হয়নি (config.js এ VS_API দিন)'), { code: 'NOAPI' }));
     var ctl = window.AbortController ? new AbortController() : null, tm = ctl && setTimeout(function () { ctl.abort(); }, 15000);
@@ -78,14 +61,15 @@
   }
 
   /* ---------- অবস্থা ---------- */
-  var S = { balance: 0, planUntil: 0, banned: false, payments: [], ledger: [], skew: 0, loaded: false, err: '' };
-  try { var c = JSON.parse(lsGet(CK) || 'null'); if (c && c.id === devId()) { S.balance = Number(c.balance) || 0; S.planUntil = Number(c.planUntil) || 0; S.skew = Number(c.skew) || 0; } } catch (e) {}
+  var S = { balance: 0, planUntil: 0, banned: false, payments: [], ledger: [], skew: 0, loaded: false, err: '', user: null };
+  try { var c = JSON.parse(lsGet(CK) || 'null'); if (c && c.id === devId()) { S.balance = Number(c.balance) || 0; S.planUntil = Number(c.planUntil) || 0; S.skew = Number(c.skew) || 0; S.user = c.user || null; } } catch (e) {}
   function active() { return S.planUntil > Date.now() + S.skew; }
-  function persist() { lsSet(CK, JSON.stringify({ id: devId(), balance: S.balance, planUntil: S.planUntil, skew: S.skew })); }
+  function persist() { lsSet(CK, JSON.stringify({ id: devId(), balance: S.balance, planUntil: S.planUntil, skew: S.skew, user: S.user })); }
   function apply(j) {
     S.balance = Number(j.balance) || 0; S.planUntil = Number(j.planUntil) || 0; S.banned = !!j.banned; S.skew = (j.now || Date.now()) - Date.now(); S.loaded = true; S.err = '';
     if (j.payments) S.payments = j.payments; if (j.ledger) S.ledger = j.ledger;
-    persist(); refreshBal();
+    if ('user' in j) S.user = j.user || null;
+    persist(); refreshBal(); updUser();
   }
   function seenSet() { try { return JSON.parse(lsGet(SEEN) || '[]'); } catch (e) { return []; } }
   var redraw = null, busy = false;
@@ -100,6 +84,7 @@
       apply(j);
       fresh.forEach(function (p) { say('✅ ' + money(p.amount) + ' যোগ হয়েছে — Upgrade সম্পন্ন!'); });
       if (redraw) redraw();
+      pullUnlocks(false);
     }).catch(function (e) { S.err = e.message; S.authDead = e.code === 'AUTH'; if (redraw) redraw(); })
       .then(function () { busy = false; });
   }
@@ -173,9 +158,166 @@
   css2 += '.up-m{display:flex!important;flex-direction:column;gap:10px!important;padding:2px 2px 6px!important}.up-mc{display:flex!important;align-items:center;gap:10px;text-align:left!important;padding:7px 10px!important;min-height:0;overflow:visible!important}.up-mc .ic{margin:0!important;flex:none}.up-mc .tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}.up-mc .tx b{font-size:13px!important}.up-mc .tx span{font-size:12.5px!important;letter-spacing:.3px}.up-mc .up-cp{margin:0!important;width:auto!important;flex:none;padding:6px 12px!important;font-size:11px!important}.up-mc.on:after{top:-7px!important;right:auto!important;left:-6px!important}';
   var st2 = document.createElement('style'); st2.textContent = css2; document.head.appendChild(st2);
 
+  var css3 = '.au{margin-top:6px}.au-tabs{display:flex;gap:6px;background:#eef2f7;border-radius:13px;padding:4px;margin-bottom:10px}.au-tabs button{flex:1;border:0;background:transparent;border-radius:10px;padding:8px 4px;font:700 12.5px inherit;font-family:inherit;color:#64748b;cursor:pointer}.au-tabs button.on{background:#fff;color:#4338ca;box-shadow:0 2px 6px rgba(15,23,42,.12)}' +
+    '.au-in{width:100%;box-sizing:border-box;border:1.5px solid #dbe3ee;border-radius:12px;padding:11px 12px;font:600 14px inherit;font-family:inherit;margin-bottom:8px;background:#fff;color:#0f172a;outline:0}.au-in:focus{border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.15)}' +
+    '.au-pw{position:relative}.au-pw .au-in{padding-right:44px}.au-pw button{position:absolute;right:6px;top:4px;border:0;background:transparent;font-size:17px;padding:6px 8px;cursor:pointer}' +
+    '.au-msg{min-height:0;font-size:12px;font-weight:600;color:#475569;margin:0 2px 6px}.au-msg:empty{display:none}.au-msg.err{color:#b91c1c}' +
+    '.au-go{display:block;width:100%;border:0;border-radius:13px;padding:12px;font:800 14px inherit;font-family:inherit;color:#fff;cursor:pointer;background:linear-gradient(180deg,#7c83f5,#5b5bd6);box-shadow:0 3px 0 #4338ca,0 8px 14px rgba(91,91,214,.22)}.au-go:active{transform:translateY(2px);box-shadow:0 1px 0 #4338ca}.au-go:disabled{opacity:.6}' +
+    '.au-tip{font-size:11.2px;color:#64748b;line-height:1.55;margin:9px 2px 0}' +
+    '.up-lock{margin:12px 0 4px;padding:11px 12px;border-radius:14px;background:linear-gradient(135deg,#eef2ff,#fdf4ff);border:1.5px dashed #a5b4fc}.up-lock b{display:block;font-size:13.5px;color:#312e81}.up-lock small{display:block;font-size:11.5px;color:#475569;line-height:1.55;margin-top:3px}' +
+    '.up-me{display:flex;align-items:center;gap:8px;margin:10px 0 2px;padding:7px 10px;border-radius:12px;background:#f1f5f9}.up-me span{font-size:16px}.up-me b{flex:1;min-width:0;font-size:12.5px;color:#334155;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.up-me button{border:0;background:#fff;border-radius:9px;padding:5px 10px;font:700 11.5px inherit;font-family:inherit;color:#4338ca;box-shadow:0 1px 0 #cbd5e1;cursor:pointer}' +
+    '.up-wab{margin:10px 0 4px;padding:11px 12px;border-radius:14px;background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border:1.5px solid #86efac}.up-wab b{display:block;font-size:13.5px;color:#065f46}.up-wab small{display:block;font-size:11.5px;color:#166534;line-height:1.55;margin:3px 0 9px}' +
+    '.up-wa{display:block;text-align:center;text-decoration:none;color:#fff;font:800 13.5px inherit;font-family:inherit;padding:11px;border-radius:12px;background:linear-gradient(180deg,#34d399,#059669);box-shadow:0 3px 0 #046c4e}.up-wa:active{transform:translateY(2px);box-shadow:0 1px 0 #046c4e}' +
+    '.ac-hero{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:linear-gradient(135deg,#14b8a6,#0e7490);color:#fff;margin-bottom:10px}.ac-av{width:46px;height:46px;border-radius:15px;background:rgba(255,255,255,.25);display:grid;place-items:center;font:800 20px inherit;font-family:inherit;flex:none}.ac-hero b{display:block;font-size:14.5px;word-break:break-all}.ac-hero small{opacity:.92;font-size:11.5px}' +
+    '.ac-row{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:13px;background:#f8fafc;border:1px solid #e8eef6;margin-bottom:8px}.ac-ic{font-size:18px}.ac-m{flex:1;min-width:0}.ac-m small{display:block;font-size:10.5px;color:#64748b;font-weight:700}.ac-m b{display:block;font-size:13px;color:#0f172a;word-break:break-all}.ac-row button{border:0;border-radius:9px;background:#e0e7ff;color:#3730a3;font:700 11.5px inherit;font-family:inherit;padding:6px 11px;cursor:pointer}' +
+    '.ac-btn{display:block;width:100%;border:0;border-radius:13px;padding:11px;margin-top:8px;font:800 13.5px inherit;font-family:inherit;cursor:pointer}.ac-up{color:#fff;background:linear-gradient(180deg,#7c83f5,#5b5bd6);box-shadow:0 3px 0 #4338ca}.ac-out{color:#b91c1c;background:#fee2e2;box-shadow:0 2px 0 #fca5a5}.ac-btn:active{transform:translateY(2px)}' +
+    '.nt-c{border-radius:15px;padding:11px 12px;margin-bottom:10px;border:1.5px solid;background:#fff}.nt-h{display:flex;align-items:center;gap:9px;margin-bottom:6px}.nt-ic{font-size:20px;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none}.nt-tt{flex:1;min-width:0}.nt-tt b{display:block;font-size:13.5px;color:#0f172a}.nt-tt small{font-size:10.5px;color:#64748b}.nt-b{font-size:12.8px;line-height:1.65;color:#334155;white-space:pre-wrap;word-break:break-word}' +
+    '.nt-new{background:#ef4444;color:#fff;font:800 10px inherit;font-family:inherit;padding:2px 7px;border-radius:99px}.nt-pin{font-size:13px}' +
+    '.nt-info{border-color:#bae6fd;background:#f0f9ff}.nt-info .nt-ic{background:#e0f2fe}.nt-offer{border-color:#bbf7d0;background:#f0fdf4}.nt-offer .nt-ic{background:#dcfce7}.nt-warn{border-color:#fed7aa;background:#fff7ed}.nt-warn .nt-ic{background:#ffedd5}.nt-urgent{border-color:#fecaca;background:#fef2f2}.nt-urgent .nt-ic{background:#fee2e2}.nt-empty{text-align:center;color:#64748b;padding:34px 10px;font-weight:600;font-size:13px}' +
+    '.np-o{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.55);display:grid;place-items:center;padding:20px;animation:npf .2s ease both}@keyframes npf{from{opacity:0}to{opacity:1}}' +
+    '.np-c{width:min(340px,100%);border-radius:22px;background:#fff;padding:20px 18px 16px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:npp .25s ease both;border-top:6px solid #0ea5e9}@keyframes npp{from{transform:scale(.92) translateY(10px);opacity:0}to{transform:none;opacity:1}}' +
+    '.np-urgent{border-top-color:#ef4444}.np-offer{border-top-color:#22c55e}.np-warn{border-top-color:#f97316}.np-i{font-size:38px}.np-t{font:800 16px inherit;font-family:inherit;color:#0f172a;margin:6px 0 6px}.np-b{font-size:13px;line-height:1.7;color:#475569;white-space:pre-wrap;word-break:break-word;max-height:46vh;overflow:auto;text-align:left}' +
+    '.np-ok{margin-top:14px;width:100%;border:0;border-radius:13px;padding:12px;font:800 14px inherit;font-family:inherit;color:#fff;cursor:pointer;background:linear-gradient(180deg,#38bdf8,#0284c7);box-shadow:0 3px 0 #0369a1}.np-urgent .np-ok{background:linear-gradient(180deg,#f87171,#dc2626);box-shadow:0 3px 0 #991b1b}.np-ok:active{transform:translateY(2px)}' +
+    '#vsMenuBtn.has-n::after{content:"";position:absolute;top:6px;right:6px;width:12px;height:12px;border-radius:50%;background:#ef4444;border:2px solid #fff;animation:nbp 1.6s infinite}@keyframes nbp{50%{transform:scale(1.25)}}' +
+    '.vsm-badge{background:#fff;color:#be123c;font:800 11px inherit;font-family:inherit;min-width:20px;height:20px;border-radius:99px;display:grid;place-items:center;padding:0 5px;margin-left:auto;margin-right:18px}.vsm-badge[hidden]{display:none}';
+  var st3 = document.createElement('style'); st3.textContent = css3; document.head.appendChild(st3);
+
+  /* ---------- অ্যাকাউন্ট (মোবাইল/ইমেইল + পাসওয়ার্ড) ---------- */
+  function updUser() {
+    var t = $('vsmAccT'), sm = $('vsmAccS'); if (!t) return;
+    if (S.user) { t.textContent = S.user.ident; sm.textContent = 'Coupon Code ও লগআউট'; }
+    else { t.textContent = 'লগইন / রেজিস্ট্রেশন'; sm.textContent = 'আনলক ও রিচার্জের জন্য'; }
+  }
+  function resetState() { S.balance = 0; S.planUntil = 0; S.banned = false; S.payments = []; S.ledger = []; S.user = null; S.loaded = false; S.authDead = false; S.err = ''; persist(); refreshBal(); updUser(); }
+  function loggedIn() { return !!S.user; }
+  function pushUnlocks() {
+    if (!S.user || !window.vsUnlockList) return Promise.resolve();
+    var k = 'vs_unl_pushed_' + devId(); if (lsGet(k)) return Promise.resolve();
+    var list = window.vsUnlockList().slice(-600); lsSet(k, '1');
+    return list.length ? call('POST', '/api/unlocks/sync', { list: list }).catch(function () { lsSet(k, ''); }) : Promise.resolve();
+  }
+  var lastPull = 0;
+  function pullUnlocks(force) {
+    if (!S.user || !window.vsMergeUnlocks || (!force && Date.now() - lastPull < 60000)) return Promise.resolve();
+    lastPull = Date.now();
+    return call('GET', '/api/unlocks').then(function (j) { window.vsMergeUnlocks(j.list || []); }).catch(function () {});
+  }
+  function afterAuth() { return sync().then(pushUnlocks).then(function () { return pullUnlocks(true); }); }
+  function doLogin(ident, pw) {
+    if (!API) return Promise.reject(new Error('সার্ভার সেট করা হয়নি'));
+    var a = new Uint8Array(32); crypto.getRandomValues(a); var ns = b64u(a);
+    var oi = lsGet(DK), os = lsGet(SK), hd = { 'Content-Type': 'application/json' };
+    if (oi && os) { hd['X-Device'] = oi; hd['X-Secret'] = os; }
+    return fetch(API + '/api/auth/login', { method: 'POST', cache: 'no-store', headers: hd, body: JSON.stringify({ ident: ident, password: pw, secret: ns }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .catch(function () { throw new Error('ইন্টারনেট/সার্ভারে সংযোগ হচ্ছে না'); })
+      .then(function (j) {
+        if (!(j && j.ok)) throw new Error((j && j.error) || 'লগইন হয়নি');
+        lsSet(DK, j.coupon); lsSet(SK, ns); lsSet(RK, '1'); lsSet(CK, '');
+        resetState(); S.user = { ident: j.ident, kind: j.kind }; persist(); updUser();
+        if (j.merged > 0) say('✅ এই ডিভাইসের ' + money(j.merged) + ' আপনার অ্যাকাউন্টে যোগ হয়েছে');
+        return afterAuth();
+      });
+  }
+  function doRegister(ident, pw) {
+    return call('POST', '/api/auth/register', { ident: ident, password: pw }).then(function (j) {
+      S.user = { ident: j.ident, kind: j.kind }; persist(); updUser(); return afterAuth();
+    });
+  }
+  function doLogout() {
+    lsSet(DK, ''); lsSet(SK, ''); lsSet(RK, ''); lsSet(CK, '');
+    try { localStorage.removeItem(DK); localStorage.removeItem(SK); } catch (e) {}
+    if (window.vsClearUnlocks) window.vsClearUnlocks();
+    devId(); secret(); resetState(); N.list = []; badgeN(); say('✅ লগআউট হয়েছে'); sync();
+  }
+
+  /* লগইন/রেজিস্ট্রেশন ফর্ম (আনলক পপআপ, Upgrade ও অ্যাকাউন্ট পেজে একই) */
+  function authForm(box, done, startTab) {
+    var tab = startTab === 'reg' ? 'reg' : 'login';
+    box.innerHTML = '';
+    var w = el('div', 'au');
+    var tabs = el('div', 'au-tabs'), tl = el('button', '', '🔐 লগইন'), tr = el('button', '', '✨ রেজিস্ট্রেশন'); tl.type = tr.type = 'button'; tabs.appendChild(tl); tabs.appendChild(tr);
+    var id = el('input', 'au-in'); id.type = 'text'; id.inputMode = 'email'; id.autocomplete = 'username'; id.autocapitalize = 'none'; id.spellcheck = false; id.placeholder = 'মোবাইল নম্বর (01XXXXXXXXX) বা ইমেইল';
+    var pr = el('div', 'au-pw'), pw = el('input', 'au-in'), eye = el('button', '', '👁'); pw.type = 'password'; pw.placeholder = 'পাসওয়ার্ড'; pw.maxLength = 64; eye.type = 'button'; eye.setAttribute('aria-label', 'পাসওয়ার্ড দেখুন'); pr.appendChild(pw); pr.appendChild(eye);
+    var msg = el('div', 'au-msg'), go = el('button', 'au-go', ''); go.type = 'button';
+    var tip = el('div', 'au-tip');
+    w.appendChild(tabs); w.appendChild(id); w.appendChild(pr); w.appendChild(msg); w.appendChild(go); w.appendChild(tip); box.appendChild(w);
+    function draw() {
+      tl.className = tab === 'login' ? 'on' : ''; tr.className = tab === 'reg' ? 'on' : '';
+      go.textContent = tab === 'login' ? '🔓 লগইন করুন' : '✨ অ্যাকাউন্ট খুলুন';
+      pw.autocomplete = tab === 'login' ? 'current-password' : 'new-password'; pw.placeholder = tab === 'login' ? 'পাসওয়ার্ড' : 'নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)';
+      var extra = S.balance > 0 ? (tab === 'login' ? ' এই ডিভাইসের ' + money(S.balance) + ' লগইন করলে আপনার অ্যাকাউন্টে যোগ হয়ে যাবে।' : ' এই ডিভাইসের ' + money(S.balance) + ' নতুন অ্যাকাউন্টেই থেকে যাবে।') : '';
+      tip.textContent = (tab === 'login' ? 'পাসওয়ার্ড ভুলে গেলে এডমিনকে WhatsApp করুন — রিসেট করে দেবে।' : 'অ্যাকাউন্ট খুললেই আপনার Coupon Code পাবেন — ব্যালেন্স, রিচার্জ ও আনলক করা কার্ড সব অ্যাকাউন্টে সুরক্ষিত থাকবে।') + extra;
+      msg.textContent = ''; msg.className = 'au-msg';
+    }
+    tl.onclick = function () { tab = 'login'; draw(); }; tr.onclick = function () { tab = 'reg'; draw(); };
+    eye.onclick = function () { pw.type = pw.type === 'password' ? 'text' : 'password'; eye.textContent = pw.type === 'password' ? '👁' : '🙈'; };
+    function submit() {
+      var i = id.value.trim(), p = pw.value; msg.className = 'au-msg err';
+      if (!i) { msg.textContent = 'মোবাইল নম্বর বা ইমেইল দিন'; id.focus(); return; }
+      if (!p) { msg.textContent = 'পাসওয়ার্ড দিন'; pw.focus(); return; }
+      if (tab === 'reg' && p.length < 6) { msg.textContent = 'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন'; pw.focus(); return; }
+      go.disabled = true; msg.className = 'au-msg'; msg.textContent = tab === 'login' ? 'লগইন হচ্ছে…' : 'অ্যাকাউন্ট খোলা হচ্ছে…';
+      (tab === 'login' ? doLogin(i, p) : doRegister(i, p)).then(function () {
+        say(tab === 'login' ? '✅ লগইন সম্পন্ন' : '🎉 অ্যাকাউন্ট খোলা হয়েছে — আপনার Coupon Code অ্যাকাউন্ট পেজে দেখুন');
+        if (done) done(tab);
+      }).catch(function (e) { msg.className = 'au-msg err'; msg.textContent = e.message; go.disabled = false; });
+    }
+    go.onclick = submit;
+    id.addEventListener('keydown', function (e) { if (e.key === 'Enter') pw.focus(); });
+    pw.addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
+    draw();
+  }
+
+  /* ---------- নোটিশ ---------- */
+  var NSEEN = 'vs_seen_notices', N = { list: [], loaded: false }, redrawN = null;
+  var NK = { info: ['ℹ️', 'তথ্য'], offer: ['🎁', 'অফার'], warn: ['⚠️', 'সতর্কতা'], urgent: ['🚨', 'জরুরি'] };
+  function seenN() { try { return JSON.parse(lsGet(NSEEN) || '[]'); } catch (e) { return []; } }
+  function unreadN() { var sn = seenN(); return N.list.filter(function (n) { return sn.indexOf(n.id) < 0; }); }
+  function markSeen(ids) { var sn = seenN(); ids.forEach(function (i) { if (sn.indexOf(i) < 0) sn.push(i); }); lsSet(NSEEN, JSON.stringify(sn.slice(-150))); badgeN(); }
+  function badgeN() {
+    var u = unreadN().length, b = $('vsmNb');
+    if (b) { b.textContent = u > 9 ? '৯+' : bn(u); b.hidden = !u; }
+    var bt = $('vsMenuBtn'); if (bt) bt.classList.toggle('has-n', u > 0);
+  }
+  function showPop(n) {
+    var o = el('div', 'np-o'), c = el('div', 'np-c np-' + (NK[n.kind] ? n.kind : 'info')), k = NK[n.kind] || NK.info;
+    c.appendChild(el('div', 'np-i', k[0])); c.appendChild(el('div', 'np-t', n.title)); c.appendChild(el('div', 'np-b', n.body));
+    var b = el('button', 'np-ok', 'বুঝেছি ✓'); b.type = 'button';
+    b.onclick = function () { markSeen([n.id]); o.remove(); setTimeout(popUrgent, 350); };
+    c.appendChild(b); o.appendChild(c); document.body.appendChild(o);
+  }
+  function popUrgent() { if (document.querySelector('.np-o')) return; var u = unreadN().filter(function (n) { return n.kind === 'urgent'; })[0]; if (u) showPop(u); }
+  var nBusy = false;
+  function loadNotices() {
+    if (nBusy || !API) return Promise.resolve(); nBusy = true;
+    return raw('GET', '/api/notices').then(function (x) {
+      if (x.j && x.j.ok) { N.list = x.j.list || []; N.loaded = true; badgeN(); popUrgent(); if (redrawN) redrawN(); }
+    }).catch(function () {}).then(function () { nBusy = false; });
+  }
+  function viewNotices(b) {
+    $('vssTitle').textContent = '📢 নোটিশ';
+    var fresh = unreadN().map(function (n) { return n.id; });
+    function paint() {
+      b.innerHTML = '';
+      if (!N.list.length) { b.appendChild(el('div', 'nt-empty', N.loaded ? '🔔 এখন কোনো নোটিশ নেই' : 'লোড হচ্ছে…')); return; }
+      N.list.forEach(function (n) {
+        var k = NK[n.kind] ? n.kind : 'info', c = el('div', 'nt-c nt-' + k), h = el('div', 'nt-h');
+        h.appendChild(el('span', 'nt-ic', NK[k][0]));
+        var tt = el('div', 'nt-tt'); tt.appendChild(el('b', '', n.title));
+        var meta = el('small', '', new Date(n.created_at).toLocaleString('bn-BD', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })); tt.appendChild(meta); h.appendChild(tt);
+        if (fresh.indexOf(n.id) >= 0) h.appendChild(el('span', 'nt-new', 'নতুন'));
+        if (n.pinned) h.appendChild(el('span', 'nt-pin', '📌'));
+        c.appendChild(h); c.appendChild(el('div', 'nt-b', n.body)); b.appendChild(c);
+      });
+    }
+    redrawN = paint; paint(); loadNotices();
+    if (fresh.length) setTimeout(function () { markSeen(fresh); }, 600);
+  }
+
   /* ---------- মেনু ও শিট ---------- */
   var btn = $('vsMenuBtn'), menu = $('vsMenu'), sheet = $('vsSheet');
-  function menuOpen(o) { menu.classList.toggle('on', o); btn.classList.toggle('on', o); btn.setAttribute('aria-expanded', o); menu.setAttribute('aria-hidden', !o); if (o) { refreshBal(); sync(); } later(); }
+  function menuOpen(o) { menu.classList.toggle('on', o); btn.classList.toggle('on', o); btn.setAttribute('aria-expanded', o); menu.setAttribute('aria-hidden', !o); if (o) { refreshBal(); sync(); loadNotices(); } later(); }
   btn.addEventListener('click', function (e) { e.stopPropagation(); menuOpen(!menu.classList.contains('on')); });
   document.addEventListener('click', function (e) { if (!menu.contains(e.target) && e.target !== btn) menuOpen(false); });
   var hs = false; // ফোনের Back বাটনে মেনু/পেজ বন্ধ হওয়ার জন্য
@@ -190,12 +332,13 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { menuOpen(false); closeSheet(); } });
   function openSheet(view) {
     var b = $('vssBody'); b.innerHTML = ''; redraw = null;
-    if (view === 'pay' || view === 'wallet') viewWallet(b); else if (view === 'admin') viewAdmin(b); else if (view === 'history') viewHistory(b); else viewHelp(b);
-    sheet.setAttribute('data-v', (view === 'pay' || view === 'wallet') ? 'wallet' : (view === 'admin' || view === 'history') ? view : 'help');
+    if (view === 'pay' || view === 'wallet') viewWallet(b); else if (view === 'admin') viewAdmin(b); else if (view === 'history') viewHistory(b); else if (view === 'account') viewAccount(b); else if (view === 'notice') viewNotices(b); else viewHelp(b);
+    sheet.setAttribute('data-v', (view === 'pay' || view === 'wallet') ? 'wallet' : (view === 'admin' || view === 'history' || view === 'account' || view === 'notice') ? view : 'help');
+    var sb = sheet.querySelector('.vss-box'); sb.scrollTop = 0;
     var bx = sheet.querySelector('.vss-box'); bx.style.animation = 'none'; void bx.offsetWidth; bx.style.animation = '';
-    var ft = document.createElement('button'); ft.type = 'button'; ft.className = 'vss-foot'; ft.textContent = '✕ বন্ধ করুন'; ft.onclick = closeSheet; b.appendChild(ft);
     sheet.classList.add('on'); sync(); later();
   }
+  (function () { var ft = document.createElement('button'); ft.type = 'button'; ft.id = 'vssFoot'; ft.className = 'vss-foot'; ft.textContent = '✕ বন্ধ করুন'; ft.onclick = closeSheet; $('vssBody').insertAdjacentElement('afterend', ft); })();
   $('vssX').addEventListener('click', closeSheet);
   $('vssBack').addEventListener('click', function (e) { e.stopPropagation(); closeSheet(); menuOpen(true); });
   $('vsmClose').addEventListener('click', function (e) { e.stopPropagation(); menuOpen(false); });
@@ -214,17 +357,33 @@
     var ms = S.planUntil - (Date.now() + S.skew), d = Math.ceil(ms / 864e5), h = Math.ceil(ms / 36e5);
     return { on: true, i: '👑', t: 'Premium সক্রিয়', s: (d >= 2 ? bn(d) + ' দিন বাকি' : bn(h) + ' ঘণ্টা বাকি') + ' • ' + new Date(S.planUntil).toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' }) + ' পর্যন্ত • কার্ড আনলক ফ্রি' };
   }
+  function waBox(pm, fresh) {
+    var d = el('div', 'up-wab');
+    d.appendChild(el('b', '', fresh ? '🎉 রিকোয়েস্ট জমা হয়েছে' : '⏳ ' + money(pm.amount) + ' রিকোয়েস্ট যাচাই হচ্ছে'));
+    d.appendChild(el('small', '', 'দ্রুত অনুমোদনের জন্য আপনার পেমেন্টের স্ক্রিনশট নিচের বাটনে WhatsApp-এ এডমিনকে পাঠান। মেসেজে আপনার নম্বর/ইমেইল ও Coupon Code আগে থেকেই লেখা থাকবে।'));
+    var a = el('a', 'up-wa', '💬 স্ক্রিনশট WhatsApp-এ পাঠান'); a.href = waRecharge(pm); a.target = '_blank'; a.rel = 'noopener'; d.appendChild(a);
+    return d;
+  }
+  function waRecharge(pm) {
+    var t = 'আসসালামু আলাইকুম, রিচার্জ রিকোয়েস্ট\n━━━━━━━━━━\nঅ্যাকাউন্ট: ```' + (S.user ? S.user.ident : '') + '```\nCoupon Code: ```' + devId() + '```\nমাধ্যম: ' + (pm.method === 'nagad' ? 'নগদ' : 'বিকাশ') + '\nটাকা: ' + money(pm.amount) + '\nTrxID: ```' + pm.trx + '```\n━━━━━━━━━━\nপেমেন্টের স্ক্রিনশট নিচে দিচ্ছি 👇';
+    return waLink(t);
+  }
   function viewWallet(b) {
     $('vssTitle').textContent = '⭐ Upgrade';
-    b.innerHTML = '<div class="up-hero up-slim"><div class="up-hl"><small>আপনার ব্যালেন্স</small><b id="upBal"></b></div><div class="up-plan" id="upPlan"><i></i><div><b></b><small></small></div></div></div>' +
-      '<div id="upAl"></div><div id="upPane"></div><div class="up-sec" id="upKey"></div>' +
-      '<div class="up-cc"><span class="e">🎟️</span><div class="m"><small>Coupon Code</small><code id="upId"></code></div><button type="button" id="upIdC">কপি</button></div>' +
-      '<p class="up-cn">এই কোড অন্য ফোনে বসালে একই ব্যালেন্স পাবেন। অচেনা কাউকে কোডটি দেবেন না — কোড থাকলেই ব্যালেন্স খরচ করা যায়।</p>' +
-      '<button type="button" class="up-lk" id="upLk">📲 অন্য ফোনের Coupon Code বসান</button>';
-    $('upId').textContent = devId();
-    $('upIdC').onclick = function () { copy(devId(), '📋 Coupon Code কপি হয়েছে'); };
-    $('upLk').onclick = askLink;
-    paneAdd($('upPane')); paneKey($('upKey'));
+    var hero = '<div class="up-hero up-slim"><div class="up-hl"><small>আপনার ব্যালেন্স</small><b id="upBal"></b></div><div class="up-plan" id="upPlan"><i></i><div><b></b><small></small></div></div></div><div id="upAl"></div>';
+    if (!S.user) {
+      b.innerHTML = hero + '<div class="up-lock"><b>🔐 রিচার্জ ও আনলকের জন্য লগইন লাগবে</b><small>মোবাইল নম্বর বা ইমেইল দিয়ে অ্যাকাউন্ট খুলুন। আপনার ব্যালেন্স, রিচার্জ ও আনলক করা কার্ড সব সুরক্ষিত থাকবে এবং যেকোনো ফোনে লগইন করলেই পাবেন।</small></div><div id="upAuth"></div>';
+      authForm($('upAuth'), function () { openSheet('wallet'); });
+    } else {
+      b.innerHTML = hero + '<div class="up-me"><span>👤</span><b></b><button type="button" id="upAcc">অ্যাকাউন্ট ›</button></div><div id="upWa"></div><div id="upPane"></div><div class="up-sec" id="upKey"></div>' +
+        '<div class="up-cc"><span class="e">🎟️</span><div class="m"><small>Coupon Code</small><code id="upId"></code></div><button type="button" id="upIdC">কপি</button></div>' +
+        '<p class="up-cn">এটি আপনার অ্যাকাউন্টের পরিচয় কোড। কোনো সমস্যায় এডমিনকে আপনার নম্বর/ইমেইল ও এই কোড জানান। কোডটি অন্য কাউকে দেবেন না।</p>';
+      b.querySelector('.up-me b').textContent = S.user.ident;
+      $('upAcc').onclick = function () { openSheet('account'); };
+      $('upId').textContent = devId();
+      $('upIdC').onclick = function () { copy(devId(), '📋 Coupon Code কপি হয়েছে'); };
+      paneAdd($('upPane')); paneKey($('upKey'));
+    }
     function paint() {
       refreshBal();
       var pl = planLine(), box = $('upPlan'); if (!box) return;
@@ -232,10 +391,8 @@
       var al = $('upAl'); al.innerHTML = '';
       if (S.banned) { var a = el('div', 'up-alert bad', '🚫 আপনার অ্যাকাউন্ট সীমাবদ্ধ করা হয়েছে। এডমিনের সাথে যোগাযোগ করুন।'); al.appendChild(a); }
       else if (S.authDead) {
-        var d = el('div', 'up-alert bad', '⚠️ এই ডিভাইসের সংযোগ বন্ধ (লক-আউট) করা আছে। এডমিনকে জানান — এডমিন “লক-আউট খুলুন” দিলে এখানে “আবার চেষ্টা” চাপলেই আগের ব্যালেন্স ফিরে আসবে।');
-        var rb = el('button', '', '🔄 আবার চেষ্টা'); rb.type = 'button'; rb.onclick = function () { lsSet(RK, ''); S.authDead = false; sync(); }; d.appendChild(rb);
-        var cb = el('button', '', '🎟️ Coupon Code বসান'); cb.type = 'button'; cb.style.marginLeft = '6px'; cb.onclick = askLink; d.appendChild(cb);
-        var nb = el('button', '', 'নতুন Coupon Code নিন'); nb.style.marginLeft = '6px'; nb.type = 'button'; nb.onclick = function () { if (confirm('নতুন কোড নিলে বর্তমান কোড আর কাজ করবে না। নিশ্চিত?')) newIdentity(); }; d.appendChild(nb); al.appendChild(d);
+        var d = el('div', 'up-alert bad', '⚠️ নিরাপত্তার কারণে এই ডিভাইসের সংযোগ বন্ধ করা হয়েছে। আবার লগইন করলেই আপনার ব্যালেন্স ও সব তথ্য ফিরে পাবেন।');
+        var lb = el('button', '', '🔐 আবার লগইন করুন'); lb.type = 'button'; lb.onclick = function () { doLogout(); openSheet('account'); }; d.appendChild(lb); al.appendChild(d);
       } else if (S.err && !S.loaded) al.appendChild(el('div', 'up-alert warn', '⚠️ ' + S.err));
       var lg = 0; try { lg = (JSON.parse(lsGet(WK) || '{}').balance | 0); } catch (e) {}
       if (lg > 0 && !lsGet(LD)) {
@@ -255,8 +412,10 @@
         a.appendChild(el('small', '', 'TrxID ' + p.trx_id + ' • ' + dtl(p.created_at)));
         r.appendChild(a); r.appendChild(bd); q.appendChild(r);
       });
+      var wa = $('upWa'), pe = S.payments.filter(function (x) { return x.status === 'pending'; })[0];
+      if (wa) { wa.innerHTML = ''; if (pe) wa.appendChild(waBox({ method: pe.method, amount: pe.amount, trx: pe.trx_id }, false)); }
       var h = $('upRqH'); if (h) h.hidden = !S.payments.length;
-      var dn = $('upD'); if (dn && dn.firstChild && !S.payments.some(function (p) { return p.status === 'pending'; })) dn.innerHTML = '';
+      var dn = $('upD'); if (dn) dn.innerHTML = '';
     }
     paint();
     var iv = setInterval(function () { if (!sheet.classList.contains('on') || redraw !== paint) { clearInterval(iv); return; } if (S.payments.some(function (p) { return p.status === 'pending'; })) sync(); }, 5000);
@@ -275,7 +434,7 @@
       '<div class="up-r"><input class="up-in" id="upT" placeholder="TrxID (যেমন: 9AB12CD3EF)" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" id="upP">পেস্ট</button></div>' +
       '<div class="up-msg" id="upM" role="status"></div><div id="upD"></div>' +
       '<button class="up-go" type="button" id="upS">✅ রিকোয়েস্ট জমা দিন</button>' +
-      '<p class="up-tip">জমা দিলেই এডমিন প্যানেলে চলে যাবে। এডমিন যাচাই করলে <b>অটোমেটিক ব্যালেন্স যোগ হয়ে যাবে</b> — কোড বসানোর দরকার নেই।</p>' +
+      '<p class="up-tip">জমা দিলে এডমিনের কাছে চলে যাবে এবং <b>স্ক্রিনশট পাঠানোর বাটন</b> আসবে। এডমিন যাচাই করলে <b>অটোমেটিক ব্যালেন্স যোগ হয়ে যাবে</b>।</p>' +
       '';
     p.querySelectorAll('.up-mc').forEach(function (c) { var m = c.dataset.m, ic = c.querySelector('.ic');
       if (LOGO[m]) { var im = new Image(); im.alt = N[m] + ' লোগো'; im.onload = function () { ic.textContent = ''; ic.appendChild(im); }; im.src = LOGO[m]; } });
@@ -304,7 +463,7 @@
       b.disabled = true; m.className = 'up-msg'; m.textContent = 'জমা হচ্ছে…';
       call('POST', '/api/pay', { method: sel, amount: amt, trx: trx }).then(function () {
         m.textContent = ''; $('upT').value = '';
-        $('upD').innerHTML = '<div class="up-done"><b>🎉 রিকোয়েস্ট জমা হয়েছে</b><small>এডমিন যাচাই করলেই ' + bn(amt) + ' টাকা অটো যোগ হবে। এই পেজ খোলা রাখলে নিজে নিজেই আপডেট হবে।</small></div>';
+        var wb = $('upWa'); if (wb) { wb.innerHTML = ''; wb.appendChild(waBox({ method: sel, amount: amt, trx: trx }, true)); wb.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
         sync();
       }).catch(function (e) { m.className = 'up-msg err'; m.textContent = e.message; }).then(function () { b.disabled = false; });
     };
@@ -332,6 +491,37 @@
     };
   }
 
+  function viewAccount(b) {
+    $('vssTitle').textContent = '👤 অ্যাকাউন্ট';
+    function row(ic, lab, val, cb) {
+      var r = el('div', 'ac-row'); r.appendChild(el('span', 'ac-ic', ic));
+      var m = el('div', 'ac-m'); m.appendChild(el('small', '', lab)); m.appendChild(el('b', '', val)); r.appendChild(m);
+      if (cb) { var c = el('button', '', 'কপি'); c.type = 'button'; c.onclick = cb; r.appendChild(c); }
+      return r;
+    }
+    function paint() {
+      b.innerHTML = '';
+      if (!S.user) {
+        var g = el('div', 'up-lock'); g.appendChild(el('b', '', '👋 স্বাগতম')); g.appendChild(el('small', '', 'লগইন বা রেজিস্ট্রেশন করে কার্ড আনলক ও রিচার্জ শুরু করুন। অ্যাকাউন্ট খুললে আপনার Coupon Code এখানে দেখা যাবে।'));
+        b.appendChild(g); var bx = el('div'); b.appendChild(bx); authForm(bx, function () { openSheet('account'); }); redraw = null; return;
+      }
+      var h = el('div', 'ac-hero'); h.appendChild(el('div', 'ac-av', (S.user.ident.charAt(0) || '?').toUpperCase()));
+      var hm = el('div'); hm.appendChild(el('b', '', S.user.ident)); hm.appendChild(el('small', '', '✅ লগইন করা আছে')); h.appendChild(hm); b.appendChild(h);
+      b.appendChild(row('💰', 'ব্যালেন্স', money(S.balance)));
+      var pl = planLine(); b.appendChild(row(pl.i, 'প্ল্যান', pl.t + (pl.on ? ' — ' + pl.s : '')));
+      b.appendChild(row('🎟️', 'Coupon Code', devId(), function () { copy(devId(), '📋 Coupon Code কপি হয়েছে'); }));
+      var up = el('button', 'ac-btn ac-up', '⭐ রিচার্জ / Upgrade'); up.type = 'button'; up.onclick = function () { openSheet('wallet'); }; b.appendChild(up);
+      var armed = 0, lo = el('button', 'ac-btn ac-out', '🚪 লগআউট'); lo.type = 'button';
+      lo.onclick = function () {
+        if (!armed) { armed = 1; lo.textContent = 'নিশ্চিত? আবার চাপুন'; setTimeout(function () { armed = 0; lo.textContent = '🚪 লগআউট'; }, 3000); return; }
+        doLogout(); paint();
+      };
+      b.appendChild(lo);
+      b.appendChild(el('p', 'up-cn', 'লগআউট করলে এই ফোন থেকে অ্যাকাউন্ট সরে যাবে। আবার লগইন করলে ব্যালেন্স ও আনলক করা কার্ড সব ফিরে পাবেন।'));
+      redraw = paint;
+    }
+    paint();
+  }
   function viewAdmin(b) {
     $('vssTitle').textContent = '🛡️ Admin';
     var L = [['💬', 'WhatsApp', ADM_TXT, waLink('আসসালামু আলাইকুম, একটা সাহায্য দরকার।\nCoupon Code: ' + devId())], ['📞', 'কল', ADM_TXT, 'tel:' + ADM], ['✈️', 'Telegram', '@forhadkhandakar', 'https://t.me/forhadkhandakar']];
@@ -356,13 +546,15 @@
   function viewHelp(b) {
     $('vssTitle').textContent = '❓ Help';
     var S2 = [
-      ['🔍', 'কীভাবে ভোটার খুঁজবেন', '<ol><li>বিভাগ → জেলা → উপজেলা → ইউনিয়ন বেছে নিন।</li><li>নাম, পিতা/মাতার নাম, জন্ম তারিখ বা ভোটার নম্বর লিখুন (বাংলা বা Banglish দুটোই চলে)।</li><li><b>খুঁজুন</b> চাপলে ফলাফল কার্ড আকারে আসবে।</li></ol>'],
-      ['🔒', 'কার্ড লক ও আনলক', '<ul><li>ডিফল্টে ভোটার নম্বর, জন্ম তারিখ ও ঠিকানা ঝাপসা (ব্লার) থাকে।</li><li><b>🔓 Unlock Card</b> চাপলে ব্যালেন্স থেকে <b>৳৫</b> কাটে এবং ওই কার্ডের সব তথ্য খুলে যায়।</li><li><b>Premium</b> মেয়াদ থাকলে আনলক ফ্রি।</li><li>আনলক ছাড়া ID কপি, সব কপি, শেয়ার ও ডাউনলোড বন্ধ থাকে।</li></ul>'],
-      ['💳', 'টাকা যোগ করার ধাপ', '<ol><li>মেনু → <b>Upgrade</b> খুলুন।</li><li>বিকাশ বা নগদের নম্বরে Send Money করুন।</li><li>টাকার পরিমাণ ও <b>TrxID</b> দিয়ে <b>রিকোয়েস্ট জমা দিন</b> চাপুন।</li><li>এডমিন যাচাই করে অনুমোদন দিলে <b>অটোমেটিক ব্যালেন্স যোগ</b> হবে — কোড বসানোর দরকার নেই।</li></ol>'],
-      ['🔑', 'API Key (Premium)', '<ul><li>এডমিনের দেওয়া <b>API Key</b> Upgrade পেজের <b>API Key</b> ট্যাবে বসান।</li><li>মেয়াদ চালু হবে এবং কত দিন বাকি তা Upgrade পেজে দেখাবে।</li><li>Key শুধু একবার ও একটি ডিভাইসে কাজ করে।</li></ul>'],
-      ['👨‍👩‍👧', 'পরিবার দেখা', '<ul><li>কার্ডের <b>পরিবার</b> বাটনে একই পিতা-মাতার সবাইকে দেখা যায়।</li><li>এখানেও প্রতিজনের পাশের <b>Unlock</b> চেপে আলাদাভাবে খুলতে পারবেন।</li></ul>'],
+      ['🔍', 'কীভাবে ভোটার খুঁজবেন', '<ol><li>বিভাগ → জেলা → উপজেলা → ইউনিয়ন বেছে নিন।</li><li>নাম, পিতা/মাতার নাম, জন্ম তারিখ বা ভোটার নম্বর লিখুন (বাংলা বা Banglish দুটোই চলে)।</li><li><b>খুঁজুন</b> চাপলে ফলাফল কার্ড আকারে আসবে। খোঁজা সম্পূর্ণ ফ্রি।</li></ol>'],
+      ['👤', 'অ্যাকাউন্ট খোলা ও লগইন', '<ol><li>মেনু → <b>লগইন / রেজিস্ট্রেশন</b> (অথবা কার্ডের <b>Unlock</b> চাপলেই আসবে)।</li><li><b>রেজিস্ট্রেশন</b> ট্যাবে মোবাইল নম্বর বা ইমেইল ও পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর) দিন।</li><li>খোলার পর অ্যাকাউন্ট পেজে আপনার <b>Coupon Code</b> দেখতে পাবেন।</li><li>অন্য ফোনে একই নম্বর/ইমেইল ও পাসওয়ার্ড দিয়ে <b>লগইন</b> করলেই ব্যালেন্স ও আনলক করা কার্ড সব পাবেন।</li><li>পাসওয়ার্ড ভুলে গেলে এডমিনকে WhatsApp করুন, রিসেট করে দেবে।</li></ol>'],
+      ['🔒', 'কার্ড লক ও আনলক', '<ul><li>ডিফল্টে ক্রমিক নং, ভোটার নম্বর, জন্ম তারিখ ও ঠিকানা ঝাপসা (ব্লার) থাকে।</li><li><b>🔓 Unlock Card</b> চাপলে ব্যালেন্স থেকে <b>৳৫</b> কাটে এবং ওই কার্ডের সব তথ্য খুলে যায়।</li><li>একবার আনলক করা কার্ড আপনার অ্যাকাউন্টে সেভ থাকে — আবার টাকা কাটবে না।</li><li><b>Premium</b> মেয়াদ থাকলে আনলক ফ্রি।</li></ul>'],
+      ['💳', 'রিচার্জ করার নিয়ম (ধাপে ধাপে)', '<ol><li>আগে <b>লগইন</b> করুন। তারপর মেনু → <b>Upgrade</b> খুলুন।</li><li><b>বিকাশ</b> বা <b>নগদ</b> বেছে নিন, নম্বর কপি করে অ্যাপ থেকে <b>Send Money</b> করুন (সর্বনিম্ন ৳৫০)।</li><li>কত টাকা পাঠিয়েছেন তা বেছে নিন এবং পেমেন্টের <b>TrxID</b> বসিয়ে <b>রিকোয়েস্ট জমা দিন</b> চাপুন।</li><li>জমা হলে একটি সবুজ <b>“স্ক্রিনশট WhatsApp-এ পাঠান”</b> বাটন আসবে। চাপুন, পেমেন্টের স্ক্রিনশটটি জুড়ে এডমিনকে Send করুন — <b>তাহলে এডমিন দ্রুত অনুমোদন দেবেন</b>।</li><li>অনুমোদন হলে আপনার ব্যালেন্সে <b>নিজে থেকেই টাকা যোগ</b> হবে। তখন <b>Unlock Card</b> চেপে কার্ড খুলুন।</li></ol>'],
+      ['🔑', 'API Key (Premium)', '<ul><li>এডমিনের দেওয়া <b>API Key</b> Upgrade পেজের নিচের <b>API Key</b> অংশে বসান।</li><li>মেয়াদ চালু হবে এবং কত দিন বাকি তা Upgrade পেজে দেখাবে।</li><li>Key শুধু একবার ও একটি অ্যাকাউন্টে কাজ করে।</li></ul>'],
+      ['👨‍👩‍👧', 'পরিবার দেখা', '<ul><li>কার্ডের <b>পরিবার</b> বাটনে ওই ব্যক্তির পিতা, মাতা, ভাই-বোন ও ছেলে-মেয়ে দেখা যায়।</li><li>প্রতিজনের পাশের <b>Unlock</b> চেপে আলাদাভাবে খুলতে পারবেন।</li></ul>'],
+      ['📢', 'নোটিশ', '<ul><li>এডমিনের পাঠানো খবর/অফার মেনুর <b>নোটিশ</b> বাটনে দেখা যায়। নতুন নোটিশ এলে লাল সংখ্যা দেখাবে।</li><li>জরুরি নোটিশ সাইট খুললেই একটি পপআপে আসবে।</li></ul>'],
       ['🎫', 'Voter Slip', '<ul><li>আনলক করা কার্ডে <b>🎫 Voter Slip</b> বাটন আসে।</li><li>ছবি, প্রার্থীর নাম, মার্কা ও ভোটকেন্দ্র বসিয়ে HD ছবি, A4 PDF বা ZIP নামাতে পারবেন।</li></ul>'],
-      ['⚠️', 'গুরুত্বপূর্ণ কথা', '<ul><li>ব্যালেন্স ও মেয়াদ <b>সার্ভারে</b> সুরক্ষিত থাকে; ব্রাউজারে শুধু আপনার Coupon Code থাকে।</li><li>ব্রাউজারের ডাটা মুছলে Coupon Code হারাতে পারেন — তাই কোডটি কপি করে রাখুন এবং এডমিনকে জানান।</li><li>API Key বা পেমেন্টের তথ্য অন্য কাউকে দেবেন না।</li></ul>'],
+      ['⚠️', 'গুরুত্বপূর্ণ কথা', '<ul><li>ব্যালেন্স, মেয়াদ ও আনলক করা কার্ড <b>সার্ভারে আপনার অ্যাকাউন্টে</b> সুরক্ষিত থাকে।</li><li>পাসওয়ার্ড, API Key বা Coupon Code অন্য কাউকে দেবেন না।</li><li>পেমেন্টের TrxID ভুল দিলে অনুমোদন হবে না — ভালোভাবে দেখে দিন।</li></ul>'],
       ['📞', 'যোগাযোগ', '<ul><li>💬 WhatsApp: <a href="https://wa.me/' + WA + '" target="_blank" rel="noopener">' + ADM_TXT + '</a></li><li>✈️ Telegram: <a href="https://t.me/forhadkhandakar" target="_blank" rel="noopener">@forhadkhandakar</a></li><li>📱 ফোন: <a href="tel:' + ADM + '">' + ADM_TXT + '</a></li></ul>']
     ];
     b.innerHTML = '<div class="hp-top"><b>ব্যবহার নির্দেশিকা</b><small>প্রতিটি অংশ চাপলে বিস্তারিত দেখা যাবে</small></div>';
@@ -372,7 +564,7 @@
   menu.addEventListener('click', function (e) {
     var it = e.target.closest('[data-act]'); if (!it) return;
     var act = it.dataset.act; menuOpen(false);
-    if (act === 'pay' || act === 'wallet' || act === 'history' || act === 'help' || act === 'admin') openSheet(act);
+    if (act === 'pay' || act === 'wallet' || act === 'history' || act === 'help' || act === 'admin' || act === 'account' || act === 'notice') openSheet(act);
     else if (act === 'id') copy(devId(), '📋 Coupon Code কপি হয়েছে');
     else if (act === 'share') { var url = location.href.split('#')[0]; if (navigator.share) navigator.share({ title: document.title, url: url }).catch(function () {}); else copy(url, '🔗 লিংক কপি হয়েছে'); }
   });
@@ -385,17 +577,21 @@
     isActive: active,
     canSpend: function (n) { return !S.banned && (active() || S.balance >= n); },
     /* সার্ভারে খরচ — Promise<{ok, free, msg}> */
-    spend: function (amount, reason) {
-      return call('POST', '/api/spend', { ref: String(reason || '').slice(0, 60) }).then(function (j) {
+    loggedIn: loggedIn,
+    authForm: authForm,
+    openAccount: function () { openSheet('account'); },
+    spend: function (amount, reason, no) {
+      return call('POST', '/api/spend', { ref: String(reason || '').slice(0, 60), no: no ? String(no) : undefined }).then(function (j) {
         apply(j); return { ok: true, free: !!j.free };
       }).catch(function (e) {
-        if (e.code === 'LOW' || e.code === 'BANNED') sync();
+        if (e.code === 'LOW' || e.code === 'BANNED' || e.code === 'LOGIN') sync();
         return { ok: false, msg: e.code === 'LOW' ? '❌ ব্যালেন্স কম' : '❌ ' + e.message, code: e.code };
       });
     },
     sync: sync
   };
-  devId(); secret(); refreshBal(); sync();
+  devId(); secret(); refreshBal(); updUser(); badgeN(); sync(); loadNotices();
   setInterval(function () { if (!document.hidden) sync(); }, 45000);
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) sync(); });
+  setInterval(function () { if (!document.hidden) loadNotices(); }, 180000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { sync(); loadNotices(); } });
 })();
