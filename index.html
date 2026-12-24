@@ -517,7 +517,7 @@ function loadDataFile(name, obj, key){ if(__fileCache[name]) return __fileCache[
   __fileCache[name]=p; return p; }
 /* Multi-repo support: a district may keep c/d/i/v/y files in different repos (detBase/idxBase). */
 function routeName(name){ let best=null; for(const d of DISTRICTS){ if(d.base&&name.startsWith(d.base)&&(!best||d.base.length>best.base.length)) best=d; } if(!best) return name; const rest=name.slice(best.base.length); let target=best.base; if(/^d\d+\.js$/.test(rest)) target=best.detBase||best.base; else if(/^[ivy]/.test(rest)) target=best.idxBase||best.base; return target+rest; }
-const env={ loadText: async (name,obj,key)=>{ name=routeName(name); const b64=await loadDataFile(name,obj,key); const bin=atob(b64); const bytes=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i); const ds=new DecompressionStream('deflate'); return await new Response(new Blob([bytes]).stream().pipeThrough(ds)).text(); }, loadObj: (name,obj,key)=>loadDataFile(routeName(name),obj,key) };
+const env={ loadText: async (name,obj,key)=>{ name=routeName(name); const b64=await loadDataFile(name,obj,key); let blob; try{ blob=await (await fetch('data:application/octet-stream;base64,'+b64)).blob(); }catch(e){ const bin=atob(b64); const bytes=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i); blob=new Blob([bytes]); } const ds=new DecompressionStream('deflate'); return await new Response(blob.stream().pipeThrough(ds)).text(); }, loadObj: (name,obj,key)=>loadDataFile(routeName(name),obj,key) };
 let searcher=createSearcher(env, META, curDistrict.base);
 
 const bnNum=n=>String(n).replace(/[0-9]/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
@@ -699,6 +699,18 @@ function askUnlock(no,name,direct){
     o.addEventListener('click',ev=>{ if(ev.target===o) closeUnl(); });
     document.body.appendChild(o); }
   if(isUnlockedNo(no)){ afterUnlock(no); return; }
+  const W0=window.VSWallet;
+  if(W0&&W0.loggedIn&&!W0.loggedIn()){
+    o.innerHTML=''; const bx=document.createElement('div'); bx.className='unl-box';
+    const m0=(tag,cls,txt)=>{ const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; };
+    bx.appendChild(m0('div','unl-ic','🔐')); bx.appendChild(m0('div','unl-t','লগইন করুন')); bx.appendChild(m0('div','unl-nm',name||''));
+    bx.appendChild(m0('div','unl-d','কার্ড আনলক করতে মোবাইল নম্বর বা ইমেইল দিয়ে লগইন অথবা রেজিস্ট্রেশন করুন — মাত্র ১ মিনিটের কাজ।'));
+    const hd=m0('div','unl-au'); bx.appendChild(hd);
+    const cn=m0('button','unl-btn unl-no','বাতিল'); cn.type='button'; cn.onclick=closeUnl; bx.appendChild(cn);
+    o.appendChild(bx); o.classList.add('on');
+    W0.authForm(hd,()=>{ askUnlock(no,name,direct); });
+    return;
+  }
   const W=window.VSWallet, bal=W?W.balance():0, prem=!!(W&&W.isActive&&W.isActive()), enough=!!(W&&W.canSpend?W.canSpend(UNLOCK_PRICE):bal>=UNLOCK_PRICE);
   if(direct&&enough){ doUnlock(no); return; }
   o.innerHTML='';
@@ -716,7 +728,7 @@ function askUnlock(no,name,direct){
     box.appendChild(go);
   }else{
     const how=mk('div','un-how');
-    how.innerHTML='<b>কী করবেন?</b><ol><li>নিচের নম্বরে Send Money করুন।</li><li><b>Upgrade</b> চেপে টাকা ও TrxID জমা দিন।</li><li>এডমিন অনুমোদন দিলে <b>অটো ব্যালেন্স যোগ</b> হবে।</li><li>এরপর আবার <b>Unlock Card</b> চাপুন।</li></ol>';
+    how.innerHTML='<b>কী করবেন?</b><ol><li>নিচের নম্বরে Send Money করুন (সর্বনিম্ন ৳৫০)।</li><li><b>Upgrade</b> চেপে টাকা ও TrxID জমা দিন।</li><li>পেমেন্টের স্ক্রিনশট WhatsApp-এ পাঠান — তাহলে দ্রুত অনুমোদন হবে।</li><li>অনুমোদন হলে <b>অটো ব্যালেন্স যোগ</b> হবে, তখন আবার <b>Unlock Card</b> চাপুন।</li></ol>';
     box.appendChild(how);
     [['bkash','বিকাশ'],['nagad','নগদ']].forEach(([m,n])=>{
       const row=mk('div','un-num '+m), ic=mk('i','un-ic',n.charAt(0)), img=mk('img'), t=mk('span'), c=mk('button','','📋 কপি');
@@ -738,7 +750,8 @@ function doUnlock(no){
   if(isUnlockedNo(no)){ closeUnl(); afterUnlock(no); return; }
   const W=window.VSWallet;
   if(!W){ closeUnl(); toast('❌ ওয়ালেট চালু হয়নি'); return; }
-  W.spend(UNLOCK_PRICE,'কার্ড আনলক — '+no).then(res=>{
+  W.spend(UNLOCK_PRICE,'কার্ড আনলক — '+no,no).then(res=>{
+    if(res&&res.code==='LOGIN'){ closeUnl(); askUnlock(no,'',false); return; }
     if(!res||!res.ok){ closeUnl(); toast((res&&res.msg)||'❌ ব্যালেন্স কম'); return; }
     unlSet().add(String(no)); unlSave(); closeUnl();
     toast(res.free?'🔓 কার্ড আনলক হয়েছে (Premium — ফ্রি)':'🔓 কার্ড আনলক হয়েছে (−'+bnMoney(UNLOCK_PRICE)+')');
@@ -753,6 +766,10 @@ async function refreshCard(gi){ const rec=recAt(gi); if(!rec||!document.getEleme
   if(!rec._det){ try{ await searcher.loadDetail(rec); }catch(e){} }
   const cur=document.getElementById('res-'+gi); if(!cur||recAt(gi)!==rec) return;
   cur.outerHTML=cardHTML(rec,gi); fillCard(gi,rec); }
+function refreshAllCards(){ document.querySelectorAll('#results .pc, #famPop .pc').forEach(el=>{ const gi=Number(String(el.id||'').replace('res-','')); if(!isNaN(gi)) refreshCard(gi); }); if(window.__famRedraw) window.__famRedraw(); }
+window.vsUnlockList=()=>Array.from(unlSet());
+window.vsMergeUnlocks=list=>{ const s=unlSet(); let n=0; (list||[]).forEach(x=>{ x=String(x); if(!s.has(x)){ s.add(x); n++; } }); if(n){ unlSave(); refreshAllCards(); } };
+window.vsClearUnlocks=()=>{ unlSet().clear(); unlSave(); refreshAllCards(); };
 function unlockGi(gi){ const rec=recAt(gi); if(rec) askUnlock(rec.r[4],rec.r[3],true); }
 function unlockRec(btn){ unlockGi(btn.dataset.i); }
 function fieldList(rec){ const r=rec.r,a=rec.a||{}; const upa=(META.upazilas.find(u=>u.en===a.upa)||{}).bn||'';
@@ -897,16 +914,20 @@ async function hydrate(slice,offset){ const queue=[]; slice.forEach((rec,i)=>{ i
   const worker=async()=>{ while(k<queue.length){ const [rec,gi]=queue[k++];
     try{ await searcher.loadDetail(rec); }catch(e){ continue; }
     fillCard(gi,rec); } };
-  await Promise.all(Array.from({length:6},worker)); }
-function renderPage(p){ page=p; const per=50; const total=lastResults.length;
+  await Promise.all(Array.from({length:8},worker)); }
+let renderSeq=0;
+function renderPage(p){ page=p; const per=50; const total=lastResults.length; const rs=++renderSeq;
   const pages=Math.max(1,Math.ceil(total/per));
-  const slice=lastResults.slice((p-1)*per,p*per);
-  $('results').innerHTML=slice.map((rec,i)=>cardHTML(rec,(p-1)*per+i)).join('');
+  const slice=lastResults.slice((p-1)*per,p*per), off=(p-1)*per;
+  const html=slice.map((rec,i)=>cardHTML(rec,off+i));
+  const BATCH=10, box=$('results');
+  box.innerHTML=html.slice(0,BATCH).join(''); hydrate(slice.slice(0,BATCH),off);
+  let k=BATCH; (function more(){ if(rs!==renderSeq||k>=html.length) return;
+    box.insertAdjacentHTML('beforeend',html.slice(k,k+BATCH).join('')); hydrate(slice.slice(k,k+BATCH),off+k); k+=BATCH; requestAnimationFrame(more); })();
   $('pager').style.display=total>per?'flex':'none';
   $('pageInfo').textContent='পৃষ্ঠা '+bnNum(p)+' / '+bnNum(pages);
   $('prevBtn').disabled=p<=1; $('nextBtn').disabled=p>=pages;
-  hydrate(slice,(p-1)*per);
-  window.scrollTo({top:$('status').offsetTop-10,behavior:'smooth'});
+  window.scrollTo({top:$('status').offsetTop-10,behavior:'auto'});
 }
 async function copyRec(btn){ const rec=recAt(btn.dataset.i); if(rec && !isUnlocked(rec)){ askUnlock(rec.r[4],rec.r[3]); return; } if(rec && !rec._det) await searcher.loadDetail(rec); const r=rec.r,a=rec.a||{};
   const txt=fieldList(rec).map(f=>f[0]+': '+(f[1]==null?'':f[1])).concat(['বয়স: '+r[10]]).join('\n');
@@ -1866,12 +1887,61 @@ header h1 em{color:#ffd76a!important}
 #vsSheet .vss-head #vssX{background:#fff!important;color:#dc2626!important;font-weight:800;box-shadow:0 2px 0 rgba(0,0,0,.2)!important}
 .vss-foot{display:block;width:100%;margin-top:18px;padding:12px;border:0;border-radius:14px;background:#f1f5f9;color:#475569;font:700 13.5px inherit;font-family:inherit;box-shadow:0 2px 0 #cbd5e1;cursor:pointer}
 .vss-foot:active{transform:translateY(2px);box-shadow:none}
+
+/* v14: নতুন মেনু বাটন, অ্যাকাউন্ট/নোটিশ পেজের রঙ, স্পিড, PC ভিউ */
+#vsMenu{gap:8px!important;padding:11px!important}
+#vsMenu .vsm-it{padding:8px 11px!important;gap:10px!important}
+#vsMenu .vsm-it i{width:32px!important;height:32px!important;font-size:15px!important}
+#vsMenu .vsm-it small{font-size:10.5px!important}
+#vsMenu .vsm-it>span{min-width:0}
+#vsMenu .vsm-acc{background:linear-gradient(180deg,#2dd4bf,#0f9d8f)!important;box-shadow:0 2px 0 #0b7a70,0 6px 12px rgba(15,157,143,.22)!important}
+#vsMenu .vsm-nt{background:linear-gradient(180deg,#fb7185,#e11d48)!important;box-shadow:0 2px 0 #9f1239,0 6px 12px rgba(225,29,72,.22)!important}
+#vsMenu .vsm-acc #vsmAccT{display:block;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#vsSheet[data-v=account] .vss-head{background:linear-gradient(180deg,#2dd4bf,#0f9d8f)!important}
+#vsSheet[data-v=notice] .vss-head{background:linear-gradient(180deg,#fb7185,#e11d48)!important}
+.unl-au{margin:4px 0 10px;text-align:left}
+.unl-box .au-tabs{margin-top:2px}
+/* স্পিড: ভারী ব্লার/ব্যাকড্রপ বাদ, অফস্ক্রিন কার্ড রেন্ডার বাদ */
+.lk,.result.locked .locpart,.pc-ribbon .sn.lk{filter:none!important;-webkit-filter:none!important;color:transparent!important;text-shadow:0 0 8px rgba(30,41,59,.62)!important}
+#unlModal,#vsSheet,.hbrand,.stats span,.search-card.sp,#vsMenuBtn{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#results .pc{content-visibility:auto;contain-intrinsic-size:auto 340px;box-shadow:0 2px 10px rgba(30,64,175,.08)!important}
+#results .pc.capturing,#famPop .pc.capturing{content-visibility:visible!important}
+/* PC ভিউ — ফোনের ডিজাইন যেমন আছে তেমনই */
+@media (min-width:1024px){
+  header{padding-left:32px!important;padding-right:32px!important}
+  header .mobile-line{display:none!important}
+  main{max-width:1280px!important;padding:22px 28px 56px!important}
+  #appView{display:grid!important;grid-template-columns:380px minmax(0,1fr);column-gap:26px;align-items:start;grid-auto-rows:min-content}
+  #appView>*{grid-column:2;min-width:0}
+  #appView>#userBar{grid-column:1/-1}
+  #appView>.search-card{grid-column:1;grid-row:2/span 40;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  #results{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+  #results>*{margin:0!important;min-width:0}
+  #status{font-size:14px}
+  #pager{justify-content:center}
+  .pb,.ibtn,#searchBtn,.vsm-it,.vsm-bal{transition:transform .12s,filter .12s}
+  .pb:hover,#searchBtn:hover,.vsm-it:hover{filter:brightness(1.06);transform:translateY(-1px)}
+  #vsMenuBtn{left:max(24px,env(safe-area-inset-left))!important;top:22px!important}
+  #vsMenu,#vsSheet .vss-box{width:400px!important;max-width:400px!important}
+  #vsSheet{padding-left:24px!important;padding-top:84px!important}
+  #vsSheet .vss-box{max-height:calc(100vh - 110px)!important}
+  .np-c{width:400px}
+  #unlModal .unl-box{width:430px;max-width:94vw}
+}
+@media (min-width:1560px){
+  main{max-width:1560px!important}
+  #appView{grid-template-columns:400px minmax(0,1fr)}
+  #results{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:1024px){#results:empty{display:flex!important;min-height:320px;align-items:center;justify-content:center}#results:empty::before{content:"👈 বাঁ পাশ থেকে বিভাগ → জেলা → উপজেলা → ইউনিয়ন বেছে নাম লিখে খুঁজুন";color:#4f7466;font-weight:700;background:#fff;border:2px dashed #b7d8cb;border-radius:20px;padding:34px 42px;font-size:16px;text-align:center;line-height:1.7}}
 </style>
 <button id="vsMenuBtn" type="button" aria-label="মেনু" aria-haspopup="true" aria-expanded="false"><span></span><span></span><span></span></button>
 <div id="vsMenu" role="menu" aria-hidden="true">
   <div class="vsm-top"><b>মেনু</b><button type="button" id="vsmClose" aria-label="মেনু বন্ধ করুন">✕</button></div>
   <button class="vsm-bal" type="button" data-act="wallet"><small>My Balance</small><b id="vsmBal">৳ ০</b></button>
   <button class="vsm-it vsm-pay" type="button" role="menuitem" data-act="wallet"><i>💳</i><span>⭐ Upgrade<small>ব্যালেন্স ও রিচার্জ</small></span></button>
+  <button class="vsm-it vsm-acc" type="button" role="menuitem" data-act="account"><i>👤</i><span><span id="vsmAccT">লগইন / রেজিস্ট্রেশন</span><small id="vsmAccS">আনলক ও রিচার্জের জন্য</small></span></button>
+  <button class="vsm-it vsm-nt" type="button" role="menuitem" data-act="notice"><i>📢</i><span>নোটিশ<small>এডমিনের খবর ও অফার</small></span><em class="vsm-badge" id="vsmNb" hidden></em></button>
   <button class="vsm-it vsm-adm" type="button" role="menuitem" data-act="admin"><i>💬</i><span>Admin<small>WhatsApp • কল</small></span></button>
   <button class="vsm-it" type="button" role="menuitem" data-act="history"><i>🧾</i><span>History<small>লেনদেনের হিসাব</small></span></button>
   <button class="vsm-it" type="button" role="menuitem" data-act="help"><i>❓</i><span>Help<small>ব্যবহার করার নিয়ম</small></span></button>
@@ -1879,7 +1949,7 @@ header h1 em{color:#ffd76a!important}
 <div id="vsSheet" role="dialog" aria-modal="true" aria-labelledby="vssTitle"><div class="vss-box"><div class="vss-head"><button id="vssBack" type="button" aria-label="মেনুতে ফিরুন">← মেনু</button><b id="vssTitle"></b><button id="vssX" type="button" aria-label="বন্ধ করুন">✕</button></div><div class="vss-body" id="vssBody"></div></div></div>
 
 <script src="config.js"></script>
-<script src="wallet.js?v=20261225"></script>
+<script src="wallet.js?v=20261226"></script>
 <!-- ===== /VS মেনু ===== -->
 
 </body>
