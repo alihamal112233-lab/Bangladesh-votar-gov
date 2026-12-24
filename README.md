@@ -1,23 +1,33 @@
-# Bangladesh Voter Database
+# Voter Search Bangladesh - Setup Guide
 
-## About
+## Cloudflare
+- Project: voter-search-bd
+- Workers Script: voter-search-api
+- D1 Database ID: ab58cc8d-fd26-40cd-a110-5a33727f4f21
+- Custom Domain: www.votersearch.cv → voter-search-bd-2yq.pages.dev
+- API Endpoint: https://voter-search-api.dark96.workers.dev
+- Admin Path: /x-adm-7k2m9q4w | Password: myStrongPass123
 
-A static, browser-based voter search web app for Bangladesh. It lets a user
-search voter records by name, father's name, mother's name, date of birth,
-birth year, voter number, district, upazila, union and ward.
+## GitHub (gh-pages)
+- Repo: alihamal112233-lab/Bangladesh-votar-gov
+- Branch: gh-pages
+- Critical Files: districts.js, config.js, index.html, wallet.js, script_*.js, og.png
+- Data Proxy Base: https://votar-gov-bd.dark96.workers.dev/d/
 
-## How it works
+## Data Sources
+- GitHub Org: facebookfack700-crypto
+- 16 Voter Database Repos: Bangladesh-voter-database-1 through 16
+- Key Repos: -3 (cumilla/debidwar + mymensingh7), -11 (narayanganj4)
 
-- `index.html` — the single-page site (UI, styles and app logic)
-- `districts.js` — the district list with each district's data location
-- `script_1_meta.js` / `script_2_sample.js` / `meta-feni.js` / `sample-feni.js` —
-  metadata and samples for the locally hosted districts
-- `script_3_search-core.js` — the search engine (index-based, chunked records)
-- `data/` — chunked voter data files (`c*.js`, `d*.js`, `i*.js`, `v*.js`, `y*.js`)
+## Admin Panel
+- Login: https://votar-gov-bd.dark96.workers.dev/x-adm-7k2m9q4w
+- API: https://voter-search-api.dark96.workers.dev
 
-Data for other districts is loaded from separate database repositories,
-each configured in `districts.js`.
-
-## License
-
-Proprietary. All rights reserved. See [LICENSE](LICENSE) for details.
+## Renewal Steps (if site deleted)
+1. Create new Cloudflare project: voter-search-bd
+2. Set up Worker: voter-search-api with D1 DB ab58cc8d-fd26-40cd-a110-5a33727f4f21
+3. Configure CNAME: www.votersearch.cv → voter-search-bd-2yq.pages.dev
+4. Clone GitHub repo, restore districts.js + config.js from backup
+5. Clone voter-database repos from GitHub
+6. Re-upload bundles to Cloudflare Pages
+7. Deploy and verify HTTPS
